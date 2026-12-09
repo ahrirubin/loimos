@@ -359,3 +359,7 @@
   .figma-home .figma-package-card>img{max-height:none}
   .figma-home .figma-sauna-options article{min-height:0}
 }
+
+/* Requested spacing and hero CTA dimensions. */
+.figma-home .figma-quick-grid{gap:32px}
+.figma-home .figma-hero-copy > .button.figma-pill{width:200px;max-width:100%;justify-content:center;text-align:center}
