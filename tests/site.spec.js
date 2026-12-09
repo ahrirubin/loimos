@@ -52,7 +52,7 @@ test('Mobile menu and booking back navigation',async({page})=>{
   await expect(page.getByRole('navigation',{name:'Huvudmeny'})).toBeVisible();
   await page.getByRole('link',{name:'Boka',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Boka bastu'})).toBeVisible();
-  await page.getByRole('link',{name:'Till startsidan'}).click();
+  await page.getByRole('link',{name:'Till startsidan',exact:true}).click();
   await expect(page.getByRole('heading',{name:/Nära naturen/})).toBeVisible();
 });
 test('Responsive screens do not overflow at narrow widths',async({page})=>{
