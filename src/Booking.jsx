@@ -72,7 +72,7 @@ export default function Booking({type='bastu',A}){
     if(capacityError)return capacityError;
     if(!Number.isInteger(people))return 'Antalet personer måste vara ett heltal.';
     if(isSauna&&!time)return 'Välj en önskad tid.';
-    if(isSauna&&time===times[2])return 'Den här tiden är fullbokad i prototypen. Välj en annan tid.';
+    if(isSauna&&time===times[2])return 'Den här tiden är fullbokad. Välj en annan tid.';
     if(isVenue&&!occasion)return 'Välj typ av arrangemang.';
     if(isVenue&&occasion==='Annat'&&!otherOccasion.trim())return 'Beskriv kort vilken typ av arrangemang det gäller.';
     if(isVenue&&!notes.trim())return 'Beskriv era önskemål.';
@@ -160,7 +160,7 @@ export default function Booking({type='bastu',A}){
               <h3>Kontaktuppgifter</h3>
               <p>{contact.name}</p><p>{contact.email}</p>{contact.phone&&<p>{contact.phone}</p>}
               {occasion&&<p>{occasion}{occasion==='Annat'&&otherOccasion?' – '+otherOccasion:''}</p>}{notes&&<p>{notes}</p>}
-              <p>{isVenue?'Vi återkommer med en offert när en riktig förfrågan skickas.':'Kontrollera uppgifterna innan du bekräftar.'}</p>
+              <p>{isVenue?'Vi återkommer med en offert.':'Kontrollera uppgifterna innan du bekräftar.'}</p>
             </>}
             {error&&<p className="lo-error" role="alert">{error}</p>}
 
@@ -171,7 +171,7 @@ export default function Booking({type='bastu',A}){
           </form>:<div aria-live="polite">
             <h2>{isVenue?'Förfrågan mottagen!':'Tack för din bokning!'} <Check size={18} aria-hidden="true"/></h2>
             <p>{isVenue?'I det riktiga bokningssystemet återkommer Loimos med en offert.':'Välkommen till Loimos på Holmön.'}</p>
-            <p className="lo-demo-confirmation"><strong>Demobekräftelse:</strong> Inget har skickats, sparats eller reserverats. Det här visar bara hur bekräftelsen kommer att se ut.</p>
+            <p className="lo-demo-confirmation">Prototypvisning – ingen bokning har skickats.</p>
             <A className="lo-outline lo-home-cta" to="/">Till startsidan <ArrowRight size={16}/></A>
           </div>}
         </section>

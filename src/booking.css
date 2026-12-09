@@ -33,9 +33,9 @@
 .lo-time-caption small{font-size:12px;color:#52675d}
 .lo-time-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lo-time-grid button{background:#fff;border:1px solid #9aaca1;border-radius:9px;min-height:84px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;padding:11px 9px;color:#25463e;font-size:15px}
-.lo-time-grid button span{align-self:flex-end;font-size:12px;border:1px solid #205846;border-radius:99px;padding:1px 9px}
+.lo-time-grid button .lo-time-state{align-self:flex-end;font-size:12px;border:1px solid #205846;border-radius:99px;padding:1px 9px}
 .lo-time-grid button.selected{background:#e4efe9;border-color:#205846}
-.lo-time-grid button.selected span{background:#205846;color:#fff}
+.lo-time-grid button.selected .lo-time-state{background:#205846;color:#fff}
 .lo-info{border:1px solid #a1b2a7;border-radius:10px;overflow:hidden;margin:22px 0 16px;background:#e4efe9}
 .lo-info>button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:59px;background:transparent;color:#25463e;border:0;text-align:left;padding:13px 15px}
 .lo-info>button span{display:inline-flex}
@@ -63,7 +63,7 @@
 
 /* Slutversion: badge in upper right of each time tile, never beneath the time */
 .lo-time-grid button{position:relative;display:block;min-height:116px;padding:14px 12px;text-align:left;overflow:hidden}
-.lo-time-grid button .lo-time-hour{display:block;font-size:15px;padding-right:4px;margin-bottom:14px}
+.lo-time-grid button .lo-time-hour{display:block;align-self:auto;border:0;border-radius:0;background:transparent;color:inherit;font-size:15px;font-weight:400;padding:0 74px 0 0;margin:0 0 14px;line-height:1.35}
 .lo-time-grid button .lo-time-state{position:absolute;top:12px;right:9px;min-width:38px;align-self:unset;font-size:11px;line-height:1.3;background:#fff;border:1px solid #205846;border-radius:99px;padding:2px 6px;text-align:center}
 .lo-time-grid button small{display:block;margin-top:12px;font-size:12px;color:#5a7165}
 .lo-time-grid button.selected .lo-time-state{background:#205846;color:white}
@@ -86,7 +86,7 @@
  .lo-book-actions .lo-primary:only-child{width:100%}
  .lo-book-panel form:has(.lo-choice-pills) .lo-book-actions .lo-primary{width:100%}
  .lo-book-panel form:has(.lo-choice-pills) .lo-book-actions>span{display:none}
- .lo-time-grid button .lo-time-hour{padding-right:70px}
+ .lo-time-grid button .lo-time-hour{padding-right:74px}
 }
 
 @media(max-width:540px){.lo-book-actions:has(>span)>span{display:none}.lo-book-actions:has(>span)>.lo-primary{width:100%}}

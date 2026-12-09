@@ -39,7 +39,7 @@ test('Required booking fields prevent progress and requests are not falsely conf
   await expect(page.getByRole('heading',{name:'Granska bokningen'})).toBeVisible();
   await page.getByRole('button',{name:'Bekräfta bokning'}).click();
   await expect(page.getByRole('heading',{name:'Tack för din bokning!'})).toBeVisible();
-  await expect(page.getByText('Inget har skickats, sparats eller reserverats.',{exact:false})).toBeVisible();
+  await expect(page.getByText('Prototypvisning – ingen bokning har skickats.')).toBeVisible();
 });
 test('Mobile menu and booking back navigation',async({page})=>{
   await page.setViewportSize({width:390,height:844});
@@ -239,4 +239,30 @@ test('Mobile booking first-step matches Figma option and slot hierarchy',async({
   await expect(slots.nth(1)).toContainText('8 platser kvar');
   await expect(slots.last()).toContainText('Fullbokat');
   await expect(page.getByRole('button',{name:/Fortsätt/})).toBeVisible();
+});
+
+test('Sauna time labels are plain text and only status has pill styling on mobile and desktop',async({page})=>{
+  for(const width of [390,1440]){
+    await page.setViewportSize({width,height:844});
+    await page.goto('/boka/bastu');
+    await expect(page.getByText('Lediga tider',{exact:true})).toBeVisible();
+    await expect(page.getByText('Exempeltid',{exact:true})).toHaveCount(0);
+    const slot=page.locator('.lo-time-grid button').first();
+    const hour=slot.locator('.lo-time-hour');
+    const status=slot.locator('.lo-time-state');
+    const styles=await slot.evaluate(el=>{
+      const hour=el.querySelector('.lo-time-hour'),badge=el.querySelector('.lo-time-state');
+      return {hourBorder:getComputedStyle(hour).borderTopWidth,hourRadius:getComputedStyle(hour).borderTopLeftRadius,
+        hourBackground:getComputedStyle(hour).backgroundColor,badgeBorder:getComputedStyle(badge).borderTopWidth,
+        badgeRadius:getComputedStyle(badge).borderTopLeftRadius,hourWidth:hour.getBoundingClientRect().width,
+        buttonWidth:el.getBoundingClientRect().width};
+    });
+    expect(styles.hourBorder).toBe('0px');
+    expect(styles.hourRadius).toBe('0px');
+    expect(styles.hourBackground).toBe('rgba(0, 0, 0, 0)');
+    expect(styles.badgeBorder).not.toBe('0px');
+    expect(styles.badgeRadius).not.toBe('0px');
+    await expect(hour).toContainText('12:00–13:30');
+    await expect(status).toHaveText('Välj');
+  }
 });
