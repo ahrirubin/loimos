@@ -1,5 +1,5 @@
 import React from 'react';
-const ART='/art/';
+const ART='https://raw.githubusercontent.com/ahrirubin/loimos/main/public/art/';
 function Art({name,alt='',className=''}){return <img loading="lazy" decoding="async" src={ART+name+'.svg'} className={'figma-art '+className} alt={alt}/> }
 export default function FigmaHome({Header,Footer,Top,A,packs,events}){return <><Header/><main className="figma-home">
 <section className="figma-hero" id="start"><div className="figma-hero-copy"><h1>Nära naturen.<br/>Närmare varandra.</h1><p>Bastuträdgård, naturcamping och tid tillsammans på Holmön.<br/>Öppnar preliminärt i augusti.</p><A className="button figma-pill" to="/boka/bastu">Boka bastu</A></div><Art name="hero" className="figma-hero-art" alt="Illustrerad kustmiljö på Holmön med barn, cyklar, stugor, tallar och hav"/></section>
