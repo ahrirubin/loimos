@@ -107,7 +107,7 @@ test('Footer has the Figma wave and no extra Hitta hit column',async({page})=>{
 test('Admin return-to-home link stays visible on long bookings pages',async({page})=>{
  await page.setViewportSize({width:1440,height:768});
  await page.goto('/admin');
- const home=page.getByRole('link',{name:'Till startsidan'});
+ const home=page.getByRole('link',{name:'Till startsidan',exact:true});
  await expect(home).toBeVisible();
  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
  await expect(home).toBeInViewport();
@@ -440,8 +440,8 @@ test('Main navigation Boka leads to booking landing and return link leads home',
   await page.goto('/');
   await page.getByRole('navigation',{name:'Huvudmeny'}).getByRole('link',{name:'Boka'}).click();
   await expect(page).toHaveURL(/\/boka$/);
-  await expect(page.getByRole('link',{name:'Till startsidan'})).toBeVisible();
-  await page.getByRole('link',{name:'Till startsidan'}).click();
+  await expect(page.getByRole('link',{name:'Till startsidan',exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'Till startsidan',exact:true}).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole('heading',{name:/Nära naturen/})).toBeVisible();
 });
@@ -503,4 +503,9 @@ test('Step one of each booking category has a matching back button to booking se
     await expect(page).toHaveURL(/\/boka$/);
     await expect(page.getByRole('heading',{name:'Välj din upplevelse'})).toBeVisible();
   }
+});
+
+test('Homepage browser title is exactly Loimos', async ({page})=>{
+ await page.goto('/');
+ await expect(page).toHaveTitle('Loimos');
 });

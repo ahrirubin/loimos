@@ -89,7 +89,7 @@ function App(){
   const path=locationKey.split('?')[0].replace(/\/$/,'')||'/';
   useEffect(()=>{
     if(path==='/admin')return;
-    document.title=path.startsWith('/boka')?'Boka din vistelse | Loimos':'Loimos – Bastuträdgård på Holmön';
+    document.title=path.startsWith('/boka')?'Boka din vistelse | Loimos':'Loimos';
     document.querySelector('meta[name="robots"]')?.remove();
   },[path]);
   if(path==='/admin')return <Admin A={A}/>;
