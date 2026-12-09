@@ -122,3 +122,139 @@
 .figma-venue-panel h3{font-size:2.45rem}
 .figma-venue-panel>img{grid-row:1}
 }
+/* Card composition faithfully matched to Figma Slutversion (desktop + mobile).
+   Sauna 322×199; activity 1266×361 / 392×463; event 392×469 / 392×457. */
+.figma-home .figma-sauna-options{align-items:stretch}
+.figma-home .figma-sauna-options article{
+  display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:flex-start;gap:12px;
+  min-height:199px;padding:24px 28px;border-radius:28px;
+  background:#fff9ed;
+}
+.figma-home .figma-sauna-options h3{
+  font:400 34px/1.23 Fraunces,Georgia,serif;
+  letter-spacing:0;margin:0;
+}
+.figma-home .figma-sauna-options p{
+  font:400 18px/1.5 Inter,Arial,sans-serif;
+  margin:0;
+}
+.figma-home .figma-sauna-options .figma-meta{
+  display:flex;flex-direction:column;align-items:flex-start;
+  gap:12px;width:100%;margin:0;padding:0;border:0;
+  font:500 18px/1.5 Inter,Arial,sans-serif;
+}
+.figma-home .figma-sauna-options .figma-meta a{
+  display:inline-block;color:#3e735a;font:500 18px/1.22 Inter,Arial,sans-serif;
+  text-decoration:underline;text-underline-offset:3px;white-space:nowrap;
+}
+.figma-home .figma-offer{
+  grid-template-columns:minmax(0,500fr) minmax(0,600fr);
+  align-items:center;gap:16px;
+  padding:16px 24px 24px 16px;border-radius:28px;
+  min-height:0;
+}
+.figma-home .figma-offer>img{
+  width:100%;height:auto;aspect-ratio:500/321;
+  object-fit:contain;object-position:center;
+  border-radius:20px;align-self:center;
+}
+.figma-home .figma-offer>div{
+  min-height:0;padding:0;
+  display:flex;flex-direction:column;justify-content:center;align-self:center;
+}
+.figma-home .figma-offer h3{
+  font:400 34px/1.24 Fraunces,Georgia,serif;
+  letter-spacing:0;margin:0 0 16px;
+}
+.figma-home .figma-offer p{
+  font:400 18px/1.5 Inter,Arial,sans-serif;
+  margin:0 0 16px;
+}
+.figma-home .figma-offer .figma-meta{
+  margin:0;padding-top:16px;border-top:1px solid #d7dcd3;
+  display:flex;flex-direction:row;align-items:center;
+  justify-content:space-between;gap:16px;
+  font:500 18px/1.5 Inter,Arial,sans-serif;
+}
+.figma-home .figma-offer .figma-meta a,
+.figma-home .figma-offer .figma-meta .figma-placeholder-action{
+  font:500 18px/1.2 Inter,Arial,sans-serif;
+  color:#25463e;text-decoration:underline;text-underline-offset:3px;
+  white-space:nowrap;
+}
+.figma-home .figma-event-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.figma-home .figma-event-card{
+  min-height:0;display:flex;flex-direction:column;
+  border-radius:28px;overflow:hidden;background:#fff;
+}
+.figma-home .figma-event-card>img{
+  width:100%;height:auto;aspect-ratio:392/245;
+  object-fit:cover;flex-shrink:0;
+}
+.figma-home .figma-event-info{
+  display:flex;flex-direction:column;flex:1;
+  padding:18px 24px 24px;
+}
+.figma-home .figma-event-info h3{
+  font:400 34px/1.24 Fraunces,Georgia,serif;
+  letter-spacing:0;margin:0 0 16px;
+}
+.figma-home .figma-event-info p{
+  font:400 18px/1.5 Inter,Arial,sans-serif;
+  margin:0 0 18px;
+}
+.figma-home .figma-event-info .figma-meta{
+  display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:flex-start;gap:16px;
+  margin-top:auto;padding-top:16px;border-top:1px solid #d7dcd3;
+  font:500 18px/1.5 Inter,Arial,sans-serif;
+}
+.figma-home .figma-event-info .figma-event-note{
+  font:500 18px/1.2 Inter,Arial,sans-serif;
+  color:#25463e;opacity:1;font-style:normal;text-decoration:underline;
+  text-underline-offset:3px;
+}
+.figma-home .figma-placeholder-action{cursor:default}
+@media (max-width:780px){
+  .figma-home .figma-offer{
+    grid-template-columns:1fr;gap:16px;
+    padding:16px 20px 24px 16px;
+  }
+  .figma-home .figma-offer>img{
+    width:100%;height:auto;aspect-ratio:356/228;
+    object-fit:contain;border-radius:14px;
+  }
+  .figma-home .figma-offer>div{
+    align-self:stretch;width:100%;padding:0;
+  }
+  .figma-home .figma-offer h3{font-size:24px;line-height:1.45;margin:0 0 16px}
+  .figma-home .figma-offer p{font-size:16px;line-height:1.5;margin:0 0 16px}
+  .figma-home .figma-offer .figma-meta{
+    flex-direction:column;align-items:flex-start;gap:16px;
+    font-size:16px;
+  }
+  .figma-home .figma-offer .figma-meta a,
+  .figma-home .figma-offer .figma-meta .figma-placeholder-action{
+    font-size:16px;white-space:normal;
+  }
+  .figma-home .figma-event-grid{gap:20px}
+  .figma-home .figma-event-info{padding:18px 20px 24px}
+  .figma-home .figma-event-info h3{font-size:24px;line-height:1.45}
+  .figma-home .figma-event-info p{font-size:16px;line-height:1.5}
+  .figma-home .figma-event-info .figma-meta{font-size:16px;line-height:1.5}
+  .figma-home .figma-event-info .figma-event-note{font-size:16px}
+}
+@media (max-width:560px){
+  .figma-home .figma-sauna-options article{
+    min-height:190px;padding:24px 28px;gap:12px;
+  }
+  .figma-home .figma-sauna-options h3{font-size:24px;line-height:1.45}
+  .figma-home .figma-sauna-options p{font-size:16px;line-height:1.5}
+  .figma-home .figma-sauna-options .figma-meta{font-size:16px;gap:12px}
+  .figma-home .figma-sauna-options .figma-meta a{font-size:16px}
+  .figma-home .figma-event-grid{grid-template-columns:1fr}
+  .figma-home .figma-event-card>img{
+    width:100%;height:auto;max-height:none;aspect-ratio:392/245;
+  }
+}

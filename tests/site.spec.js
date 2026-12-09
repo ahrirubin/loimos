@@ -266,3 +266,46 @@ test('Sauna time labels are plain text and only status has pill styling on mobil
     await expect(status).toHaveText('Välj');
   }
 });
+
+test('Home cards reflect Figma card structure at desktop and mobile',async({page})=>{
+  for(const width of [1440,440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/');
+    const sauna=page.locator('.figma-sauna-options article').first();
+    const meta=sauna.locator('.figma-meta');
+    const activity=page.locator('.figma-offer--activities');
+    const event=page.locator('.figma-event-card').first();
+    const saunaCSS=await sauna.evaluate(el=>{
+      const meta=el.querySelector('.figma-meta');
+      return {radius:getComputedStyle(el).borderTopLeftRadius,
+        direction:getComputedStyle(meta).flexDirection,
+        border:getComputedStyle(meta).borderTopWidth,
+        size:parseFloat(getComputedStyle(el.querySelector('h3')).fontSize)};
+    });
+    expect(saunaCSS.radius).toBe('28px');
+    expect(saunaCSS.direction).toBe('column');
+    expect(saunaCSS.border).toBe('0px');
+    expect(saunaCSS.size).toBe(width===1440?34:24);
+    const activityCSS=await activity.evaluate(el=>{
+      const img=el.querySelector('img');const info=el.querySelector('div');
+      return {fit:getComputedStyle(img).objectFit,
+        radius:getComputedStyle(el).borderTopLeftRadius,
+        direction:getComputedStyle(el.querySelector('.figma-meta')).flexDirection,
+        title:parseFloat(getComputedStyle(el.querySelector('h3')).fontSize)};
+    });
+    expect(activityCSS.fit).toBe('contain');
+    expect(activityCSS.radius).toBe('28px');
+    expect(activityCSS.direction).toBe(width===1440?'row':'column');
+    expect(activityCSS.title).toBe(width===1440?34:24);
+    const eventCSS=await event.evaluate(el=>({
+      radius:getComputedStyle(el).borderTopLeftRadius,
+      bottomDirection:getComputedStyle(el.querySelector('.figma-meta')).flexDirection,
+      title:parseFloat(getComputedStyle(el.querySelector('h3')).fontSize),
+      imageRatio:getComputedStyle(el.querySelector('img')).aspectRatio
+    }));
+    expect(eventCSS.radius).toBe('28px');
+    expect(eventCSS.bottomDirection).toBe('column');
+    expect(eventCSS.title).toBe(width===1440?34:24);
+    expect(eventCSS.imageRatio).toBe('392 / 245');
+  }
+});
