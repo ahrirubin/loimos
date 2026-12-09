@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { ArrowUp, Menu, X } from 'lucide-react';
 import FigmaHome from './FigmaHome.jsx';
 import Booking from './Booking.jsx';
+import BookingLanding from './BookingLanding.jsx';
 import Admin from './Admin.jsx';
 import './styles.css';
 import './figma.css';
@@ -40,7 +41,9 @@ function Header(){
     document.addEventListener('keydown',onKey);
     return()=>document.removeEventListener('keydown',onKey);
   },[]);
-  const links=[['#start','Startsida'],['#bastu','Bastuträdgården'],['#upplevelser','Upplevelser'],['#camping','Camping'],['#event','Händer nu']];
+  const onHome=window.location.pathname==='/' || window.location.pathname==='';
+  const links=[['#start','Startsida'],['#bastu','Bastuträdgården'],['#upplevelser','Upplevelser'],['#camping','Camping'],['#event','Händer nu']]
+    .map(([href,label])=>[onHome?href:'/'+href,label]);
   return <header className="header figma-header">
     <div className="container bar">
       <A to="/" className="logo" onClick={()=>setOpen(false)}>LOIMOS</A>
@@ -49,13 +52,13 @@ function Header(){
       </button>
       <nav id="lo-nav" className={'nav'+(open?' open':'')} aria-label="Huvudmeny">
         {links.map(([href,label])=><a href={href} key={href} onClick={()=>setOpen(false)}>{label}</a>)}
-        <A to="/boka/bastu" className="button" onClick={()=>setOpen(false)}>Boka</A>
+        <A to="/boka" className="button" onClick={()=>setOpen(false)}>Boka</A>
       </nav>
     </div>
   </header>;
 }
 function Footer(){
-  const links=[['#bastu','Bastuträdgården'],['#upplevelser','Upplevelser & Camping'],['#event','Aktiviteter & event'],['/boka/bastu','Bokning']];
+  const links=[['#bastu','Bastuträdgården'],['#upplevelser','Upplevelser & Camping'],['#event','Aktiviteter & event'],['/boka','Bokning']];
   return <footer className="footer lo-figma-footer"><div className="lo-footer-inner">
     <div className="lo-footer-brand"><div className="lo-footer-logo">LOIMOS</div><p>Bastuträdgård · Holmön · Västerbotten</p></div>
     <nav className="lo-footer-nav" aria-label="Sidfot">
@@ -86,10 +89,11 @@ function App(){
   const path=locationKey.split('?')[0].replace(/\/$/,'')||'/';
   useEffect(()=>{
     if(path==='/admin')return;
-    document.title=path.startsWith('/boka/')?'Boka din vistelse | Loimos':'Loimos – Bastuträdgård på Holmön';
+    document.title=path.startsWith('/boka')?'Boka din vistelse | Loimos':'Loimos – Bastuträdgård på Holmön';
     document.querySelector('meta[name="robots"]')?.remove();
   },[path]);
   if(path==='/admin')return <Admin A={A}/>;
+  if(path==='/boka')return <BookingLanding Header={Header} Footer={Footer} A={A}/>;
   if(path.startsWith('/boka/'))return <Booking key={locationKey} type={path.split('/')[2]} A={A}/>;
   if(path!=='/')return <main className="container lo-not-found" id="main"><h1>Sidan finns inte</h1><p>Kontrollera adressen eller återgå till startsidan.</p><A className="button" to="/">Till startsidan</A></main>;
   return <FigmaHome Header={Header} Footer={Footer} Top={Top} A={A} packs={packs} events={events}/>;

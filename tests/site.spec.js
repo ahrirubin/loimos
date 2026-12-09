@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-const routes=['/','/boka/bastu','/boka/upplevelsepaket','/boka/naturcamping','/boka/hela-loimos','/admin'];
+const routes=['/','/boka','/boka/bastu','/boka/upplevelsepaket','/boka/naturcamping','/boka/hela-loimos','/admin'];
 for(const route of routes){
   test('Structure and WCAG automated audit: '+route,async({page})=>{
     await page.goto(route);
@@ -406,4 +406,41 @@ test('Camping and Activities cards have 16px padding on all sides',async({page})
    expect(padding).toEqual(['16px','16px','16px','16px']);
   }
  }
+});
+
+test('Booking landing displays four distinct responsive illustrated categories with working routes',async({page})=>{
+  const expected=[
+    ['/boka/bastu','Bastuträdgården'],
+    ['/boka/naturcamping','Naturcamping'],
+    ['/boka/upplevelsepaket','Upplevelsepaket'],
+    ['/boka/hela-loimos','Hela Loimos']
+  ];
+  for(const width of [1440,768,390]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/boka');
+    await expect(page.getByRole('heading',{name:'Välj din upplevelse'})).toBeVisible();
+    const cards=page.locator('.lo-category-card');
+    await expect(cards).toHaveCount(4);
+    for(const [href,title] of expected){
+      const card=cards.filter({has:page.getByRole('heading',{name:title,exact:true})});
+      await expect(card).toBeVisible();
+      await expect(card.locator('img[alt]')).toBeVisible();
+      await expect(card.locator('.lo-category-action')).toHaveAttribute('href',href);
+    }
+    const columns=await page.locator('.lo-category-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    expect(columns).toBe(width>=1130?4:width>=600?2:1);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+  }
+  await page.getByRole('link',{name:/Boka bastu – Bastuträdgården/}).click();
+  await expect(page).toHaveURL(/\/boka\/bastu$/);
+  await expect(page.getByRole('heading',{level:1,name:/Boka bastu/})).toBeVisible();
+});
+
+test('Main navigation Boka leads to the landing page and section links return home',async({page})=>{
+  await page.goto('/');
+  await page.getByRole('navigation',{name:'Huvudmeny'}).getByRole('link',{name:'Boka'}).click();
+  await expect(page).toHaveURL(/\/boka$/);
+  await page.getByRole('navigation',{name:'Huvudmeny'}).getByRole('link',{name:'Bastuträdgården'}).click();
+  await expect(page).toHaveURL(/\/#bastu$/);
+  await expect(page.locator('#bastu')).toBeVisible();
 });
