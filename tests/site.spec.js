@@ -444,3 +444,14 @@ test('Main navigation Boka leads to the landing page and section links return ho
   await expect(page).toHaveURL(/\/#bastu$/);
   await expect(page.locator('#bastu')).toBeVisible();
 });
+
+test('Homepage hero, header and footer booking links open the booking landing',async({page})=>{
+ await page.goto('/');
+ const links=[page.locator('.figma-hero').getByRole('link',{name:'Boka bastu'}),page.getByRole('navigation',{name:'Huvudmeny'}).getByRole('link',{name:'Boka',exact:true}),page.getByRole('navigation',{name:'Sidfot'}).getByRole('link',{name:'Bokning'})];
+ for(const link of links){
+  await expect(link).toHaveAttribute('href','/boka');
+ }
+ await links[0].click();
+ await expect(page).toHaveURL(/\/boka$/);
+ await expect(page.getByRole('heading',{name:'Välj din upplevelse'})).toBeVisible();
+});
