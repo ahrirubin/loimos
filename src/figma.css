@@ -258,3 +258,39 @@
     width:100%;height:auto;max-height:none;aspect-ratio:392/245;
   }
 }
+
+/* Editorial typography refinement: the sauna remains the visual priority.
+   Keep accessible 16px body copy, fluid headings and clear tap targets. */
+.figma-home .figma-sauna-options h3,
+.figma-home .figma-offer h3,
+.figma-home .figma-event-info h3{
+  font-size:clamp(24px,2.1vw,30px);
+  line-height:1.28;
+}
+.figma-home .figma-package-card h3{font-size:clamp(24px,2.1vw,30px);line-height:1.28}
+.figma-home .figma-sauna-options p,
+.figma-home .figma-sauna-options .figma-meta,
+.figma-home .figma-sauna-options .figma-meta a,
+.figma-home .figma-offer p,
+.figma-home .figma-offer .figma-meta,
+.figma-home .figma-offer .figma-meta a,
+.figma-home .figma-offer .figma-meta .figma-placeholder-action,
+.figma-home .figma-event-info p,
+.figma-home .figma-event-info .figma-meta,
+.figma-home .figma-event-info .figma-event-note{
+  font-size:16px;
+  line-height:1.5;
+}
+.figma-home .figma-card-info p{font-size:16px;line-height:1.5}
+.figma-home .figma-event-info h3{margin-bottom:12px}
+.figma-home .figma-sauna-options .figma-meta a,
+.figma-home .figma-offer .figma-meta a,
+.figma-home .figma-package-card .figma-meta a{
+  display:inline-flex;align-items:center;min-height:44px;
+}
+@media(max-width:780px){
+  .figma-home .figma-sauna-options h3,
+  .figma-home .figma-offer h3,
+  .figma-home .figma-event-info h3,
+  .figma-home .figma-package-card h3{font-size:24px;line-height:1.35}
+}

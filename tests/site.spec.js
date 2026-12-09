@@ -285,7 +285,7 @@ test('Home cards reflect Figma card structure at desktop and mobile',async({page
     expect(saunaCSS.radius).toBe('28px');
     expect(saunaCSS.direction).toBe('column');
     expect(saunaCSS.border).toBe('0px');
-    expect(saunaCSS.size).toBe(width===1440?34:24);
+    expect(saunaCSS.size).toBe(width===1440?30:24);
     const activityCSS=await activity.evaluate(el=>{
       const img=el.querySelector('img');const info=el.querySelector('div');
       return {fit:getComputedStyle(img).objectFit,
@@ -296,7 +296,7 @@ test('Home cards reflect Figma card structure at desktop and mobile',async({page
     expect(activityCSS.fit).toBe('contain');
     expect(activityCSS.radius).toBe('28px');
     expect(activityCSS.direction).toBe(width===1440?'row':'column');
-    expect(activityCSS.title).toBe(width===1440?34:24);
+    expect(activityCSS.title).toBe(width===1440?30:24);
     const eventCSS=await event.evaluate(el=>({
       radius:getComputedStyle(el).borderTopLeftRadius,
       bottomDirection:getComputedStyle(el.querySelector('.figma-meta')).flexDirection,
@@ -305,7 +305,7 @@ test('Home cards reflect Figma card structure at desktop and mobile',async({page
     }));
     expect(eventCSS.radius).toBe('28px');
     expect(eventCSS.bottomDirection).toBe('column');
-    expect(eventCSS.title).toBe(width===1440?34:24);
+    expect(eventCSS.title).toBe(width===1440?30:24);
     expect(eventCSS.imageRatio).toBe('392 / 245');
   }
 });
@@ -326,5 +326,28 @@ test('Header, content and footer align on matching horizontal rails',async({page
       expect(Math.abs(bounds.nav[edge]-bounds.content[edge])).toBeLessThanOrEqual(1);
       expect(Math.abs(bounds.footer[edge]-bounds.content[edge])).toBeLessThanOrEqual(1);
     }
+  }
+});
+
+test('Card typography is readable, restrained and keeps sauna CTA usable', async ({page})=>{
+  for(const width of [1440,390]){
+    await page.setViewportSize({width,height:844});await page.goto('/');
+    const results=await page.evaluate(()=>{
+      const sample=s=>{const el=document.querySelector(s),cs=getComputedStyle(el);return{size:parseFloat(cs.fontSize),line:parseFloat(cs.lineHeight)}};
+      return {
+        saunaHeading:sample('.figma-sauna-options h3'),
+        saunaBody:sample('.figma-sauna-options p'),
+        activityBody:sample('.figma-offer--activities p'),
+        eventBody:sample('.figma-event-info p')
+      };
+    });
+    expect(results.saunaHeading.size).toBeGreaterThanOrEqual(24);
+    expect(results.saunaHeading.size).toBeLessThanOrEqual(30);
+    for(const key of ['saunaBody','activityBody','eventBody']){
+      expect(results[key].size).toBeGreaterThanOrEqual(16);
+      expect(results[key].line).toBeGreaterThanOrEqual(24);
+    }
+    const booking=page.getByRole('link',{name:'Boka bastu'});
+    await expect(booking).toBeVisible();
   }
 });
