@@ -12,7 +12,7 @@
 .figma-hero{background:#e4efe9}
 .figma-hero-copy{text-align:center;padding:80px 20px 46px;max-width:1000px;margin:auto}
 .figma-hero h1{font-size:clamp(3.1rem,5.4vw,5.8rem);margin:0 0 24px;font-weight:600;letter-spacing:-.028em;line-height:1.06}
-.figma-hero p{font-size:1.03rem;margin:0 auto 30px;max-width:760px}
+.figma-hero p{font-size:1.03rem;font-weight:500;margin:0 auto 30px;max-width:760px}
 .figma-hero-art{width:100%;height:auto;max-height:520px;object-fit:cover!important;object-position:center bottom}
 .figma-sauna{background:#d8ebf0;padding:72px 0 88px}
 .figma-sauna-feature{display:grid;grid-template-columns:1fr .95fr;gap:46px;align-items:center}
