@@ -90,3 +90,6 @@
 }
 
 @media(max-width:540px){.lo-book-actions:has(>span)>span{display:none}.lo-book-actions:has(>span)>.lo-primary{width:100%}}
+
+/* Maintain WCAG AA contrast on the pale-green selected time slot. */
+.lo-time-grid button small{color:#4c6155}
