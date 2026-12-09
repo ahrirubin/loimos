@@ -303,10 +303,10 @@ test('Home cards reflect Figma card structure at desktop and mobile',async({page
       title:parseFloat(getComputedStyle(el.querySelector('h3')).fontSize),
       imageRatio:getComputedStyle(el.querySelector('img')).aspectRatio
     }));
-    expect(eventCSS.radius).toBe('28px');
+    expect(eventCSS.radius).toBe('26px');
     expect(eventCSS.bottomDirection).toBe('column');
     expect(eventCSS.title).toBe(width===1440?30:24);
-    expect(eventCSS.imageRatio).toBe('392 / 245');
+    expect(eventCSS.imageRatio).toBe('392 / 280');
   }
 });
 
