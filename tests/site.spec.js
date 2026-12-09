@@ -159,3 +159,31 @@ test('Mobile admin details open as fixed bottom-sheet overlay, can close, and st
   await page.keyboard.press('Escape');
   await expect(details).toHaveCount(0);
 });
+
+test('Figma mobile sheet matches reference spacing, status badges and card order',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/admin');
+ await page.locator('.lo-admin-item').filter({hasText:'Gemensam bastu'}).click();
+ const sheet=page.getByRole('dialog',{name:'Bokningsdetaljer'});
+ await expect(sheet).toBeVisible();
+ const metrics=await sheet.evaluate(el=>{
+  const cards=[...el.querySelectorAll('.lo-admin-party-card')];
+  const title=el.querySelector('.lo-admin-detail-head h2');
+  const css=getComputedStyle(el);
+  return {top:el.getBoundingClientRect().top,left:el.getBoundingClientRect().left,
+    width:el.getBoundingClientRect().width,paddingLeft:parseFloat(css.paddingLeft),
+    radius:parseFloat(css.borderTopLeftRadius),fontSize:parseFloat(getComputedStyle(title).fontSize),
+    cards:cards.map(c=>({height:c.getBoundingClientRect().height,marginBottom:getComputedStyle(c).marginBottom})),
+    badges:[...el.querySelectorAll('.lo-admin-status')].map(e=>({text:e.textContent.trim(),tag:e.tagName,textAlign:getComputedStyle(e).textAlign}))
+  };
+ });
+ expect(metrics.width).toBe(390);
+ expect(metrics.left).toBe(0);
+ expect(metrics.paddingLeft).toBe(20);
+ expect(metrics.radius).toBe(20);
+ expect(metrics.fontSize).toBe(24);
+ expect(metrics.cards).toHaveLength(3);
+ expect(metrics.badges.map(x=>x.text)).toEqual(['Bekräftad','Väntar på svar','Ny förfrågan']);
+ expect(metrics.badges.every(x=>x.tag==='BUTTON'&&x.textAlign==='center')).toBe(true);
+ await sheet.getByRole('button',{name:/Ändra status för LO-1003/}).click();
+ await expect(sheet.getByRole('button',{name:/Ändra status för LO-1003/})).toContainText('Bekräftad');
+});

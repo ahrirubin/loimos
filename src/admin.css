@@ -115,3 +115,32 @@
  .lo-admin-status.waiting{background:#baa05e}
  .lo-admin-status.new{background:#fff9ed}
 }
+
+/* Exact Figma mobile bottom sheet: 390px/844px reference, 20px inset,
+   24px section rhythm and native-looking pill badges, not dropdowns. */
+.lo-admin-party-row{display:block}
+.lo-admin-status{display:inline-flex;align-items:center;justify-content:center;min-width:0;max-width:100%;
+  width:auto;min-height:0;appearance:none;border:1px solid transparent;border-radius:6px;
+  padding:8px;color:#25463e;font:700 14px/1.2 Inter,Arial,sans-serif;
+  text-align:center;white-space:nowrap;cursor:pointer}
+.lo-admin-status.confirmed{background:#e4efe9}
+.lo-admin-status.waiting{background:#baa05e}
+.lo-admin-status.new{background:#fff9ed;border-color:#d7dcd3}
+@media(max-width:740px){
+ .lo-admin-detail[role="dialog"]{padding:20px 20px max(28px, env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
+ .lo-admin-detail-head{margin:0 0 24px;min-height:29px}
+ .lo-admin-detail-head h2{font:700 24px/1.1 Inter,Arial,sans-serif;margin:0}
+ .lo-admin-detail-head button{width:32px;min-width:32px;height:32px;font-size:16px}
+ .lo-admin-detail[role="dialog"]>p{margin:0 0 8px;line-height:1.2;font-size:16px}
+ .lo-admin-detail[role="dialog"] .lo-admin-party-count{font:700 20px/1.2 Inter,Arial,sans-serif;margin-bottom:24px}
+ .lo-admin-detail[role="dialog"] h3{margin:0 0 24px;padding-top:20px;border-top:1px solid #d7dcd3;font:700 16px/1.2 Inter,Arial,sans-serif}
+ .lo-admin-party-card{margin:0 0 24px;padding:20px;border:1px solid #d7dcd3;border-radius:8px}
+ .lo-admin-party-row strong{display:block;margin:0 0 12px;font:700 16px/1.25 Inter,Arial,sans-serif}
+ .lo-admin-party-card p{margin:0 0 12px;font:400 14px/1.2 Inter,Arial,sans-serif;color:#3e735a}
+ .lo-admin-party-card p:last-of-type{margin-bottom:12px}
+ .lo-admin-status{display:inline-flex;width:auto;min-width:0;max-width:100%;min-height:0;
+  margin:0;padding:8px;border-radius:6px;border:1px solid transparent;
+  font:700 14px/1.2 Inter,Arial,sans-serif;text-align:center;white-space:nowrap}
+ .lo-admin-status.new{border-color:#d7dcd3}
+ .lo-admin-party-card:last-of-type{margin-bottom:0}
+}

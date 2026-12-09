@@ -120,10 +120,14 @@ export default function Admin({A}){
            <p className="lo-admin-party-count">{active.parties} sällskap · {active.people} personer</p>
            <h3>Bokade sällskap</h3>
            {active.bookings.filter(b=>status==='Alla statusar'||b.status===status).map(booking=><article className="lo-admin-party-card" key={booking.ref}>
-             <div className="lo-admin-party-row"><strong>{booking.name}</strong><select className={'lo-admin-status '+statusClass[booking.status]} aria-label={'Status för '+booking.ref} value={booking.status} onChange={e=>setUpdatedStatuses(prev=>({...prev,[booking.ref]:e.target.value}))}>
-               {statusNames.slice(1).map(x=><option key={x}>{x}</option>)}
-             </select></div>
+             <div className="lo-admin-party-row"><strong>{booking.name}</strong></div>
              <p>{booking.ref} · {booking.people} personer</p><p>{booking.price}</p>
+             <button type="button" className={'lo-admin-status '+statusClass[booking.status]}
+               aria-label={'Ändra status för '+booking.ref+'. Nuvarande status: '+booking.status}
+               title="Tryck för att växla status i prototypen"
+               onClick={()=>setUpdatedStatuses(prev=>({...prev,[booking.ref]:statusNames[(statusNames.indexOf(booking.status)%3)+1]}))}>
+               {booking.status}
+             </button>
            </article>)}
            <p className="lo-admin-disclaimer">Demodata från designen – inga verkliga bokningar.</p>
          </section>}
