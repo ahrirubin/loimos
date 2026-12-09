@@ -378,10 +378,22 @@ test('Short nav, natural hero artwork and more compact sauna and package cards',
   }
 });
 
-test('Event section matches cyclist shirt coral and keeps accessible heading contrast',async({page})=>{
-  await page.goto('/');
-  const section=page.locator('.figma-events');
-  await expect(section).toHaveCSS('background-color','rgb(216, 129, 113)');
-  await expect(section.locator('h2')).toHaveCSS('color','rgb(21, 53, 45)');
-  await expect(section.locator('.figma-event-card').first()).toHaveCSS('background-color','rgb(255, 255, 255)');
+test('Event section follows approved sage-card layout',async({page})=>{
+  for(const width of [1440,390]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/');
+    const section=page.locator('.figma-events');
+    await expect(section).toHaveCSS('background-color','rgb(229, 239, 233)');
+    await expect(section.locator('h2')).toHaveCSS('color','rgb(37, 70, 62)');
+    const card=section.locator('.figma-event-card').first();
+    await expect(card).toHaveCSS('background-color','rgb(255, 255, 255)');
+    const measured=await card.evaluate(el=>{
+      const img=el.querySelector('img');
+      const c=el.getBoundingClientRect(),i=img.getBoundingClientRect();
+      return {inset:i.left-c.left,radius:getComputedStyle(img).borderTopLeftRadius};
+    });
+    expect(measured.inset).toBeGreaterThanOrEqual(17);
+    expect(measured.radius).toBe('18px');
+    await expect(section.getByText('Visa alla event',{exact:true})).toBeVisible();
+  }
 });

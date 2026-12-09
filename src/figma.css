@@ -52,7 +52,7 @@
 .figma-offer>div{padding:24px 23px 18px 0;display:flex;flex-direction:column;min-width:0}
 .figma-offer h3{font-size:2.1rem;margin:0 0 13px}
 .figma-offer p{font-size:.97rem;margin:0 0 24px}
-.figma-events{background:#d88171;padding:82px 0 88px}
+.figma-events{background:#e5efe9;padding:82px 0 88px}
 .figma-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .figma-event-card{overflow:hidden;background:white;border-radius:20px;min-width:0;display:flex;flex-direction:column}
 .figma-event-card>img{width:100%;aspect-ratio:392/245;object-fit:cover}
@@ -377,3 +377,55 @@
 /* Match the pink shirt of the cyclist in the original hero artwork (#D88171).
    The heading uses deeper green for WCAG AA contrast on this coral shade. */
 .figma-home .figma-events > .figma-inner > h2{color:#15352d}
+
+/* Event section reference: sage background, inset illustrations and centered CTA. */
+.figma-home .figma-events{background:#e5efe9}
+.figma-home .figma-events > .figma-inner > h2{color:#25463e}
+.figma-home .figma-event-grid{gap:32px}
+.figma-home .figma-event-card{
+  padding:22px 22px 0;
+  border-radius:26px;
+  background:#fff;
+  overflow:hidden;
+}
+.figma-home .figma-event-card>img{
+  width:100%;
+  height:auto;
+  aspect-ratio:392/280;
+  object-fit:cover;
+  border-radius:18px;
+  flex-shrink:0;
+}
+.figma-home .figma-event-info{padding:24px 0 24px}
+.figma-home .figma-event-info h3{margin:0 0 12px}
+.figma-home .figma-event-info p{margin:0 0 18px}
+.figma-home .figma-event-info .figma-meta{
+  padding-top:16px;
+  gap:12px;
+}
+.figma-home .figma-events-cta{
+  display:flex;
+  justify-content:center;
+  margin-top:42px;
+}
+.figma-home .figma-events-all{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:200px;
+  min-height:48px;
+  font-size:16px;
+  font-weight:600;
+  text-decoration:none;
+  cursor:default;
+}
+@media(max-width:780px){
+  .figma-home .figma-event-grid{gap:20px}
+  .figma-home .figma-event-card{padding:18px 18px 0}
+  .figma-home .figma-event-info{padding:20px 0 24px}
+  .figma-home .figma-event-card>img{max-height:none;aspect-ratio:392/280}
+}
+@media(max-width:560px){
+  .figma-home .figma-event-card{padding:18px 18px 0}
+  .figma-home .figma-events-cta{margin-top:32px}
+}
