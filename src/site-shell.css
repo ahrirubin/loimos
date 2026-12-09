@@ -58,3 +58,24 @@ body{background:var(--cream)}
 @media(max-width:1220px){.lo-footer-inner{padding-inline:32px;gap:35px;grid-template-columns:minmax(260px,400px) 1fr}.lo-footer-logo{font-size:clamp(46px,5vw,62px)}.lo-footer-nav{gap:16px}.lo-footer-nav a{font-size:14px}}
 @media(max-width:850px){.lo-footer-inner{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;gap:28px;padding:48px 24px}.lo-footer-brand p{margin-top:17px;font-size:15px;white-space:normal}.lo-footer-nav{justify-content:flex-start}}
 @media(max-width:560px){.lo-figma-footer{min-height:360px}.lo-footer-inner{min-height:360px}.lo-footer-logo{font-size:50px}.lo-footer-nav{display:grid;gap:13px}.figma-quick>.figma-art{width:170px;height:170px}}
+
+/* Align the header and footer to the exact same content rails as .figma-inner.
+   The former .container has a 1220px outer width plus 30px inner padding;
+   the section content instead uses a 1240px content width. */
+.figma-header .bar{
+  width:min(1240px,calc(100% - 64px));
+  max-width:1240px;
+  padding-inline:0;
+}
+.lo-footer-inner{
+  width:min(1240px,calc(100% - 64px));
+  max-width:1240px;
+  padding-inline:0;
+}
+@media (max-width:780px){
+  .figma-header .bar,
+  .lo-footer-inner{
+    width:min(calc(100% - 38px),650px);
+    padding-inline:0;
+  }
+}

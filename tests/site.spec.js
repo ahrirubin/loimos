@@ -309,3 +309,22 @@ test('Home cards reflect Figma card structure at desktop and mobile',async({page
     expect(eventCSS.imageRatio).toBe('392 / 245');
   }
 });
+
+test('Header, content and footer align on matching horizontal rails',async({page})=>{
+  for(const width of [1440,1024,768,440,390]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/');
+    const bounds=await page.evaluate(()=>{
+      const rect=selector=>{
+        const el=document.querySelector(selector);
+        const box=el.getBoundingClientRect();
+        return {left:box.left,right:box.right};
+      };
+      return {content:rect('.figma-sauna .figma-inner'),nav:rect('.figma-header .bar'),footer:rect('.lo-footer-inner')};
+    });
+    for(const edge of ['left','right']){
+      expect(Math.abs(bounds.nav[edge]-bounds.content[edge])).toBeLessThanOrEqual(1);
+      expect(Math.abs(bounds.footer[edge]-bounds.content[edge])).toBeLessThanOrEqual(1);
+    }
+  }
+});
