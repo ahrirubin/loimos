@@ -65,6 +65,7 @@ export default function Booking({type='bastu',A}){
     requestAnimationFrame(()=>headingRef.current?.focus());
   }
   function validateFirst(){
+    if(capacityError)return capacityError;
     if(!arrival) return 'Välj ett datum för att fortsätta.';
     if(arrival<today())return 'Välj dagens datum eller ett framtida datum.';
     if(isCamping && !departure)return 'Ange avresedatum.';
