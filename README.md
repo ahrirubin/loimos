@@ -1,30 +1,36 @@
-# LOIMOS Bastuträdgård – Slutversion
+# Loimos Bastuträdgård – Figma Slutversion
 
-React/Vite implementation based on the Figma page **Slutversion** (desktop/mobile). Uses the existing artwork in `public/art`, Fraunces + Inter, and the original mint, sky-blue, cream, pink and forest-green palette.
+Responsive React/Vite prototype reproducing the **Slutversion** page of [Loimos Figma](https://www.figma.com/design/l5IhR4WcLJSQWhwaRKIkWC/Loimos-Bastutr%C3%A4dg%C3%A5rd-%E2%80%93-Webbdesign?node-id=150-93).
 
-## Run
+Uses original illustration SVGs exported directly from Figma, the original wave footer, Fraunces/Inter type, and Figma palette.
+
+## Pages
+
+- `/` – Slutversion homepage, quick links, experience packages and matching wave footer.
+- `/boka/bastu` – sauna options, dates, illustrative times (including one full slot), guest limits and form.
+- `/boka/upplevelsepaket` – Reset and Romantisk getaway.
+- `/boka/naturcamping` – arrival/departure and guest count.
+- `/boka/hela-loimos` – event type, an extra required field when `Annat` is selected, and event request form.
+- `/admin` – administration prototype based on the Figma Admin V2 screen. It is not linked publicly.
+
+## Prototype safety
+
+This is **only a prototype**. Booking requests complete the entire four-step flow and show a **clearly labelled simulated confirmation**. They **do not** send any message, make a network request, reserve availability or store customer data. All displayed times and administrative bookings are examples. Admin status changes are simulated in React state and not saved. `/admin` is intentionally reached only by direct URL, **not secured by login**; do not connect real customer data without server-side authentication and authorization.
+
+Some visual links without a destination in the design are intentionally non-interactive instead of linking to unrelated pages.
+
+## Development and tests
+
 ```bash
 npm install
 npm run dev
 npm run build
 npx playwright install chromium
-npm run test:a11y
+npm test
 ```
 
-## Routes
-- `/` – public homepage and section navigation
-- `/boka/bastu` – shared or private sauna enquiry
-- `/boka/upplevelsepaket` – Reset / Romantisk getaway
-- `/boka/naturcamping` – campsite enquiry
-- `/boka/hela-loimos` – whole-venue enquiry
-- `/admin` – administrator-only URL, **not linked from the public website**.
+Playwright + axe tests cover all public routes, mobile navigation, guest limits, optional fields, keyboard navigation, demo confirmation, full slots, admin detail toggling and responsive overflow.
 
-## Booking delivery and limitations
-The 4-stage booking flows validate **required** dates, guest count, contact name and email address; event requests also require event type and description. Dates and times are requests, **not confirmed availability**.
+## Deployment
 
-The serverless `POST /api/booking` validates input again and sends the enquiry through Resend when these three Vercel **server-side** environment variables are configured: `RESEND_API_KEY`, `LOIMOS_BOOKING_EMAIL`, and `LOIMOS_FROM_EMAIL` (verified Resend sender). Until configured, the endpoint responds with 503; **no request is sent or confirmed**. The UI offers an accessible copyable summary on failure.
-
-The admin page reproduces the design structure with clearly labelled illustrative categories. It contains **no real bookings or personal information**. It is intentionally accessible only by direct navigation to `/admin`, but **URL obscurity is not authorization**. Before connecting actual customer data, add authentication and a database with server-side access control, and keep that data entirely off the public build. No customer data is currently persisted.
-
-## Accessibility
-Native HTML form validation plus server-side validation, meaningful labels, keyboard accessible controls, semantic landmarks, focus indicators, alt text and reduced motion. Automated Playwright + axe-core checks run in GitHub Actions. Manual screen reader and zoom testing are still recommended.
+Published to the existing Vercel project `loimos` under `loimos-ahri.vercel.app`. GitHub and Vercel accounts are not connected in the project's present configuration, so the current deployment is uploaded to Vercel manually through its API; a GitHub push alone does not deploy.

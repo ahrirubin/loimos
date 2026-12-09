@@ -55,12 +55,12 @@ function Header(){
   </header>;
 }
 function Footer(){
-  return <footer className="footer"><div className="container foot-grid">
-    <div><h2>LOIMOS</h2><p>Nära naturen. Närmare varandra.<br/>Holmön, Västerbotten.</p></div>
-    <div><h3>Upptäck</h3><nav aria-label="Sidfot">
-      {[['bastu','Bastu'],['upplevelsepaket','Upplevelsepaket'],['naturcamping','Naturcamping'],['hela-loimos','Hela Loimos']].map(([path,label])=><A key={path} to={'/boka/'+path}>{label}</A>)}
-    </nav></div>
-    <div><h3>Hitta hit</h3><p>Avgiftsfri färja från Norrfjärden, cirka 45 minuter. Kontrollera alltid aktuell tidtabell.</p></div>
+  const links=[['#bastu','Bastuträdgården'],['#upplevelser','Upplevelser & Camping'],['#event','Aktiviteter & event'],['/boka/bastu','Bokning']];
+  return <footer className="footer lo-figma-footer"><div className="lo-footer-inner">
+    <div className="lo-footer-brand"><div className="lo-footer-logo">LOIMOS</div><p>Bastuträdgård · Holmön · Västerbotten</p></div>
+    <nav className="lo-footer-nav" aria-label="Sidfot">
+      {links.map(([href,label])=>href.startsWith('#')?<a key={href} href={window.location.pathname==='/'?href:'/'+href}>{label}</a>:<A key={href} to={href}>{label}</A>)}
+    </nav>
   </div></footer>;
 }
 function Top(){

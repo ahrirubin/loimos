@@ -1,82 +1,103 @@
-
-import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Search, Info, X, Menu } from 'lucide-react';
+import React,{useEffect,useMemo,useState} from 'react';
+import {ArrowLeft,Info,X,Menu,ChevronDown} from 'lucide-react';
 import './admin.css';
 
-// The design contains illustrative bookings. Never expose invented customer records
-// as real reservations or private customer data.
-const SAMPLE_CATEGORIES=[
-  {category:'Bastu',items:[['Gemensam bastu','14 aug · 16:00'],['Privat bastu','14 aug · 16:00']]},
-  {category:'Camping',items:[['14 augusti','14–16 aug'],['15 augusti','15–17 aug']]},
-  {category:'Upplevelsepaket',items:[['Reset','21–22 aug'],['Romantisk getaway','28–29 aug']]}
+// Illustrative data from the Slutversion Figma admin screen. Never real customer data.
+const examples=[
+ {id:'sauna-shared',category:'Bastu',title:'Gemensam bastu',date:'14 augusti 2027',shortDate:'14 aug',time:'16:00',parties:3,people:6,bookings:[
+  {name:'Annas Linds sällskap (2 personer)',ref:'LO-1001',people:2,price:'500 kr',status:'Bekräftad'},
+  {name:'Robin Bergs sällskap (3 personer)',ref:'LO-1002',people:3,price:'750 kr',status:'Väntar på svar'},
+  {name:'Sam Ek (1 person)',ref:'LO-1003',people:1,price:'250 kr',status:'Ny förfrågan'}]},
+ {id:'sauna-private',category:'Bastu',title:'Privat bastu',date:'14 augusti 2027',shortDate:'14 aug',time:'16:00',parties:2,people:5,bookings:[
+  {name:'Exempelsällskap A (2 personer)',ref:'LO-1004',people:2,price:'1 800 kr',status:'Bekräftad'},
+  {name:'Exempelsällskap B (3 personer)',ref:'LO-1005',people:3,price:'1 800 kr',status:'Ny förfrågan'}]},
+ {id:'camp-14',category:'Camping',title:'14 augusti',date:'14 augusti 2027',shortDate:'14 aug',time:'',parties:3,people:6,bookings:[
+  {name:'Exempelsällskap C (2 personer)',ref:'LO-1006',people:2,price:'600 kr',status:'Bekräftad'},
+  {name:'Exempelsällskap D (4 personer)',ref:'LO-1007',people:4,price:'1 200 kr',status:'Väntar på svar'}]},
+ {id:'camp-15',category:'Camping',title:'15 augusti',date:'15 augusti 2027',shortDate:'15 aug',time:'',parties:2,people:5,bookings:[
+  {name:'Exempelsällskap E (5 personer)',ref:'LO-1008',people:5,price:'750 kr',status:'Ny förfrågan'}]},
+ {id:'pack-reset',category:'Upplevelsepaket',title:'Reset',date:'21–22 augusti 2027',shortDate:'21–22 aug',time:'',parties:2,people:2,bookings:[
+  {name:'Exempelsällskap F (1 person)',ref:'LO-1009',people:1,price:'2 400 kr',status:'Bekräftad'},
+  {name:'Exempelsällskap G (1 person)',ref:'LO-1010',people:1,price:'2 400 kr',status:'Ny förfrågan'}]},
+ {id:'pack-romantic',category:'Upplevelsepaket',title:'Romantisk getaway',date:'28–29 augusti 2027',shortDate:'28–29 aug',time:'',parties:1,people:2,bookings:[
+  {name:'Exempelsällskap H (2 personer)',ref:'LO-1011',people:2,price:'4 250 kr',status:'Bekräftad'}]}
 ];
-const nav=['Översikt','Bokningar','Meddelanden','Inställningar'];
+const sections=['Översikt','Bokningar','Meddelanden','Inställningar'];
+const statusNames=['Alla statusar','Bekräftad','Väntar på svar','Ny förfrågan'];
+const statusClass={'Bekräftad':'confirmed','Väntar på svar':'waiting','Ny förfrågan':'new'};
 
 export default function Admin({A}){
-  const [section,setSection]=useState('Bokningar');
-  const [active,setActive]=useState('Gemensam bastu');
-  const [term,setTerm]=useState('');
-  const [category,setCategory]=useState('Alla kategorier');
-  const [dateFilter,setDateFilter]=useState('Alla datum');
-  const [status,setStatus]=useState('Alla statusar');
-  const [menuOpen,setMenuOpen]=useState(false);
-  const [detailOpen,setDetailOpen]=useState(true);
-  useEffect(()=>{
-    document.title='Administration – Loimos';
-    let meta=document.querySelector('meta[name="robots"]');
-    if(!meta){meta=document.createElement('meta');meta.name='robots';document.head.appendChild(meta)}
-    meta.content='noindex,nofollow,noarchive';
-    return()=>{meta.remove()};
-  },[]);
-  const categories=useMemo(()=>SAMPLE_CATEGORIES.map(group=>({
-    ...group,items:group.items.filter(([name,day])=>
-      (category==='Alla kategorier'||category===group.category)&&
-      (!term||[name,day,group.category].join(' ').toLowerCase().includes(term.toLowerCase())) &&
-      (dateFilter==='Alla datum'||day.toLowerCase().includes(dateFilter.toLowerCase()))
-    )
-  })).filter(group=>group.items.length),[term,category,dateFilter]);
-  const choose=(item)=>{setActive(item);setDetailOpen(true);setMenuOpen(false)};
-  return <main className="lo-admin" id="main">
-    <aside id="lo-admin-menu" className={'lo-admin-sidebar'+(menuOpen?' open':'')} aria-label="Administrationsmeny">
-      <A to="/" className="lo-admin-brand" aria-label="Loimos startsida">LOIMOS</A>
-      <p className="lo-admin-kicker">ADMINISTRATION</p>
-      <nav aria-label="Admin">
-        {nav.map(item=><button type="button" className={section===item?'selected':''} key={item}
-          aria-current={section===item?'page':undefined} onClick={()=>{setSection(item);setMenuOpen(false)}}>
-          {item}</button>)}
-      </nav>
-      <A to="/" className="lo-admin-back"><ArrowLeft size={17} aria-hidden="true"/> Till startsidan</A>
-    </aside>
-    <div className="lo-admin-content">
-      <button className="lo-admin-mobile-toggle" aria-expanded={menuOpen} aria-controls="lo-admin-menu" type="button" onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen?'Stäng administratörsmenyn':'Öppna administratörsmenyn'}>{menuOpen?<X/>:<Menu/>} Meny</button>
-      <div className="lo-admin-breadcrumb">Administration / {section}</div>
-      <h1>{section}</h1>
-      {section==='Bokningar'?<>
-        <p>Hitta tillfällen och se samtliga bokade sällskap.</p>
-        <div className="lo-admin-toolbar">
-          <label className="lo-admin-search"><Search size={19} aria-hidden="true"/><span className="visually-hidden">Sök namn, datum eller bokningsnummer</span><input value={term} onChange={e=>setTerm(e.target.value)} placeholder="Sök namn, datum eller bokningsnr" type="search"/></label>
-          <label><span className="visually-hidden">Kategori</span><select value={category} onChange={e=>setCategory(e.target.value)}>{['Alla kategorier','Bastu','Camping','Upplevelsepaket'].map(x=><option key={x}>{x}</option>)}</select></label>
-          <label><span className="visually-hidden">Datumfilter</span><select value={dateFilter} onChange={e=>setDateFilter(e.target.value)}>{['Alla datum','14 aug','15 aug','21–22 aug','28–29 aug'].map(x=><option key={x}>{x}</option>)}</select></label>
-          <label><span className="visually-hidden">Statusfilter</span><select value={status} onChange={e=>setStatus(e.target.value)}>{['Alla statusar','Bekräftad','Väntar på svar','Ny förfrågan'].map(x=><option key={x}>{x}</option>)}</select></label>
-        </div>
-        <p className="lo-admin-demo-note">Förhandsvisning av Figma-layouten. Inga verkliga bokningar eller personuppgifter finns i systemet.</p>
-        <div className="lo-admin-grid">
-          <div className="lo-admin-list">
-            {status!=='Alla statusar'?<div className="lo-admin-empty">Inga bokningar med vald status.</div>:categories.length?categories.map(group=><section key={group.category}>
-              <h2>{group.category}</h2>
-              {group.items.map(([name,day])=><button type="button" key={name} className={'lo-admin-item'+(active===name?' active':'')} onClick={()=>choose(name)} aria-pressed={active===name}>
-                <span><strong>{name}</strong><small>{day}</small><small>Inga verkliga bokningar</small></span><Info size={20} aria-hidden="true"/>
-              </button>)}
-            </section>):<p className="lo-admin-empty">Inga tillfällen matchar sökningen.</p>}
-          </div>
-          {detailOpen&&<section className="lo-admin-detail" aria-label="Bokningsdetaljer">
-            <div className="lo-admin-detail-head"><h2>{active}</h2><button aria-label="Stäng bokningsdetaljer" type="button" onClick={()=>setDetailOpen(false)}><X size={21}/></button></div>
-            <p>Exempelvy från Figma-designen.</p>
-            <h3>Bokade sällskap</h3>
-            <div className="lo-admin-detail-empty"><strong>Inga verkliga bokningar</strong><p>Här visas bokningar när en säker serverlösning och databas har kopplats till projektet.</p></div>
-          </section>}
-        </div>
-      </>:<section className="lo-admin-detail lo-admin-placeholder"><h2>{section}</h2><p>Den här funktionen kräver ett anslutet administrationssystem. Inga verkliga kunduppgifter lagras eller visas här.</p></section>}
-    </div>
-  </main>;
+ const [section,setSection]=useState('Bokningar');
+ const [selected,setSelected]=useState('sauna-shared');
+ const [detailsVisible,setDetailsVisible]=useState(true);
+ const [search,setSearch]=useState('');
+ const [category,setCategory]=useState('Alla kategorier');
+ const [day,setDay]=useState('Alla datum');
+ const [status,setStatus]=useState('Alla statusar');
+ const [menuOpen,setMenuOpen]=useState(false);
+ const [updatedStatuses,setUpdatedStatuses]=useState({});
+ useEffect(()=>{
+   document.title='Administration – Loimos';
+   const robots=document.createElement('meta');
+   robots.name='robots';robots.content='noindex,nofollow,noarchive';
+   document.head.appendChild(robots);
+   return()=>robots.remove();
+ },[]);
+ const bookings=useMemo(()=>examples.map(item=>({...item,bookings:item.bookings.map(b=>({...b,status:updatedStatuses[b.ref]||b.status}))})),[updatedStatuses]);
+ const filtered=useMemo(()=>bookings.filter(item=>{
+   const term=search.trim().toLocaleLowerCase('sv-SE');
+   return(category==='Alla kategorier'||category===item.category)
+     &&(day==='Alla datum'||day===item.shortDate)
+     &&(status==='Alla statusar'||item.bookings.some(b=>b.status===status))
+     &&(!term||[item.category,item.title,item.date,item.time,...item.bookings.flatMap(b=>[b.name,b.ref])].join(' ').toLocaleLowerCase('sv-SE').includes(term));
+ }),[bookings,category,day,status,search]);
+ const active=filtered.find(b=>b.id===selected);
+ function toggle(item){if(selected===item.id&&detailsVisible){setDetailsVisible(false)}else{setSelected(item.id);setDetailsVisible(true)}}
+ return <main className="lo-admin" id="main">
+   <aside id="lo-admin-menu" className={'lo-admin-sidebar'+(menuOpen?' open':'')}>
+     <A to="/" className="lo-admin-brand">LOIMOS</A>
+     <p className="lo-admin-kicker">ADMINISTRATION</p>
+     <nav aria-label="Admin">
+       {sections.map(item=><button type="button" className={section===item?'selected':''} key={item} aria-current={section===item?'page':undefined} onClick={()=>{setSection(item);setMenuOpen(false)}}>{item}</button>)}
+     </nav>
+     <A to="/" className="lo-admin-back"><ArrowLeft size={16}/> Till startsidan</A>
+   </aside>
+   <div className="lo-admin-content">
+     <button className="lo-admin-mobile-toggle" aria-expanded={menuOpen} aria-controls="lo-admin-menu" type="button" onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen?'Stäng administratörsmenyn':'Öppna administratörsmenyn'}>{menuOpen?<X/>:<Menu/>} Meny</button>
+     <div className="lo-admin-breadcrumb">Administration / {section}</div>
+     <h1>{section}</h1>
+     {section==='Bokningar'?<>
+       <p>Hitta tillfällen och se samtliga bokade sällskap.</p>
+       <div className="lo-admin-toolbar">
+         <label className="lo-admin-search"><span className="visually-hidden">Sök namn, datum eller bokningsnummer</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Sök namn, datum eller bokningsnr" type="search"/></label>
+         <label className="lo-admin-select"><span className="visually-hidden">Filtrera kategorier</span><select value={category} onChange={e=>setCategory(e.target.value)}>{['Alla kategorier','Bastu','Camping','Upplevelsepaket'].map(x=><option key={x}>{x}</option>)}</select><ChevronDown size={14} aria-hidden="true"/></label>
+         <label className="lo-admin-select"><span className="visually-hidden">Filtrera datum</span><select value={day} onChange={e=>setDay(e.target.value)}>{['Alla datum','14 aug','15 aug','21–22 aug','28–29 aug'].map(x=><option key={x}>{x}</option>)}</select><ChevronDown size={14} aria-hidden="true"/></label>
+         <label className="lo-admin-select"><span className="visually-hidden">Filtrera status</span><select value={status} onChange={e=>setStatus(e.target.value)}>{statusNames.map(x=><option key={x}>{x}</option>)}</select><ChevronDown size={14} aria-hidden="true"/></label>
+       </div>
+       <div className={'lo-admin-grid'+(!active||!detailsVisible?' no-details':'')}>
+         <div className="lo-admin-list">
+           {['Bastu','Camping','Upplevelsepaket'].map(group=>{const items=filtered.filter(b=>b.category===group);return items.length?<section key={group}><h2>{group}</h2>
+             {items.map(item=><button type="button" key={item.id} className={'lo-admin-item'+(selected===item.id&&detailsVisible?' active':'')} onClick={()=>toggle(item)} aria-expanded={selected===item.id&&detailsVisible} aria-label={(selected===item.id&&detailsVisible?'Dölj':'Visa')+' information om '+item.title}>
+               <span><strong>{item.title}</strong><small>{item.shortDate}{item.time?' · '+item.time:''}</small><small>{item.parties} {item.parties===1?'sällskap':'sällskap'} · {item.people} personer</small></span><Info size={23} aria-hidden="true"/>
+             </button>)}
+           </section>:null})}
+           {!filtered.length&&<p className="lo-admin-empty">Inga bokningar matchar filtren.</p>}
+         </div>
+         {active&&detailsVisible&&<section className="lo-admin-detail" aria-label="Bokningsdetaljer">
+           <div className="lo-admin-detail-head"><h2>{active.title}</h2><button aria-label="Stäng bokningsdetaljer" type="button" onClick={()=>setDetailsVisible(false)}><X size={21}/></button></div>
+           <p>{active.date}{active.time?' · kl '+active.time:''}</p>
+           <p className="lo-admin-party-count">{active.parties} sällskap · {active.people} personer</p>
+           <h3>Bokade sällskap</h3>
+           {active.bookings.filter(b=>status==='Alla statusar'||b.status===status).map(booking=><article className="lo-admin-party-card" key={booking.ref}>
+             <div className="lo-admin-party-row"><strong>{booking.name}</strong><select className={'lo-admin-status '+statusClass[booking.status]} aria-label={'Status för '+booking.ref} value={booking.status} onChange={e=>setUpdatedStatuses(prev=>({...prev,[booking.ref]:e.target.value}))}>
+               {statusNames.slice(1).map(x=><option key={x}>{x}</option>)}
+             </select></div>
+             <p>{booking.ref} · {booking.people} personer</p><p>{booking.price}</p>
+           </article>)}
+           <p className="lo-admin-disclaimer">Demodata från designen – inga verkliga bokningar.</p>
+         </section>}
+       </div>
+     </>:<section className="lo-admin-detail lo-admin-placeholder"><h2>{section}</h2><p>Prototypvy. Ingen information skickas, lagras eller ändras i ett riktigt administrationssystem.</p></section>}
+   </div>
+ </main>;
 }

@@ -41,8 +41,8 @@ test('Required booking fields prevent progress and requests are not falsely conf
   await expect(page.getByRole('alert')).toContainText('Bekräfta');
   await page.getByRole('checkbox').check();
   await page.getByRole('button',{name:'Skicka bokningsförfrågan'}).click();
-  await expect(page.getByRole('alert')).toContainText(/inte|skicka|konfigurerad|förfrågan/i);
-  await expect(page.getByRole('heading',{name:/Tack för din förfrågan/})).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:/Tack för din bokningsförfrågan/})).toBeVisible();
+  await expect(page.getByText('Inget har skickats, sparats eller reserverats.',{exact:false})).toBeVisible();
 });
 test('Mobile menu and booking back navigation',async({page})=>{
   await page.setViewportSize({width:390,height:844});
@@ -60,4 +60,49 @@ test('Responsive screens do not overflow at narrow widths',async({page})=>{
     await page.setViewportSize({width:320,height:680});await page.goto(path);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),path).toBe(true);
   }
+});
+
+test('Sauna time tiles show a full slot and selection labels at upper right',async({page})=>{
+  await page.goto('/boka/bastu');
+  const times=page.getByRole('group',{name:'Välj önskad tid'});
+  await expect(times.getByRole('button',{name:/14:00/})).toBeDisabled();
+  await expect(times.getByRole('button',{name:/14:00/})).toContainText('Fullbokat');
+  await times.getByRole('button',{name:/10:00/}).click();
+  await expect(times.getByRole('button',{name:/10:00/})).toContainText('Vald');
+});
+test('Guest count capacity guidance is shown immediately',async({page})=>{
+  await page.goto('/boka/bastu?val=privat');
+  await page.locator('#people').fill('11');
+  await expect(page.locator('#people-guidance')).toContainText('högst 10 personer');
+  await page.getByRole('button',{name:/Fortsätt/}).click();
+  await expect(page.getByRole('alert').last()).toContainText('högst 10 personer');
+});
+test('Other occasion reveals a required description field',async({page})=>{
+  await page.goto('/boka/hela-loimos');
+  await page.locator('#occasion').selectOption('Annat');
+  await expect(page.locator('#lo-other-occasion')).toBeVisible();
+  await expect(page.locator('#lo-other-occasion')).toHaveAttribute('required','');
+  await page.locator('#occasion').selectOption('Bröllop');
+  await expect(page.locator('#lo-other-occasion')).toHaveCount(0);
+});
+test('Admin info button closes details and list fills available width',async({page})=>{
+  await page.goto('/admin');
+  const grid=page.locator('.lo-admin-grid');
+  await expect(page.getByRole('region',{name:'Bokningsdetaljer'})).toBeVisible();
+  await page.getByRole('button',{name:'Dölj information om Gemensam bastu'}).click();
+  await expect(grid).toHaveClass(/no-details/);
+  await expect(page.getByRole('region',{name:'Bokningsdetaljer'})).toHaveCount(0);
+  await page.getByRole('button',{name:'Visa information om Gemensam bastu'}).click();
+  await expect(page.getByRole('region',{name:'Bokningsdetaljer'})).toBeVisible();
+  await page.getByRole('combobox',{name:'Filtrera kategorier'}).selectOption('Camping');
+  await expect(page.getByRole('button',{name:/information om Gemensam bastu/})).toHaveCount(0);
+});
+test('Footer has the Figma wave and no extra Hitta hit column',async({page})=>{
+  await page.goto('/');
+  const footer=page.locator('footer');
+  await expect(footer.getByText('Bastuträdgård · Holmön · Västerbotten')).toBeVisible();
+  await expect(footer.getByRole('heading',{name:'Hitta hit'})).toHaveCount(0);
+  expect(await footer.evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('footer-wave.svg');
+  expect(await page.locator('.figma-quick a img').count()).toBe(0);
+  expect(await page.locator('.figma-quick img').count()).toBe(3);
 });

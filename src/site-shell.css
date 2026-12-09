@@ -40,3 +40,21 @@ body{background:var(--cream)}
 .figma-home section{scroll-margin-top:82px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.top,.figma-quick,.button{transition:none!important}}
+
+/* Exact Slutversion footer, including its exported vector wave */
+.lo-figma-footer{position:relative;background:#205846;color:#fff;padding:0;min-height:275px;margin-top:30px}
+.lo-figma-footer::before{content:"";position:absolute;left:0;right:0;top:-29px;height:30px;background:url('/art/footer-wave.svg') repeat-x left top;background-size:1440px 30px;pointer-events:none}
+.lo-footer-inner{max-width:1160px;margin:0 auto;min-height:275px;display:grid;grid-template-columns:400px 1fr;gap:85px;align-items:center;padding:36px 0}
+.lo-footer-logo{font:400 90px/1 Fraunces,Georgia,serif;letter-spacing:-.03em}
+.lo-footer-brand p{margin:28px 0 0;color:#fff;font-size:18px;white-space:nowrap;line-height:1.5}
+.lo-footer-nav{display:flex;align-items:center;justify-content:flex-end;gap:24px;flex-wrap:wrap}
+.lo-footer-nav a{color:white;text-decoration:none;white-space:nowrap;font-size:16px}
+.lo-footer-nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.figma-quick-text{font-weight:500;display:inline-block;text-decoration:none;color:#25463e}
+.figma-quick-text:is(a):hover{text-decoration:underline;text-underline-offset:4px}
+.figma-quick>.figma-art{width:190px;height:190px;max-width:100%;object-fit:contain;flex-shrink:0;display:block}
+.figma-quick .figma-art:hover{transform:none}
+.lo-placeholder-link{cursor:default!important;opacity:1;pointer-events:none}
+@media(max-width:1220px){.lo-footer-inner{padding-inline:32px;gap:35px;grid-template-columns:minmax(260px,400px) 1fr}.lo-footer-logo{font-size:clamp(54px,7vw,90px)}.lo-footer-nav{gap:16px}.lo-footer-nav a{font-size:14px}}
+@media(max-width:850px){.lo-footer-inner{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;gap:28px;padding:48px 24px}.lo-footer-brand p{margin-top:17px;font-size:15px;white-space:normal}.lo-footer-nav{justify-content:flex-start}}
+@media(max-width:560px){.lo-figma-footer{min-height:360px}.lo-footer-inner{min-height:360px}.lo-footer-logo{font-size:64px}.lo-footer-nav{display:grid;gap:13px}.figma-quick>.figma-art{width:170px;height:170px}}
