@@ -363,3 +363,13 @@
 /* Requested spacing and hero CTA dimensions. */
 .figma-home .figma-quick-grid{gap:32px}
 .figma-home .figma-hero-copy > .button.figma-pill{width:200px;max-width:100%;justify-content:center;text-align:center}
+
+/* More of the un-cropped hero artwork is visible above the fold. */
+.figma-home .figma-hero-copy{padding-top:48px;padding-bottom:24px}
+.figma-home .figma-hero h1{margin-bottom:18px}
+.figma-home .figma-hero p{margin-bottom:22px}
+@media(max-width:650px){
+ .figma-home .figma-hero-copy{padding-top:36px;padding-bottom:20px}
+ .figma-home .figma-hero h1{margin-bottom:16px}
+ .figma-home .figma-hero p{margin-bottom:18px}
+}
