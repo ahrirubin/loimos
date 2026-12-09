@@ -117,3 +117,16 @@ test('Admin return-to-home link stays visible on long bookings pages',async({pag
  await home.click();
  await expect(page.getByRole('heading',{name:/Nära naturen/})).toBeVisible();
 });
+
+test('Footer logo remains fully visible and correctly sized',async({page})=>{
+  for(const width of [1440,768,390]){
+    await page.setViewportSize({width,height:820});
+    await page.goto('/');
+    const logo=page.locator('.lo-footer-logo');
+    const metrics=await logo.evaluate(el=>({fontSize:parseFloat(getComputedStyle(el).fontSize),left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,width:innerWidth}));
+    expect(metrics.fontSize).toBeLessThanOrEqual(67);
+    expect(metrics.left).toBeGreaterThanOrEqual(0);
+    expect(metrics.right).toBeLessThanOrEqual(metrics.width);
+    expect(await page.locator('.lo-figma-footer').evaluate(el=>getComputedStyle(el,'::before').backgroundColor)).toBe('rgb(32, 88, 70)');
+  }
+});
