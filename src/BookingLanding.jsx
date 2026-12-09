@@ -1,51 +1,52 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import './booking.css';
 import './booking-landing.css';
 
 const categories = [
   {
     id: 'bastu',
     title: 'Bastuträdgården',
-    description: 'Vedeldad bastu, kallbad och en stund att bara vara. Boka en egen bastu eller dela värmen med andra.',
-    detail: 'Från 250 kr/person',
+    description: 'Vedeldad bastu och kallbad. Dela värmen med andra eller boka hela bastun för ditt sällskap.',
+    price: 'Från 250 kr/person',
     action: 'Boka bastu',
     image: '/art/sauna.svg',
-    alt: 'Illustration av en vedeldad bastu med brygga vid havet',
+    alt: 'Illustration av en vedeldad bastu vid havet',
     destination: '/boka/bastu'
   },
   {
     id: 'camping',
     title: 'Naturcamping',
-    description: 'Vakna bland tallarna och njut av lugnet på Holmön, med naturen alldeles utanför tältet.',
-    detail: '150 kr/person och dygn',
-    action: 'Boka camping',
+    description: 'Övernatta bland tallarna och vakna nära havet på Holmön.',
+    price: '150 kr/person och dygn',
+    action: 'Boka naturcamping',
     image: '/art/camping.svg',
-    alt: 'Illustration av naturcamping i skärgårdsmiljö',
+    alt: 'Illustration av naturcamping på Holmön',
     destination: '/boka/naturcamping'
   },
   {
     id: 'paket',
     title: 'Upplevelsepaket',
-    description: 'En välkomponerad paus med bastu, mat, övernattning och tid tillsammans.',
-    detail: 'Från 2 400 kr',
-    action: 'Välj upplevelsepaket',
+    description: 'Kombinera bastu, övernattning och måltider till en upplevelse.',
+    price: 'Från 2 400 kr',
+    action: 'Välj paket',
     image: '/art/reset.svg',
-    alt: 'Illustration av avkoppling i naturen, som representerar upplevelsepaketen',
+    alt: 'Illustration av ett av Loimos upplevelsepaket',
     destination: '/boka/upplevelsepaket'
   },
   {
     id: 'hela',
     title: 'Hela Loimos',
-    description: 'Samla vänner, familj eller kollegor för ett eget arrangemang vid havet.',
-    detail: 'Pris enligt offert',
-    action: 'Boka hela Loimos',
+    description: 'Samla vänner, familj eller kollegor för ett eget arrangemang.',
+    price: 'Pris enligt offert',
+    action: 'Skicka förfrågan',
     image: '/art/venue.svg',
-    alt: 'Illustration av Loimos som mötesplats för grupper och arrangemang',
+    alt: 'Illustration av en samlingsplats vid havet',
     destination: '/boka/hela-loimos'
   }
 ];
 
-function BookingCategoryCard({ category, A }) {
+function CategoryCard({ category, A }) {
   return (
     <article className={'lo-category-card lo-category-card--' + category.id}>
       <div className="lo-category-image">
@@ -54,11 +55,11 @@ function BookingCategoryCard({ category, A }) {
       <div className="lo-category-content">
         <h2>{category.title}</h2>
         <p>{category.description}</p>
-        <div className="lo-category-card-bottom">
-          <span className="lo-category-detail">{category.detail}</span>
+        <div className="lo-category-bottom">
+          <span className="lo-category-detail">{category.price}</span>
           <A className="lo-category-action" to={category.destination}
              aria-label={category.action + ' – ' + category.title}>
-            {category.action} <ArrowRight size={18} aria-hidden="true" />
+            {category.action} <ArrowRight size={17} aria-hidden="true"/>
           </A>
         </div>
       </div>
@@ -66,30 +67,22 @@ function BookingCategoryCard({ category, A }) {
   );
 }
 
-export default function BookingLanding({ Header, Footer, A }) {
-  useEffect(() => {
-    document.title = 'Välj din bokning | Loimos';
-  }, []);
-
+export default function BookingLanding({ A }) {
   return (
-    <>
-      <Header />
-      <main className="lo-booking-landing" id="main">
-        <div className="lo-booking-landing-inner">
-          <A className="lo-booking-back" to="/">
-            <ArrowLeft size={17} aria-hidden="true" /> Till startsidan
-          </A>
-          <div className="lo-booking-landing-intro">
-            <span className="lo-booking-eyebrow">BOKA LOIMOS</span>
-            <h1>Välj din upplevelse</h1>
-            <p>Från värmen i bastun till nätter under tallarna. Hitta det som passar just er.</p>
-          </div>
-          <div className="lo-category-grid">
-            {categories.map(category => <BookingCategoryCard key={category.id} category={category} A={A} />)}
-          </div>
+    <main className="loimos-booking lo-booking-landing" id="main">
+      <div className="lo-book-wrap">
+        <A className="lo-book-logo" to="/" aria-label="Loimos – tillbaka till startsidan">LOIMOS</A>
+        <A className="lo-book-return" to="/">
+          <ArrowLeft size={17} aria-hidden="true"/> Till startsidan
+        </A>
+        <h1>Välj din upplevelse</h1>
+        <p className="lo-booking-landing-intro">
+          Vad vill du boka? Välj ett alternativ för att fortsätta.
+        </p>
+        <div className="lo-category-grid">
+          {categories.map(category => <CategoryCard key={category.id} category={category} A={A}/>)}
         </div>
-      </main>
-      <Footer />
-    </>
+      </div>
+    </main>
   );
 }

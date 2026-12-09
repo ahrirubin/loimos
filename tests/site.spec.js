@@ -428,7 +428,7 @@ test('Booking landing displays four distinct responsive illustrated categories w
       await expect(card.locator('.lo-category-action')).toHaveAttribute('href',href);
     }
     const columns=await page.locator('.lo-category-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
-    expect(columns).toBe(width>=1130?4:width>=600?2:1);
+    expect(columns).toBe(width>900?2:1);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
   }
   await page.getByRole('link',{name:/Boka bastu – Bastuträdgården/}).click();
@@ -436,13 +436,14 @@ test('Booking landing displays four distinct responsive illustrated categories w
   await expect(page.getByRole('heading',{level:1,name:/Boka bastu/})).toBeVisible();
 });
 
-test('Main navigation Boka leads to the landing page and section links return home',async({page})=>{
+test('Main navigation Boka leads to booking landing and return link leads home',async({page})=>{
   await page.goto('/');
   await page.getByRole('navigation',{name:'Huvudmeny'}).getByRole('link',{name:'Boka'}).click();
   await expect(page).toHaveURL(/\/boka$/);
-  await page.getByRole('navigation',{name:'Huvudmeny'}).getByRole('link',{name:'Bastuträdgården'}).click();
-  await expect(page).toHaveURL(/\/#bastu$/);
-  await expect(page.locator('#bastu')).toBeVisible();
+  await expect(page.getByRole('link',{name:'Till startsidan'})).toBeVisible();
+  await page.getByRole('link',{name:'Till startsidan'}).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('heading',{name:/Nära naturen/})).toBeVisible();
 });
 
 test('Homepage hero, header and footer booking links open the booking landing',async({page})=>{
@@ -454,4 +455,27 @@ test('Homepage hero, header and footer booking links open the booking landing',a
  await links[0].click();
  await expect(page).toHaveURL(/\/boka$/);
  await expect(page.getByRole('heading',{name:'Välj din upplevelse'})).toBeVisible();
+});
+
+test('Booking selection reuses booking-page shell and compact two-column cards',async({page})=>{
+  for(const width of [1440,768,390]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/boka');
+    await expect(page.locator('main.loimos-booking.lo-booking-landing')).toBeVisible();
+    await expect(page.getByRole('link',{name:'Loimos – tillbaka till startsidan'})).toBeVisible();
+    await expect(page.locator('.figma-header')).toHaveCount(0);
+    const card=page.locator('.lo-category-card').first();
+    const geometry=await card.evaluate(el=>{
+      const style=getComputedStyle(el), image=el.querySelector('img');
+      return {borderRadius:style.borderTopLeftRadius,
+        background:style.backgroundColor,
+        padding:style.paddingLeft,
+        imageFit:getComputedStyle(image).objectFit,
+        width:el.getBoundingClientRect().width};
+    });
+    expect(geometry.borderRadius).toBe(width<=540?'13px':'16px');
+    expect(geometry.padding).toBe(width<=540?'12px':'16px');
+    expect(geometry.width).toBeGreaterThan(280);
+    expect(geometry.imageFit).toBe('cover');
+  }
 });
