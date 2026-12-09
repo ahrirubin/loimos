@@ -429,3 +429,6 @@
   .figma-home .figma-event-card{padding:18px 18px 0}
   .figma-home .figma-events-cta{margin-top:32px}
 }
+
+/* Camping and Activities cards: consistent 16px inner spacing on every side. */
+.figma-home .figma-lodging .figma-offer{padding:16px}

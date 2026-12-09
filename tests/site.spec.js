@@ -397,3 +397,13 @@ test('Event section follows approved sage-card layout',async({page})=>{
     await expect(section.getByText('Visa alla event',{exact:true})).toBeVisible();
   }
 });
+
+test('Camping and Activities cards have 16px padding on all sides',async({page})=>{
+ for(const width of [1440,390]){
+  await page.setViewportSize({width,height:900});await page.goto('/');
+  for(const card of await page.locator('.figma-lodging .figma-offer').all()){
+   const padding=await card.evaluate(el=>{const style=getComputedStyle(el);return [style.paddingTop,style.paddingRight,style.paddingBottom,style.paddingLeft]});
+   expect(padding).toEqual(['16px','16px','16px','16px']);
+  }
+ }
+});
