@@ -1,0 +1,45 @@
+
+/* Administration – Figma "Admin - V2"; reachable at /admin only. */
+.lo-admin{background:#f5f8f6;min-height:100vh;color:#25463e;display:grid;grid-template-columns:240px minmax(0,1fr);font:400 16px/1.5 Inter,Arial,sans-serif}
+.lo-admin-sidebar{background:#25463e;color:white;min-height:100vh;padding:23px 24px;display:flex;flex-direction:column;gap:12px}
+.lo-admin-brand{font:700 25px/1 Fraunces,Georgia,serif;color:#fff;text-decoration:none}
+.lo-admin-kicker{color:#a7bdb3;font-size:13px;font-weight:700;letter-spacing:.02em;margin:4px 0 18px}
+.lo-admin-sidebar nav{display:grid;gap:9px}
+.lo-admin-sidebar nav button{border:0;background:transparent;color:#a6bab2;text-align:left;padding:5px 0;min-height:34px;font-size:14px;font-weight:700}
+.lo-admin-sidebar nav button.selected{color:white;text-decoration:underline;text-underline-offset:4px}
+.lo-admin-sidebar nav button:hover{color:white}
+.lo-admin-back{margin-top:auto;color:#f0f7f2;display:inline-flex;align-items:center;gap:8px;font-size:13px;text-decoration:underline}
+.lo-admin-content{padding:42px clamp(22px,4vw,70px) 90px}
+.lo-admin-breadcrumb{font-size:14px;color:#506558;margin-bottom:25px}
+.lo-admin h1{font:700 32px/1.2 Fraunces,Georgia,serif;margin:0 0 9px}
+.lo-admin-content>p{margin:0 0 20px}
+.lo-admin-toolbar{display:grid;grid-template-columns:minmax(200px,1fr) repeat(3,minmax(120px,175px));gap:15px;align-items:stretch;margin:15px 0 38px}
+.lo-admin-toolbar label{min-width:0}
+.lo-admin-toolbar input,.lo-admin-toolbar select{width:100%;height:46px;background:#fff;border:1px solid #d6e0d9;border-radius:9px;padding:8px 12px;color:#25463e;font-size:13px}
+.lo-admin-toolbar select{background:#e5efeb;font-weight:700;cursor:pointer}
+.lo-admin-search{position:relative}
+.lo-admin-search svg{position:absolute;left:13px;top:14px;color:#5c796a}
+.lo-admin-search input{padding-left:42px}
+.lo-admin-grid{display:grid;grid-template-columns:minmax(270px,1fr) minmax(280px,.98fr);gap:20px;align-items:start}
+.lo-admin-list section{margin-bottom:20px}
+.lo-admin-list h2{font:700 19px/1.3 Inter,Arial,sans-serif;margin:0 0 14px}
+.lo-admin-item{width:100%;background:#fff;border:1px solid #d5e0d8;border-radius:9px;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;color:#25463e;text-align:left;margin-bottom:12px;min-height:100px}
+.lo-admin-item strong{display:block;font-size:16px;margin-bottom:7px}
+.lo-admin-item small{display:block;font-size:13px;margin:6px 0}
+.lo-admin-item.active{background:#e4efe9;border-color:#205846}
+.lo-admin-item svg{flex-shrink:0;color:#205846}
+.lo-admin-detail{background:#fff;border:1px solid #d3ded7;border-radius:11px;padding:22px}
+.lo-admin-detail-head{display:flex;align-items:start;justify-content:space-between}
+.lo-admin-detail-head button{width:36px;height:36px;min-width:36px;border:0;background:transparent;display:grid;place-items:center}
+.lo-admin-detail h2{font-size:25px;font-weight:700;margin:0 0 20px}
+.lo-admin-detail h3{font-size:15px;margin-top:25px;padding-top:20px;border-top:1px solid #dce5de}
+.lo-admin-detail-empty{border:1px solid #d7e2db;border-radius:8px;padding:20px}
+.lo-admin-detail-empty p{margin:10px 0 0}
+.lo-admin-demo-note{font-size:13px;color:#466357;background:#e4efe9;border-left:3px solid #205846;padding:10px 12px!important;margin-bottom:25px!important}
+.lo-admin-empty{background:white;border-radius:8px;padding:24px;color:#5d7168}
+.lo-admin-placeholder{max-width:700px}
+.lo-admin-mobile-toggle{display:none}
+.lo-admin :is(button,input,select,a):focus-visible{outline:3px solid #af7145;outline-offset:3px}
+@media(max-width:1050px){.lo-admin-toolbar{grid-template-columns:1fr 1fr}.lo-admin-grid{grid-template-columns:1fr}}
+@media(max-width:740px){.lo-admin{display:block}.lo-admin-sidebar{position:fixed;z-index:61;left:0;top:0;width:min(290px,80vw);height:100vh;transform:translateX(-100%);transition:transform .22s;box-shadow:0 10px 30px #25463e44}.lo-admin-sidebar.open{transform:translateX(0)}.lo-admin-content{padding:18px 18px 55px}.lo-admin-mobile-toggle{display:flex;align-items:center;gap:9px;background:#25463e;color:white;border:0;border-radius:8px;padding:10px 15px;margin-bottom:22px}.lo-admin-toolbar{grid-template-columns:1fr 1fr;gap:10px}.lo-admin-toolbar .lo-admin-search{grid-column:span 2}.lo-admin-grid{grid-template-columns:1fr}.lo-admin-detail{padding:18px}}
+@media(prefers-reduced-motion:reduce){.lo-admin-sidebar{transition:none}}

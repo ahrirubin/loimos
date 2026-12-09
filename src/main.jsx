@@ -1,19 +1,98 @@
-import React,{useState,useEffect} from 'react';import{createRoot}from'react-dom/client';import{ArrowUp,ArrowLeft,ArrowRight,Plus,Minus,Check,Flame,Waves,TreePine,Heart,CalendarDays,Menu,X,Leaf,MapPin,Clock}from'lucide-react';import './styles.css';import './figma.css';import FigmaHome from './FigmaHome.jsx';
-const packs={reset:{name:'Reset',price:2400,unit:'per person',summary:'Ett dygn av återhämtning med natur, focusing somatics och bastu.',items:['Övernattning på Prästgården','Focusing somatics i grupp och bastu','Välkomstbubbel, picknicklunch och vegetarisk middag','Vandringskarta och cykel']},romantic:{name:'Romantisk getaway',price:4250,unit:'för två',summary:'Lägg undan skärmarna och upptäck ön tillsammans.',items:['Övernattning, privat bastu och kallbad','Morgonrockar och tofflor','Digital detox med kamera, klocka, lånetelefon, spel och minnesbok','Picknickkorg, cyklar och en flaska bubbel','Middag på Novas Hamnkrog']}};
-const sauna={gemensam:{name:'Gemensam bastu',price:250,items:['En plats i den vedeldade bastun','Bastubad tillsammans med andra sällskap','Möjlighet till kallbad']},privat:{name:'Privat bastu',price:1800,items:['Hela bastun för ditt sällskap, upp till 10 personer','Bastubad i er egen takt','Möjlighet till kallbad']}};
-const venue={name:'Lokaler och möjligheter',items:[['Lokaler','Dansloge, dansbana, två scener och fullt utrustat kök.'],['Utomhus','Utekök med grill och vedugn, bastu, kallbad och strand.'],['Arrangemang','Bröllop, företagsevent och retreats. Mat, mötesutrustning och aktiviteter skräddarsys efter era önskemål.']]};
-const camping={name:'Naturcamping',items:['Camping på Holmön med utedass och grillplats','Dusch, toalett och diskställ i servicehuset','150 kr per person och dygn']};
-const events=[['Pizza & bärs','14 aug 2027 · 17:00','Vedugnsbakad pizza och gemenskap.'],['Musik på sanden','21 aug 2027 · 17:00','En kväll med musik vid havet.'],['Våffelcafé','28 aug 2027 · 12:00','Våfflor, kaffe och tid tillsammans.']];
-const money=n=>new Intl.NumberFormat('sv-SE').format(n)+' kr';const dateLabel=d=>d?new Intl.DateTimeFormat('sv-SE',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00')):'Inget datum valt';const today=()=>new Date().toISOString().slice(0,10);
-function navigate(url){history.pushState(null,'',url);window.dispatchEvent(new PopStateEvent('popstate'));window.scrollTo(0,0)}function A({to,children,className='',...props}){return <a href={to} {...props} className={className} onClick={e=>{props.onClick?.(e);if(!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey){e.preventDefault();navigate(to)}}}>{children}</a>}
-function Btn({children,secondary=false,...props}){return <button className={'button '+(secondary?'secondary':'')} {...props}>{children}</button>}
-function Header({booking=false}){const[open,setOpen]=useState(false);const isHome=!booking;return <header className={'header '+(isHome?'figma-header':'')}><div className="container bar"><A to="/" className="logo" onClick={()=>setOpen(false)}>LOIMOS{!isHome&&<small>BASTUTRÄDGÅRD</small>}</A><button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label={open?'Stäng menyn':'Öppna menyn'} aria-expanded={open}>{open?<X/>:<Menu/>}</button><nav className={open?'nav open':'nav'}>{booking?<A to="/" className="back-link"><ArrowLeft size={17}/> Till startsidan</A>:<>{[['#start','Startsida'],['#bastu','Bastuträdgården'],['#upplevelser','Upplevelser'],['#camping','Camping'],['#event','Händer nu']].map(([href,t])=><a key={t} href={href} onClick={()=>setOpen(false)}>{t}</a>)}</>}<A to="/boka/bastu" className="button">{booking?'Boka bastu':'Boka'}</A></nav></div></header>}
-function Footer(){return <footer className="footer"><div className="container foot-grid"><div><h2>LOIMOS</h2><p>Nära naturen. Närmare varandra.<br/>Holmön, Västerbotten.</p></div><div><h3>Upptäck</h3>{[['bastu','Bastu'],['upplevelsepaket','Upplevelsepaket'],['naturcamping','Naturcamping'],['hela-loimos','Hela Loimos']].map(([path,label])=><A key={path} to={'/boka/'+path}>{label}</A>)}</div><div><h3>Hitta hit</h3><p>Avgiftsfri färja från Norrfjärden, cirka 45 minuter. Kontrollera alltid aktuell tidtabell.</p></div></div></footer>}
-function Top(){const[show,setShow]=useState(false);useEffect(()=>{const h=()=>setShow(scrollY>450);addEventListener('scroll',h);return()=>removeEventListener('scroll',h)},[]);return show?<button className="top" aria-label="Till sidans början" onClick={()=>window.scrollTo({top:0,behavior:'smooth'})}><ArrowUp/></button>:null}
-function Card({title,text,price,to,action='Boka',Icon=Leaf}){return <article className="card"><span className="round-icon"><Icon size={28}/></span><h3>{title}</h3><p>{text}</p>{price&&<strong>{price}</strong>}<A to={to} className="button">{action} <ArrowRight size={17}/></A></article>}
-function Home(){return <FigmaHome Header={Header} Footer={Footer} Top={Top} A={A} packs={packs} events={events}/>}
-function Accordion({title,items}){return <details className="accordion"><summary>{title}<span className="symbol"><Plus className="plus" size={18}/><Minus className="minus" size={18}/></span></summary><div className="accordion-content">{items.map((it,i)=>Array.isArray(it)?<div className="accord-group" key={i}><strong>{it[0]}</strong><p>{it[1]}</p></div>:<p className="list-item" key={i}><Check size={17}/>{it}</p>)}</div></details>}
-function Calendar({value,onChange,label}){const[m,setM]=useState(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1));const[open,setOpen]=useState(false);const max=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),offset=(m.getDay()+6)%7;const fmt=x=>m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0')+'-'+String(x).padStart(2,'0');return <div><label className="field">{label} *</label><div className="date-box"><input type="date" min={today()} value={value} onChange={e=>onChange(e.target.value)} required/><button type="button" className="calendar-toggle" onClick={()=>setOpen(!open)} aria-label="Visa kalender" aria-expanded={open}><CalendarDays size={18}/></button></div>{open&&<div className="calendar"><div className="cal-head"><button type="button" onClick={()=>setM(new Date(m.getFullYear(),m.getMonth()-1,1))}>‹</button><strong>{new Intl.DateTimeFormat('sv-SE',{month:'long',year:'numeric'}).format(m)}</strong><button type="button" onClick={()=>setM(new Date(m.getFullYear(),m.getMonth()+1,1))}>›</button></div><div className="cal-grid">{['Mån','Tis','Ons','Tor','Fre','Lör','Sön'].map(d=><span key={d}>{d}</span>)}{Array.from({length:offset},(_,i)=><span key={'e'+i}/>)}{Array.from({length:max},(_,i)=>{const d=fmt(i+1);return <button key={d} type="button" disabled={d<today()} className={d===value?'selected':''} onClick={()=>{onChange(d);setOpen(false)}}>{i+1}</button>})}</div><small>Datumval är en prototyp – tillgänglighet har inte kontrollerats.</small></div>}</div>}
-function Booking(){const parts=location.pathname.split('/'),type=parts[2]||'bastu',query=new URLSearchParams(location.search);const [option,setOption]=useState(query.get('val')||({bastu:'gemensam',upplevelsepaket:'reset'}[type]||''));const[step,setStep]=useState(1),[date,setDate]=useState(''),[end,setEnd]=useState(''),[time,setTime]=useState('10:00–11:30'),[people,setPeople]=useState(2),[fields,setFields]=useState({name:'',email:'',phone:'',occasion:'',notes:''}),[approved,setApproved]=useState(false),[error,setError]=useState('');const isSauna=type==='bastu',isPack=type==='upplevelsepaket',isCamping=type==='naturcamping',isVenue=type==='hela-loimos';const chosen=isSauna?sauna[option==='privat'?'privat':'gemensam']:isPack?packs[option==='romantic'?'romantic':'reset']:isCamping?camping:venue;const price=isVenue?null:isSauna?(option==='privat'?1800:250*people):isPack?(option==='romantic'?4250:2400*people):150*people*Math.max(1,date&&end?Math.ceil((new Date(end)-new Date(date))/86400000):1);const names={'bastu':'Boka bastu','upplevelsepaket':'Boka upplevelsepaket','naturcamping':'Boka naturcamping','hela-loimos':'Boka hela Loimos'};const tabs=[['bastu','Bastu'],['upplevelsepaket','Upplevelsepaket'],['naturcamping','Naturcamping'],['hela-loimos','Hela Loimos']];const choices=isSauna?[['gemensam','Gemensam bastu'],['privat','Privat bastu']]:isPack?[['reset','Reset'],['romantic','Romantisk getaway']]:[];function switchOption(v){setOption(v);history.replaceState(null,'',location.pathname+'?val='+v)}function next(e){e?.preventDefault();if(step===1&&!isVenue&&!date){setError('Välj ett datum för att fortsätta.');return}if(step===1&&isCamping&&end&&end<=date){setError('Avresa måste vara efter ankomst.');return}if(step===2){const el=document.querySelector('#booking-form');if(!el.checkValidity()){el.reportValidity();return}}if(step===3&&!approved){setError('Bekräfta att uppgifterna stämmer.');return}setError('');setStep(s=>Math.min(4,s+1));window.scrollTo(0,0)}return <><Header booking/><main className="booking"><div className="container"><A to="/" className="back"><ArrowLeft size={16}/> Till startsidan</A><div className="booking-intro"><span className="overline">LOIMOS · BOKA DIN VISTELSE</span><h1>{names[type]||'Boka'}</h1><p>{isVenue?'Skicka en intresseanmälan så planerar vi tillsammans.':'Välj vad du vill boka och ett datum som passar dig.'}</p></div><nav className="book-tabs">{tabs.map(([slug,label])=><A key={slug} to={'/boka/'+slug} className={'tab '+(slug===type?'active':'')}>{label}</A>)}</nav><div className="steps">{['Välj','Uppgifter','Granska','Bekräftelse'].map((s,i)=><span className={step===i+1?'now':step>i+1?'done':''} key={s}><b>{step>i+1?'✓':i+1}</b>{s}</span>)}</div>{step===4?<div className="confirmation"><div className="checkmark"><Check size={34}/></div><h2>Din förfrågan är sammanställd</h2><p>Tack för ditt intresse! Det här är en interaktiv demo. Ingen bokning skickas, lagras eller bekräftas. Kontakta Loimos direkt för en verklig förfrågan.</p><Btn secondary onClick={()=>setStep(3)}><ArrowLeft size={17}/> Granska igen</Btn> <A to="/" className="button">Till startsidan <ArrowRight size={16}/></A></div>:<div className="book-columns"><section className="book-card"><form id="booking-form" onSubmit={next}>{step===1?<><h2>{isVenue?'Berätta om ert arrangemang':'Välj datum och antal'}</h2>{choices.length>0&&<div className="choices">{choices.map(([v,t])=><button type="button" aria-pressed={option===v} className={option===v?'on':''} onClick={()=>switchOption(v)} key={v}>{t}</button>)}</div>}{isPack&&<p className="muted">{chosen.summary}</p>}{isVenue?<><label className="field" htmlFor="occasion">Typ av arrangemang *</label><select required id="occasion" value={fields.occasion} onChange={e=>setFields({...fields,occasion:e.target.value})}><option value="">Välj arrangemang</option>{['Bröllop','Företagsevent','Familjefirande','Retreat','Träningsläger','Annat'].map(v=><option key={v}>{v}</option>)}</select><label className="field" htmlFor="venue-date">Önskat datum (valfritt)</label><input id="venue-date" type="date" min={today()} value={date} onChange={e=>setDate(e.target.value)}/><label className="field" htmlFor="count">Antal personer *</label><input id="count" required type="number" min="1" max="1000" value={people} onChange={e=>setPeople(Number(e.target.value))}/></>:<><Calendar label={isCamping?'Ankomst':'Datum'} value={date} onChange={setDate}/>{isCamping&&<Calendar label="Avresa" value={end} onChange={setEnd}/>} {isSauna&&<><label className="field">Välj tid <small>(exempeltider, ej faktisk tillgänglighet)</small></label><div className="times">{['10:00–11:30','12:00–13:30','14:00–15:30'].map(t=><button type="button" key={t} className={time===t?'chosen':''} aria-pressed={time===t} onClick={()=>setTime(t)}><Clock size={15}/>{t}</button>)}</div></>}<label className="field" htmlFor="count">Antal personer</label><select id="count" value={people} onChange={e=>setPeople(Number(e.target.value))}>{Array.from({length:isSauna&&option==='privat'?10:20},(_,i)=><option value={i+1} key={i}>{i+1} {i?'personer':'person'}</option>)}</select></>}<Accordion key={type+option} title={isPack?'Det här ingår i '+chosen.name:isCamping?'Om naturcampingen':isVenue?'Lokaler och möjligheter':'Det här ingår'} items={chosen.items}/></>:step===2?<><h2>Dina uppgifter</h2><p>Fält markerade med * måste fyllas i.</p>{[['name','Namn','text'],['email','E-postadress','email'],['phone','Telefonnummer','tel']].map(([key,label,kind])=><React.Fragment key={key}><label className="field" htmlFor={key}>{label} *</label><input id={key} type={kind} required minLength={kind==='text'?2:undefined} autoComplete={key==='name'?'name':key==='phone'?'tel':'email'} value={fields[key]} onChange={e=>setFields({...fields,[key]:e.target.value})}/></React.Fragment>)}<label htmlFor="notes" className="field">{isVenue?'Beskriv era önskemål *':'Övriga önskemål (valfritt)'}</label><textarea rows="5" id="notes" required={isVenue} value={fields.notes} onChange={e=>setFields({...fields,notes:e.target.value})}/></>:<><h2>Granska din {isVenue?'förfrågan':'bokning'}</h2><dl className="review"><dt>Alternativ</dt><dd>{chosen.name}</dd><dt>Datum</dt><dd>{dateLabel(date)}</dd>{end&&<><dt>Avresa</dt><dd>{dateLabel(end)}</dd></>}<dt>Personer</dt><dd>{people}</dd>{isSauna&&<><dt>Tid</dt><dd>{time}</dd></>}{price!==null&&<><dt>Beräknat pris</dt><dd>{money(price)}</dd></>}{[['Namn','name'],['E-post','email'],['Telefon','phone'],['Arrangemang','occasion'],['Önskemål','notes']].filter(([,key])=>fields[key]).map(([label,key])=><React.Fragment key={key}><dt>{label}</dt><dd>{fields[key]}</dd></React.Fragment>)}</dl><label className="checkbox"><input type="checkbox" checked={approved} onChange={e=>setApproved(e.target.checked)}/> Jag har kontrollerat att uppgifterna stämmer.</label><div className="notice">Detta är en frontend-demo. Ingen förfrågan skickas, ingen plats reserveras och tillgängligheten är inte verifierad.</div></>}{error&&<p className="error" role="alert">{error}</p>}<div className="actions">{step>1?<Btn type="button" secondary onClick={()=>{setStep(step-1);setError('')}}><ArrowLeft size={17}/> Tillbaka</Btn>:<span/>}<Btn type="submit">{step===3?'Visa bekräftelse':'Fortsätt'} <ArrowRight size={17}/></Btn></div></form></section><aside className="summary"><h2>Din {isVenue?'förfrågan':'bokning'}</h2><p><strong>{chosen.name}</strong></p><p>{dateLabel(date)}</p>{end&&<p>till {dateLabel(end)}</p>}{isSauna&&<p>{time}</p>}<p>{people} {people===1?'person':'personer'}</p><div className="total"><small>{price===null?'Pris efter förfrågan':'Beräknat totalpris'}</small><strong>{price===null?'På förfrågan':money(price)}</strong></div></aside></div>}</div></main><Footer/><Top/></>}
-function Admin(){const[tab,setTab]=useState('Alla');return <main className="admin"><header><A to="/" className="logo">LOIMOS<small>ADMIN · DEMO</small></A><A to="/" className="button secondary"><ArrowLeft size={16}/> Till startsidan</A></header><div className="container"><span className="overline">ÖVERSIKT</span><h1>Bokningsadministration</h1><p>Demovy utan databas eller inloggning. Inga verkliga bokningar eller personuppgifter finns tillgängliga.</p><div className="grid three stats">{['Inkomna bokningar','Väntar på svar','Bekräftade'].map(t=><div className="card" key={t}><strong>0</strong><span>{t}</span></div>)}</div><section className="card admin-table"><h2>Bokningar & förfrågningar</h2><div className="filters">{['Alla','Bastu','Upplevelsepaket','Naturcamping','Hela Loimos'].map(t=><button type="button" key={t} onClick={()=>setTab(t)} className={tab===t?'active':''}>{t}</button>)}</div><div className="empty"><CalendarDays size={40}/><h3>Inga bokningar att visa</h3><p>Riktiga bokningar kräver säker inloggning, en databas och boknings- och tillgänglighetslogik.</p></div></section></div></main>}
-function App(){const[path,setPath]=useState(location.pathname);useEffect(()=>{const f=()=>setPath(location.pathname);window.addEventListener('popstate',f);return()=>window.removeEventListener('popstate',f)},[]);return path==='/admin'?<Admin/>:path.startsWith('/boka/')?<Booking key={path}/>:<Home/>}createRoot(document.getElementById('root')).render(<App/>);
+
+import React, { useEffect, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { ArrowUp, Menu, X } from 'lucide-react';
+import FigmaHome from './FigmaHome.jsx';
+import Booking from './Booking.jsx';
+import Admin from './Admin.jsx';
+import './styles.css';
+import './figma.css';
+import './site-shell.css';
+
+const packs={
+  reset:{name:'Reset',price:2400},
+  romantic:{name:'Romantisk getaway',price:4250}
+};
+const events=[
+  ['Pizza & bärs','14 aug 2027 · 17:00','Vedugnsbakad pizza och gemenskap.'],
+  ['Musik på sanden','14 aug 2027 · 17:00','En återkommande minifestival.'],
+  ['Våffelcafé','28 aug 2027 · 12:00','Våfflor, kaffe och tid tillsammans.']
+];
+
+function navigate(path){
+  if(window.location.pathname+window.location.search===path)return;
+  history.pushState({},'',path);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function A({to,children,onClick,className='',...rest}){
+  return <a href={to} className={className} {...rest} onClick={event=>{
+    onClick?.(event);
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||rest.target)return;
+    if(to.startsWith('/')&&!to.includes('#')){event.preventDefault();navigate(to);}
+  }}>{children}</a>;
+}
+
+function Header(){
+  const [open,setOpen]=useState(false);
+  useEffect(()=>{
+    const onKey=event=>{if(event.key==='Escape')setOpen(false)};
+    document.addEventListener('keydown',onKey);
+    return()=>document.removeEventListener('keydown',onKey);
+  },[]);
+  const links=[['#start','Startsida'],['#bastu','Bastuträdgården'],['#upplevelser','Upplevelser'],['#camping','Camping'],['#event','Händer nu']];
+  return <header className="header figma-header">
+    <div className="container bar">
+      <A to="/" className="logo" onClick={()=>setOpen(false)}>LOIMOS</A>
+      <button type="button" className="menu-toggle" aria-controls="lo-nav" aria-label={open?'Stäng menyn':'Öppna menyn'} aria-expanded={open} onClick={()=>setOpen(!open)}>
+        {open?<X size={25} aria-hidden="true"/>:<Menu size={25} aria-hidden="true"/>}
+      </button>
+      <nav id="lo-nav" className={'nav'+(open?' open':'')} aria-label="Huvudmeny">
+        {links.map(([href,label])=><a href={href} key={href} onClick={()=>setOpen(false)}>{label}</a>)}
+        <A to="/boka/bastu" className="button" onClick={()=>setOpen(false)}>Boka</A>
+      </nav>
+    </div>
+  </header>;
+}
+function Footer(){
+  return <footer className="footer"><div className="container foot-grid">
+    <div><h2>LOIMOS</h2><p>Nära naturen. Närmare varandra.<br/>Holmön, Västerbotten.</p></div>
+    <div><h3>Upptäck</h3><nav aria-label="Sidfot">
+      {[['bastu','Bastu'],['upplevelsepaket','Upplevelsepaket'],['naturcamping','Naturcamping'],['hela-loimos','Hela Loimos']].map(([path,label])=><A key={path} to={'/boka/'+path}>{label}</A>)}
+    </nav></div>
+    <div><h3>Hitta hit</h3><p>Avgiftsfri färja från Norrfjärden, cirka 45 minuter. Kontrollera alltid aktuell tidtabell.</p></div>
+  </div></footer>;
+}
+function Top(){
+  const [shown,setShown]=useState(false);
+  useEffect(()=>{
+    const onScroll=()=>setShown(window.scrollY>430);
+    onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+    return()=>window.removeEventListener('scroll',onScroll);
+  },[]);
+  if(!shown)return null;
+  return <button type="button" className="top" aria-label="Till sidans början" title="Till toppen" onClick={()=>{
+    window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }}><ArrowUp aria-hidden="true" size={23}/></button>;
+}
+
+function App(){
+  const [locationKey,setLocationKey]=useState(window.location.pathname+window.location.search);
+  useEffect(()=>{
+    const handle=()=>setLocationKey(window.location.pathname+window.location.search);
+    window.addEventListener('popstate',handle);
+    return()=>window.removeEventListener('popstate',handle);
+  },[]);
+  const path=locationKey.split('?')[0].replace(/\/$/,'')||'/';
+  useEffect(()=>{
+    if(path==='/admin')return;
+    document.title=path.startsWith('/boka/')?'Boka din vistelse | Loimos':'Loimos – Bastuträdgård på Holmön';
+    document.querySelector('meta[name="robots"]')?.remove();
+  },[path]);
+  if(path==='/admin')return <Admin A={A}/>;
+  if(path.startsWith('/boka/'))return <Booking key={locationKey} type={path.split('/')[2]} A={A}/>;
+  if(path!=='/')return <main className="container lo-not-found" id="main"><h1>Sidan finns inte</h1><p>Kontrollera adressen eller återgå till startsidan.</p><A className="button" to="/">Till startsidan</A></main>;
+  return <FigmaHome Header={Header} Footer={Footer} Top={Top} A={A} packs={packs} events={events}/>;
+}
+
+createRoot(document.getElementById('root')).render(<App/>);

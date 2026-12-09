@@ -1,13 +1,30 @@
-# Loimos Bastuträdgård
+# LOIMOS Bastuträdgård – Slutversion
 
-Responsive React/Vite website based on the Figma design. Home, sauna (shared/private), experience packages (Reset/Romantisk), camping, whole-venue request, and /admin prototype.
+React/Vite implementation based on the Figma page **Slutversion** (desktop/mobile). Uses the existing artwork in `public/art`, Fraunces + Inter, and the original mint, sky-blue, cream, pink and forest-green palette.
 
 ## Run
+```bash
+npm install
+npm run dev
+npm run build
+npx playwright install chromium
+npm run test:a11y
+```
 
-`npm install && npm run dev`
+## Routes
+- `/` – public homepage and section navigation
+- `/boka/bastu` – shared or private sauna enquiry
+- `/boka/upplevelsepaket` – Reset / Romantisk getaway
+- `/boka/naturcamping` – campsite enquiry
+- `/boka/hela-loimos` – whole-venue enquiry
+- `/admin` – administrator-only URL, **not linked from the public website**.
 
-`npm run build`
+## Booking delivery and limitations
+The 4-stage booking flows validate **required** dates, guest count, contact name and email address; event requests also require event type and description. Dates and times are requests, **not confirmed availability**.
 
-## Limitations
+The serverless `POST /api/booking` validates input again and sends the enquiry through Resend when these three Vercel **server-side** environment variables are configured: `RESEND_API_KEY`, `LOIMOS_BOOKING_EMAIL`, and `LOIMOS_FROM_EMAIL` (verified Resend sender). Until configured, the endpoint responds with 503; **no request is sent or confirmed**. The UI offers an accessible copyable summary on failure.
 
-**This is a frontend demonstration, not a production booking system.** The date and time options are illustrative, not verified availability. Forms validate required fields but do not submit or store data. `/admin` is reachable only by typing its URL in the navigation (no public link), but it is **NOT authenticated or secure**. Connect a backend, secure auth, emails, server-side availability checks and data privacy before accepting real customer bookings. Event data is example data; calendar sync is not implemented. Reproduce the final Figma illustrations with authorized exports when available.
+The admin page reproduces the design structure with clearly labelled illustrative categories. It contains **no real bookings or personal information**. It is intentionally accessible only by direct navigation to `/admin`, but **URL obscurity is not authorization**. Before connecting actual customer data, add authentication and a database with server-side access control, and keep that data entirely off the public build. No customer data is currently persisted.
+
+## Accessibility
+Native HTML form validation plus server-side validation, meaningful labels, keyboard accessible controls, semantic landmarks, focus indicators, alt text and reduced motion. Automated Playwright + axe-core checks run in GitHub Actions. Manual screen reader and zoom testing are still recommended.

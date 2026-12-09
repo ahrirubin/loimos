@@ -1,0 +1,62 @@
+
+/* Exact booking layout adapted from Figma "Slutversion" desktop and mobile */
+.loimos-booking{min-height:100vh;background:#fff9ed;color:#25463e;padding:30px 0 70px}
+.lo-book-wrap{width:min(1140px,calc(100% - 48px));margin:0 auto}
+.lo-book-logo{font:400 34px/1.1 'Fraunces',Georgia,serif;display:inline-block;margin-bottom:32px;text-decoration:none}
+.lo-book-logo:hover{text-decoration:underline;text-underline-offset:5px}
+.lo-book-return{display:flex;width:max-content;align-items:center;gap:7px;margin:0 0 12px;color:#205846;font-size:.86rem;text-decoration:underline;text-underline-offset:4px}
+.loimos-booking h1{font:400 clamp(2.2rem,4vw,48px)/1.2 'Fraunces',Georgia,serif;margin:0 0 24px}
+.lo-step-label{font-size:14px;font-weight:500;margin:0 0 24px}
+.lo-book-columns{display:grid;grid-template-columns:minmax(0,672px) minmax(290px,374px);gap:20px;align-items:start}
+.lo-book-panel,.lo-book-summary{background:#fff;border:1px solid #9faea7;border-radius:16px;padding:24px;min-width:0}
+.lo-book-panel h2,.lo-book-summary h2{font:400 34px/1.2 'Fraunces',Georgia,serif;margin:0 0 18px}
+.lo-book-panel h3{font:400 28px/1.25 'Fraunces',Georgia,serif;margin:28px 0 13px}
+.lo-book-panel p,.lo-book-summary p{margin:0 0 13px;font-size:16px;line-height:1.55}
+.lo-book-summary p{margin-bottom:10px}
+.lo-book-summary{position:sticky;top:24px}
+.lo-price{margin-top:22px;display:grid;gap:4px}
+.lo-price small{font-size:14px}
+.lo-price strong{font:400 34px/1.3 'Fraunces',Georgia,serif}
+.lo-summary-note{padding-top:12px;border-top:1px solid #e4e9e4;font-size:13px!important;color:#546a5f}
+.lo-choice-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.lo-choice-pills button{min-height:50px;border:1px solid #205846;border-radius:100px;background:#fff;color:#25463e;font-size:14px;font-weight:600;padding:10px;transition:background .2s}
+.lo-choice-pills button.selected{background:#205846;color:white}
+.lo-choice-pills button:hover{background:#e4efe9}
+.lo-choice-pills button.selected:hover{background:#173e34}
+.lo-muted,.lo-hint{font-size:14px!important;color:#536a5f}
+.lo-field{margin:17px 0}
+.lo-field label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.lo-field input,.lo-field select,.lo-field textarea{display:block;width:100%;padding:14px 15px;min-height:50px;background:#fff;border:1px solid #a1b0a7;border-radius:9px;color:#25463e;font:400 16px/1.4 Inter,Arial,sans-serif}
+.lo-field textarea{resize:vertical;min-height:70px}
+.lo-required{color:#8e2c2c}
+.lo-time-caption{font-size:15px;margin:17px 0 10px}
+.lo-time-caption small{font-size:12px;color:#52675d}
+.lo-time-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lo-time-grid button{background:#fff;border:1px solid #9aaca1;border-radius:9px;min-height:84px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;padding:11px 9px;color:#25463e;font-size:15px}
+.lo-time-grid button span{align-self:flex-end;font-size:12px;border:1px solid #205846;border-radius:99px;padding:1px 9px}
+.lo-time-grid button.selected{background:#e4efe9;border-color:#205846}
+.lo-time-grid button.selected span{background:#205846;color:#fff}
+.lo-info{border:1px solid #a1b2a7;border-radius:10px;overflow:hidden;margin:22px 0 16px;background:#e4efe9}
+.lo-info>button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:59px;background:transparent;color:#25463e;border:0;text-align:left;padding:13px 15px}
+.lo-info>button span{display:inline-flex}
+.lo-info>div{background:white;border-top:1px solid #a1b2a7;padding:15px 20px}
+.lo-info ul{margin:0;padding-left:22px}
+.lo-info li{margin:0 0 8px;line-height:1.5}
+.lo-book-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:24px}
+.lo-outline,.lo-primary{display:inline-flex;width:max-content;align-items:center;justify-content:center;gap:7px;border-radius:100px;padding:11px 15px;min-height:46px;font-size:14px;font-weight:600;text-decoration:none;line-height:1.2}
+.lo-outline{color:#205846;background:#fff;border:1px solid #205846}
+.lo-primary{color:#fff;background:#205846;border:1px solid #205846}
+.lo-primary:hover{background:#173e34}
+.lo-outline:hover{background:#e4efe9}
+.lo-error{color:#a22626!important;font-weight:700;line-height:1.5;scroll-margin-top:90px}
+.lo-check{display:flex;align-items:flex-start;gap:12px;margin:22px 0 16px;font-size:15px;line-height:1.5}
+.lo-check input{flex:0 0 20px;width:20px;height:20px;margin-top:2px;accent-color:#205846}
+.lo-home-cta{margin-top:14px}
+.loimos-booking :is(a,button,input,textarea,select):focus-visible{outline:3px solid #b66b40;outline-offset:3px}
+@media(max-width:850px){.lo-book-columns{grid-template-columns:minmax(0,1fr)}.lo-book-summary{position:static;order:-1}.lo-book-wrap{max-width:660px}.lo-book-panel h2,.lo-book-summary h2{font-size:29px}}
+@media(max-width:540px){.loimos-booking{padding:22px 0 55px}.lo-book-wrap{width:min(100% - 28px,480px)}.lo-book-logo{font-size:29px;margin-bottom:24px}.loimos-booking h1{font-size:32px;margin-bottom:19px}.lo-book-columns{gap:14px}.lo-book-panel,.lo-book-summary{padding:19px;border-radius:13px}.lo-book-summary{order:2}.lo-book-panel h2,.lo-book-summary h2{font-size:27px}.lo-time-grid{grid-template-columns:1fr}.lo-time-grid button{min-height:53px;flex-direction:row;align-items:center}.lo-choice-pills{gap:8px}.lo-choice-pills button{font-size:13px;padding:8px}.lo-book-actions .lo-primary,.lo-book-actions .lo-outline{font-size:13px;padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.loimos-booking *{scroll-behavior:auto!important;transition:none!important}}
+
+.lo-copy-fallback{margin:18px 0;padding:16px;background:#fff9ed;border-radius:12px;border:1px solid #9faea7}
+.lo-copy-fallback textarea{display:block;width:100%;margin-top:12px;max-width:100%;min-height:130px;font-size:13px;border:1px solid #98ac9f}
+.lo-primary:disabled{opacity:.6;cursor:progress}
