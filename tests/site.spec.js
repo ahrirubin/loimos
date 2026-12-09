@@ -48,7 +48,7 @@ test('Mobile menu and booking back navigation',async({page})=>{
   await menu.focus();await menu.press('Enter');
   await expect(page.getByRole('navigation',{name:'Huvudmeny'})).toBeVisible();
   await page.getByRole('link',{name:'Boka',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Boka bastu'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Välj din upplevelse'})).toBeVisible();
   await page.getByRole('link',{name:'Till startsidan',exact:true}).click();
   await expect(page.getByRole('heading',{name:/Nära naturen/})).toBeVisible();
 });
