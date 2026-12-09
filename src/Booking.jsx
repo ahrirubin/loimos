@@ -165,7 +165,7 @@ export default function Booking({type='bastu',A}){
             {error&&<p className="lo-error" role="alert">{error}</p>}
 
             <div className="lo-book-actions">
-              {step>1?<button type="button" className="lo-outline" onClick={()=>updateStep(step-1)}><ArrowLeft size={16}/> Tillbaka</button>:<span/>}
+              {step>1?<button type="button" className="lo-outline" onClick={()=>updateStep(step-1)}><ArrowLeft size={16} aria-hidden="true"/> Tillbaka</button>:<A className="lo-outline" to="/boka"><ArrowLeft size={16} aria-hidden="true"/> Tillbaka</A>}
               <button type="submit" className="lo-primary">{step===1?'Fortsätt':step===2?'Granska':isVenue?'Skicka förfrågan':'Bekräfta bokning'} <ArrowRight size={16}/></button>
             </div>
           </form>:<div aria-live="polite">

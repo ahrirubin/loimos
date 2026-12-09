@@ -479,3 +479,28 @@ test('Booking selection reuses booking-page shell and compact two-column cards',
     expect(geometry.imageFit).toBe('cover');
   }
 });
+
+test('Booking selection cards use the chosen shared border color',async({page})=>{
+  for(const width of [1440,390]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/boka');
+    const expected=await page.locator('body').evaluate(el=>getComputedStyle(el).getPropertyValue('--line').trim());
+    expect(expected).toBe('#92a499');
+    for(const card of await page.locator('.lo-category-card').all()){
+      const color=await card.evaluate(el=>getComputedStyle(el).borderTopColor);
+      expect(color).toBe('rgb(146, 164, 153)');
+    }
+  }
+});
+test('Step one of each booking category has a matching back button to booking selection',async({page})=>{
+  for(const route of ['/boka/bastu','/boka/naturcamping','/boka/upplevelsepaket','/boka/hela-loimos']){
+    await page.goto(route);
+    const back=page.locator('.lo-book-actions').getByRole('link',{name:'Tillbaka'});
+    await expect(back).toBeVisible();
+    await expect(back).toHaveClass(/lo-outline/);
+    await expect(back).toHaveAttribute('href','/boka');
+    await back.click();
+    await expect(page).toHaveURL(/\/boka$/);
+    await expect(page.getByRole('heading',{name:'Välj din upplevelse'})).toBeVisible();
+  }
+});

@@ -26,12 +26,11 @@
   gap: 20px;
   padding: 16px;
   background: #fff;
-  border: 1px solid #9faea7;
+  border: 1px solid var(--line, #92a499);
   border-radius: 16px;
   align-items: stretch;
 }
 .lo-category-card--bastu {
-  border-color: #779989;
   background: #fffefb;
 }
 .lo-category-image {
