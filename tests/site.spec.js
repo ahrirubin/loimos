@@ -106,3 +106,14 @@ test('Footer has the Figma wave and no extra Hitta hit column',async({page})=>{
   expect(await page.locator('.figma-quick a img').count()).toBe(0);
   expect(await page.locator('.figma-quick img').count()).toBe(3);
 });
+
+test('Admin return-to-home link stays visible on long bookings pages',async({page})=>{
+ await page.setViewportSize({width:1440,height:768});
+ await page.goto('/admin');
+ const home=page.getByRole('link',{name:'Till startsidan'});
+ await expect(home).toBeVisible();
+ await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+ await expect(home).toBeInViewport();
+ await home.click();
+ await expect(page.getByRole('heading',{name:/Nära naturen/})).toBeVisible();
+});
