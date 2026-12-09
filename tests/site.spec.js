@@ -130,3 +130,32 @@ test('Footer logo remains fully visible and correctly sized',async({page})=>{
     expect(await page.locator('.lo-figma-footer').evaluate(el=>getComputedStyle(el,'::before').backgroundColor)).toBe('rgb(32, 88, 70)');
   }
 });
+
+test('Quote-only booking shows its quotation label exactly once',async({page})=>{
+  await page.goto('/boka/hela-loimos');
+  const summary=page.getByRole('complementary',{name:'Sammanfattning av din bokning'});
+  await expect(summary.getByText('Pris enligt offert',{exact:true})).toHaveCount(1);
+});
+test('Mobile admin details open as fixed bottom-sheet overlay, can close, and status is centered',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/admin');
+  const list=page.locator('.lo-admin-list');
+  const details=page.getByRole('dialog',{name:'Bokningsdetaljer'});
+  await expect(details).toHaveCount(0);
+  await page.locator('.lo-admin-item').filter({hasText:'Gemensam bastu'}).click();
+  await expect(details).toBeVisible();
+  await expect(page.locator('.lo-admin-backdrop')).toBeVisible();
+  const geometry=await details.evaluate(el=>({position:getComputedStyle(el).position,bottom:Math.round(innerHeight-el.getBoundingClientRect().bottom),maxHeight:parseFloat(getComputedStyle(el).maxHeight)}));
+  expect(geometry.position).toBe('fixed');
+  expect(Math.abs(geometry.bottom)).toBeLessThanOrEqual(1);
+  expect(geometry.maxHeight).toBeLessThanOrEqual(844);
+  const status=details.locator('.lo-admin-status.new');
+  await expect(status).toBeVisible();
+  expect(await status.evaluate(el=>getComputedStyle(el).textAlign)).toBe('center');
+  await details.getByRole('button',{name:'Stäng bokningsdetaljer'}).click();
+  await expect(details).toHaveCount(0);
+  await expect(list).toBeVisible();
+  await page.locator('.lo-admin-item').filter({hasText:'Gemensam bastu'}).click();
+  await page.keyboard.press('Escape');
+  await expect(details).toHaveCount(0);
+});

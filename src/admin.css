@@ -85,3 +85,33 @@
 @media (max-width:740px){
  .lo-admin-sidebar{min-height:0;overflow-y:auto}
 }
+
+/* Mobile admin booking details: Figma "Admin · Mobil · Bottom sheet overlay" */
+.lo-admin-status{text-align:center;text-align-last:center;min-width:118px;min-height:34px;white-space:nowrap;line-height:1.35;padding:7px 10px}
+@media (max-width:740px){
+ .lo-admin-backdrop{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.35)}
+ .lo-admin-grid{display:block}
+ .lo-admin-detail[role="dialog"]{
+   position:fixed;z-index:101;left:0;right:0;bottom:0;top:auto;
+   width:100%;max-width:none;max-height:calc(100dvh - 60px);
+   overflow-y:auto;overscroll-behavior:contain;
+   background:#fff;border:1px solid #d7dcd3;border-radius:20px 20px 0 0;
+   padding:20px 20px max(28px, env(safe-area-inset-bottom));
+   box-shadow:0 -4px 20px #00000014;
+ }
+ .lo-admin-detail-head{align-items:center;margin-bottom:20px}
+ .lo-admin-detail-head h2{font:700 24px/1.2 Inter,Arial,sans-serif;margin:0}
+ .lo-admin-detail-head button{flex:0 0 44px;height:44px;width:44px;color:#25463e}
+ .lo-admin-detail>p{margin:0 0 8px;font-size:16px}
+ .lo-admin-detail .lo-admin-party-count{font-size:20px;line-height:1.2}
+ .lo-admin-detail h3{margin:24px 0;font-size:16px;padding-top:20px;border-top:1px solid #d7dcd3}
+ .lo-admin-party-card{padding:20px;margin-bottom:24px;border:1px solid #d7dcd3;border-radius:8px}
+ .lo-admin-party-row{display:block}
+ .lo-admin-party-row strong{display:block;font-size:16px;line-height:1.4;margin-bottom:12px}
+ .lo-admin-party-card p{font-size:14px;color:#3e735a;margin:0 0 12px}
+ .lo-admin-party-card p:last-of-type{margin-bottom:0}
+ .lo-admin-status{display:block;width:max-content;max-width:100%;min-width:118px;min-height:34px;box-sizing:border-box;margin-top:12px;border:1px solid #d7dcd3;border-radius:6px;padding:8px;font-size:14px;font-weight:700;line-height:1.25;color:#25463e;text-align:center;text-align-last:center}
+ .lo-admin-status.confirmed{background:#e4efe9}
+ .lo-admin-status.waiting{background:#baa05e}
+ .lo-admin-status.new{background:#fff9ed}
+}

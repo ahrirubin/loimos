@@ -197,7 +197,7 @@ export default function Booking({type='bastu',A}){
         <aside className="lo-book-summary" aria-label="Sammanfattning av din bokning">
           <h2>Din bokning</h2>
           <p>{label}</p><p>{dates}</p>{isSauna&&time&&<p>{time}</p>}
-          <p>{people} {people===1?'person':'personer'}</p><p>{unit}</p>
+          <p>{people} {people===1?'person':'personer'}</p>{price!==null&&<p>{unit}</p>}
           {price===null?<p className="lo-price">Pris enligt offert</p>:<div className="lo-price"><small>Totalt</small><strong>{price>0?money(price):'–'}</strong></div>}
           <p className="lo-summary-note">Datum och tider är inte tillgänglighetskontrollerade.</p>
         </aside>

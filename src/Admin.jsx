@@ -1,4 +1,4 @@
-import React,{useEffect,useMemo,useState} from 'react';
+import React,{useEffect,useMemo,useState,useRef} from 'react';
 import {ArrowLeft,Info,X,Menu,ChevronDown} from 'lucide-react';
 import './admin.css';
 
@@ -29,7 +29,10 @@ const statusClass={'Bekräftad':'confirmed','Väntar på svar':'waiting','Ny fö
 export default function Admin({A}){
  const [section,setSection]=useState('Bokningar');
  const [selected,setSelected]=useState('sauna-shared');
- const [detailsVisible,setDetailsVisible]=useState(true);
+ const [isMobile,setIsMobile]=useState(()=>window.matchMedia('(max-width:740px)').matches);
+ const [detailsVisible,setDetailsVisible]=useState(()=>!window.matchMedia('(max-width:740px)').matches);
+ const detailCloseRef=useRef(null);
+ const previousFocusRef=useRef(null);
  const [search,setSearch]=useState('');
  const [category,setCategory]=useState('Alla kategorier');
  const [day,setDay]=useState('Alla datum');
@@ -43,7 +46,30 @@ export default function Admin({A}){
    document.head.appendChild(robots);
    return()=>robots.remove();
  },[]);
- const bookings=useMemo(()=>examples.map(item=>({...item,bookings:item.bookings.map(b=>({...b,status:updatedStatuses[b.ref]||b.status}))})),[updatedStatuses]);
+ useEffect(()=>{
+   const media=window.matchMedia('(max-width:740px)');
+   const onChange=event=>{
+     setIsMobile(event.matches);
+     setDetailsVisible(current=>event.matches?false:current);
+   };
+   media.addEventListener('change',onChange);
+   return()=>media.removeEventListener('change',onChange);
+ },[]);
+ useEffect(()=>{
+   if(!isMobile||!detailsVisible||section!=='Bokningar')return;
+   const previous=document.body.style.overflow;
+   document.body.style.overflow='hidden';
+   requestAnimationFrame(()=>detailCloseRef.current?.focus());
+   const onKey=event=>{if(event.key==='Escape')setDetailsVisible(false)};
+   document.addEventListener('keydown',onKey);
+   return()=>{
+     document.body.style.overflow=previous;
+     document.removeEventListener('keydown',onKey);
+     const restore=previousFocusRef.current;
+     if(restore?.isConnected)requestAnimationFrame(()=>restore.focus({preventScroll:true}));
+   };
+ },[isMobile,detailsVisible,section]);
+  const bookings=useMemo(()=>examples.map(item=>({...item,bookings:item.bookings.map(b=>({...b,status:updatedStatuses[b.ref]||b.status}))})),[updatedStatuses]);
  const filtered=useMemo(()=>bookings.filter(item=>{
    const term=search.trim().toLocaleLowerCase('sv-SE');
    return(category==='Alla kategorier'||category===item.category)
@@ -52,7 +78,11 @@ export default function Admin({A}){
      &&(!term||[item.category,item.title,item.date,item.time,...item.bookings.flatMap(b=>[b.name,b.ref])].join(' ').toLocaleLowerCase('sv-SE').includes(term));
  }),[bookings,category,day,status,search]);
  const active=filtered.find(b=>b.id===selected);
- function toggle(item){if(selected===item.id&&detailsVisible){setDetailsVisible(false)}else{setSelected(item.id);setDetailsVisible(true)}}
+ function toggle(item){
+   if(isMobile)previousFocusRef.current=document.activeElement;
+   if(selected===item.id&&detailsVisible)setDetailsVisible(false);
+   else{setSelected(item.id);setDetailsVisible(true)}
+ }
  return <main className="lo-admin" id="main">
    <aside id="lo-admin-menu" className={'lo-admin-sidebar'+(menuOpen?' open':'')}>
      <A to="/" className="lo-admin-brand">LOIMOS</A>
@@ -83,8 +113,9 @@ export default function Admin({A}){
            </section>:null})}
            {!filtered.length&&<p className="lo-admin-empty">Inga bokningar matchar filtren.</p>}
          </div>
-         {active&&detailsVisible&&<section className="lo-admin-detail" aria-label="Bokningsdetaljer">
-           <div className="lo-admin-detail-head"><h2>{active.title}</h2><button aria-label="Stäng bokningsdetaljer" type="button" onClick={()=>setDetailsVisible(false)}><X size={21}/></button></div>
+         {active&&detailsVisible&&isMobile&&<div className="lo-admin-backdrop" aria-hidden="true" onClick={()=>setDetailsVisible(false)}/>}
+         {active&&detailsVisible&&<section className="lo-admin-detail" role={isMobile?'dialog':'region'} aria-modal={isMobile?true:undefined} aria-label="Bokningsdetaljer">
+           <div className="lo-admin-detail-head"><h2>{active.title}</h2><button ref={detailCloseRef} aria-label="Stäng bokningsdetaljer" type="button" onClick={()=>setDetailsVisible(false)}><X size={21}/></button></div>
            <p>{active.date}{active.time?' · kl '+active.time:''}</p>
            <p className="lo-admin-party-count">{active.parties} sällskap · {active.people} personer</p>
            <h3>Bokade sällskap</h3>
