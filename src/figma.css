@@ -1,0 +1,124 @@
+/* Final homepage: layout follows the existing Slutversion Figma composition. */
+.figma-home{background:#fff9ed;color:#25463e}
+.figma-home *{box-sizing:border-box}
+.figma-home .figma-inner{width:min(1240px,calc(100% - 64px));margin-inline:auto}
+.figma-home h1,.figma-home h2,.figma-home h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.16;letter-spacing:-.02em}
+.figma-home h2{font-size:clamp(2rem,3vw,3rem);text-align:center;margin:0 0 42px}
+.figma-home h3{font-size:clamp(1.7rem,2.1vw,2.2rem)}
+.figma-home p{line-height:1.65}
+.figma-home .figma-art{display:block;width:100%;height:auto;object-fit:contain}
+.figma-home .button.figma-pill{font-size:.875rem;min-height:44px;padding:12px 24px}
+.figma-home section{scroll-margin-top:85px}
+.figma-hero{background:#e4efe9}
+.figma-hero-copy{text-align:center;padding:80px 20px 46px;max-width:1000px;margin:auto}
+.figma-hero h1{font-size:clamp(3.1rem,5.4vw,5.8rem);margin:0 0 24px;font-weight:600;letter-spacing:-.028em;line-height:1.06}
+.figma-hero p{font-size:1.03rem;margin:0 auto 30px;max-width:760px}
+.figma-hero-art{width:100%;height:auto;max-height:520px;object-fit:cover!important;object-position:center bottom}
+.figma-sauna{background:#d8ebf0;padding:72px 0 88px}
+.figma-sauna-feature{display:grid;grid-template-columns:1fr .95fr;gap:46px;align-items:center}
+.figma-sauna-feature>.figma-art{width:100%;border-radius:16px;aspect-ratio:612/500;object-fit:cover}
+.figma-sauna-feature h3{text-align:left;font-size:clamp(2.1rem,3vw,3.8rem);margin:12px 0 18px}
+.figma-sauna-feature p{font-size:.97rem;margin:0 0 12px;max-width:535px}
+.figma-kicker{display:block;text-transform:uppercase;letter-spacing:.13em;font-weight:600;color:#a46754;font-size:.72rem}
+.figma-sauna-options{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.figma-sauna-options article{background:#fff9ed;border-radius:20px;padding:26px 30px 24px;min-height:185px;display:flex;flex-direction:column}
+.figma-sauna-options h3{font-size:1.9rem;margin:0 0 8px}
+.figma-sauna-options p{font-size:.94rem;margin:0 0 18px}
+.figma-meta{border-top:1px solid #c5d0ca;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:.9rem;margin-top:auto}
+.figma-meta a{text-decoration:underline;text-underline-offset:3px;white-space:nowrap;font-weight:600}
+.figma-meta a:hover{color:#448567}
+.figma-discover{background:#fff9ed;padding:95px 0 65px}
+.figma-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;width:min(1030px,100%);margin:0 auto}
+.figma-quick{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;font-weight:600}
+.figma-quick img{width:min(190px,80%);aspect-ratio:1/1}
+.figma-quick:hover img{transform:translateY(-3px);transition:transform .2s}
+.figma-find{padding:55px 0 100px;background:#fff9ed}
+.figma-find-panel{background:#e4efe9;border-radius:25px;padding:26px 44px;display:grid;grid-template-columns:1fr .84fr;gap:32px;align-items:center}
+.figma-find-panel img{width:100%;max-width:600px;aspect-ratio:600/422;object-fit:contain}
+.figma-find-panel h3{font-size:clamp(2.1rem,3.2vw,3.55rem);margin:0 0 20px}
+.figma-find-panel p{font-size:.95rem;margin-bottom:25px}
+.figma-packages{background:#d8ebf0;padding:90px 0 95px}
+.figma-section-desc{text-align:center;font-size:.97rem;margin:-23px 0 32px}
+.figma-package-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.figma-package-card{background:white;border-radius:25px;padding:17px 17px 22px;display:flex;flex-direction:column;min-width:0}
+.figma-package-card>img{width:100%;aspect-ratio:572/357;object-fit:cover;border-radius:16px}
+.figma-card-info{padding:10px 12px 0;display:flex;flex-direction:column;flex:1}
+.figma-card-info h3{font-size:2rem;margin:12px 0 5px}
+.figma-card-info p{margin:0 0 23px;font-size:.96rem}
+.figma-lodging{padding:88px 0 105px;background:#fff9ed}
+.figma-offer-grid{display:flex;flex-direction:column;gap:30px}
+.figma-offer{background:white;border-radius:25px;padding:17px;display:grid;grid-template-columns:42% 1fr;gap:32px;align-items:stretch}
+.figma-offer>img{width:100%;height:100%;aspect-ratio:500/321;object-fit:cover;border-radius:16px}
+.figma-offer>div{padding:24px 23px 18px 0;display:flex;flex-direction:column;min-width:0}
+.figma-offer h3{font-size:2.1rem;margin:0 0 13px}
+.figma-offer p{font-size:.97rem;margin:0 0 24px}
+.figma-events{background:#f2ccd0;padding:82px 0 88px}
+.figma-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.figma-event-card{overflow:hidden;background:white;border-radius:20px;min-width:0;display:flex;flex-direction:column}
+.figma-event-card>img{width:100%;aspect-ratio:392/245;object-fit:cover}
+.figma-event-info{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.figma-event-info h3{font-size:2rem;margin:0 0 9px}
+.figma-event-info p{margin:0 0 24px;font-size:.95rem}
+.figma-event-info .figma-meta{font-size:.81rem}
+.figma-event-note{font-style:italic;opacity:.72}
+.figma-events-more{font-size:.84rem;text-align:center;margin:25px 0 0}
+.figma-venue{background:#fff9ed;padding:90px 0 110px}
+.figma-venue-panel{display:grid;grid-template-columns:.94fr 1fr;gap:34px;background:white;border-radius:25px;padding:26px 30px;align-items:center}
+.figma-venue-panel>div{padding:20px 25px}
+.figma-venue-panel h3{font-size:clamp(2.2rem,3.4vw,3.9rem);margin:16px 0 19px}
+.figma-venue-panel p{font-size:.97rem;margin:0 0 14px}
+.figma-venue-panel .button{margin-top:8px}
+.figma-venue-panel>img{width:100%;aspect-ratio:572/357;object-fit:cover;border-radius:18px}
+@media(max-width:780px){
+.figma-home .figma-inner{width:min(100% - 38px,650px)}
+.figma-home h2{margin-bottom:28px}
+.figma-hero-copy{padding:60px 18px 34px}
+.figma-hero h1{font-size:clamp(2.65rem,8vw,4.2rem)}
+.figma-hero-art{max-height:330px;min-height:170px}
+.figma-sauna{padding:55px 0 66px}
+.figma-sauna-feature{grid-template-columns:1fr;gap:23px}
+.figma-sauna-feature>.figma-art{max-height:350px}
+.figma-sauna-feature h3{font-size:2.25rem}
+.figma-sauna-options{gap:15px}
+.figma-sauna-options article{padding:20px}
+.figma-sauna-options h3{font-size:1.55rem}
+.figma-meta{flex-wrap:wrap;font-size:.83rem}
+.figma-discover{padding:65px 0 35px}
+.figma-quick-grid{gap:12px}
+.figma-quick{font-size:.81rem}
+.figma-quick img{width:100%}
+.figma-find{padding:45px 0 70px}
+.figma-find-panel{padding:24px;grid-template-columns:1fr;gap:8px;text-align:center}
+.figma-find-panel img{max-height:270px}
+.figma-find-panel h3{font-size:2.4rem}
+.figma-packages,.figma-lodging,.figma-events,.figma-venue{padding:65px 0}
+.figma-package-grid{gap:15px}
+.figma-package-card{padding:10px}
+.figma-card-info{padding:8px}
+.figma-card-info h3{font-size:1.65rem}
+.figma-offer{gap:19px}
+.figma-offer>div{padding:13px 10px 10px 0}
+.figma-offer h3{font-size:1.65rem}
+.figma-event-grid{gap:12px}
+.figma-event-info{padding:15px}
+.figma-event-info h3{font-size:1.4rem}
+}
+@media(max-width:560px){
+.figma-hero h1{font-size:clamp(2.35rem,10vw,3.2rem)}
+.figma-hero p{font-size:.9rem}
+.figma-hero-art{max-height:250px;object-position:center bottom}
+.figma-sauna-options,.figma-package-grid,.figma-event-grid{grid-template-columns:1fr}
+.figma-sauna-options article{min-height:0}
+.figma-quick-grid{gap:8px}
+.figma-quick{font-size:.72rem}
+.figma-quick span{max-width:120px}
+.figma-package-card>img{max-height:245px}
+.figma-offer{grid-template-columns:1fr;gap:0}
+.figma-offer>img{height:auto;max-height:240px}
+.figma-offer>div{padding:18px 12px}
+.figma-event-card>img{max-height:220px}
+.figma-venue-panel{grid-template-columns:1fr;padding:12px;gap:10px}
+.figma-venue-panel>div{padding:19px}
+.figma-venue-panel h3{font-size:2.45rem}
+.figma-venue-panel>img{grid-row:1}
+}
