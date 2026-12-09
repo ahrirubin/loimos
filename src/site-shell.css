@@ -80,3 +80,12 @@ body{background:var(--cream)}
     padding-inline:0;
   }
 }
+
+/* Shorter site navigation; keep 44px interactive targets and anchor offsets. */
+.figma-header .bar{min-height:93px}
+.figma-home section{scroll-margin-top:105px}
+@media(max-width:650px){
+ .figma-header .bar{min-height:64px}
+ .figma-header .nav{top:64px}
+ .figma-home section{scroll-margin-top:74px}
+}

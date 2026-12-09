@@ -294,3 +294,68 @@
   .figma-home .figma-event-info h3,
   .figma-home .figma-package-card h3{font-size:24px;line-height:1.35}
 }
+
+/* Latest Figma review: 199px sauna cards, unclipped illustration and compact
+   secondary packages while keeping sauna the visual focus. */
+.figma-home .figma-sauna-options article{
+  min-height:199px;
+  padding:24px 28px;
+  gap:12px;
+}
+.figma-home .figma-sauna-options h3{margin:0;line-height:1.28}
+.figma-home .figma-sauna-options p{margin:0;line-height:1.5}
+.figma-home .figma-sauna-options .figma-meta{
+  margin:0;padding:0;border:0;gap:12px;
+  flex-direction:column;align-items:flex-start;
+}
+.figma-home .figma-sauna-options .figma-meta a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  line-height:22px;
+  position:relative;
+  margin-block:-11px;
+  margin-inline:0;
+}
+.figma-home .figma-art.figma-hero-art{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  min-height:0;
+  aspect-ratio:1440/520;
+  object-fit:contain!important;
+  object-position:center center;
+}
+.figma-home .figma-package-grid{
+  width:min(1040px,100%);
+  margin-inline:auto;
+  gap:24px;
+}
+.figma-home .figma-package-card{padding:14px 14px 18px}
+.figma-home .figma-package-card>img{
+  width:100%;height:auto;
+  max-height:none;
+  aspect-ratio:572/357;
+  object-fit:cover;
+}
+.figma-home .figma-card-info{padding:8px 10px 0}
+.figma-home .figma-card-info h3{margin:8px 0 6px}
+.figma-home .figma-card-info p{margin:0 0 14px}
+.figma-home .figma-package-card .figma-meta{padding-top:12px}
+.figma-home .figma-packages-more{
+  text-align:center;
+  font-size:14px;
+  line-height:1.5;
+  color:#25463e;
+  margin:24px 0 0;
+}
+@media(max-width:780px){
+  .figma-home .figma-package-grid{width:100%;gap:16px}
+}
+@media(max-width:560px){
+  .figma-home .figma-package-grid{gap:20px}
+  .figma-home .figma-package-card{padding:12px 12px 18px}
+  .figma-home .figma-package-card>img{max-height:none}
+  .figma-home .figma-sauna-options article{min-height:0}
+}

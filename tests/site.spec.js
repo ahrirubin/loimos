@@ -351,3 +351,29 @@ test('Card typography is readable, restrained and keeps sauna CTA usable', async
     await expect(booking).toBeVisible();
   }
 });
+
+test('Short nav, natural hero artwork and more compact sauna and package cards',async({page})=>{
+  for(const width of [1440,390]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/');
+    const metrics=await page.evaluate(()=>{
+      const val=(sel,fn)=>fn(document.querySelector(sel));
+      return{
+        navHeight:val('.figma-header .bar',el=>el.getBoundingClientRect().height),
+        hero:val('.figma-hero-art',el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,naturalWidth:el.naturalWidth,naturalHeight:el.naturalHeight,fit:getComputedStyle(el).objectFit})),
+        sauna:val('.figma-sauna-options article',el=>({height:el.getBoundingClientRect().height,linkHeight:el.querySelector('a').getBoundingClientRect().height})),
+        packageGrid:val('.figma-package-grid',el=>el.getBoundingClientRect().width)
+      };
+    });
+    expect(metrics.navHeight).toBeLessThanOrEqual(width<650?65:94);
+    expect(metrics.navHeight).toBeGreaterThanOrEqual(width<650?63:92);
+    expect(metrics.hero.fit).toBe('contain');
+    expect(metrics.hero.height/metrics.hero.width).toBeCloseTo(520/1440,2);
+    expect(metrics.sauna.linkHeight).toBeGreaterThanOrEqual(44);
+    if(width===1440){
+      expect(metrics.packageGrid).toBeLessThanOrEqual(1041);
+      expect(metrics.sauna.height).toBeLessThanOrEqual(210);
+    }
+    await expect(page.getByText('Fler paket kommer senare')).toBeVisible();
+  }
+});
