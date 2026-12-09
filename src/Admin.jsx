@@ -129,7 +129,7 @@ export default function Admin({A}){
                {booking.status}
              </button>
            </article>)}
-           <p className="lo-admin-disclaimer">Demodata från designen – inga verkliga bokningar.</p>
+           
          </section>}
        </div>
      </>:<section className="lo-admin-detail lo-admin-placeholder"><h2>{section}</h2><p>Prototypvy. Ingen information skickas, lagras eller ändras i ett riktigt administrationssystem.</p></section>}

@@ -144,3 +144,17 @@
  .lo-admin-status.new{border-color:#d7dcd3}
  .lo-admin-party-card:last-of-type{margin-bottom:0}
 }
+
+/* The mobile sheet sizes to its content. Vertical scrolling is only needed
+   when the actual booking details exceed the available viewport height. */
+@media(max-width:740px){
+ .lo-admin-detail[role="dialog"]{
+   height:max-content;
+   min-height:0;
+   max-height:calc(100dvh - 60px);
+   overflow-y:auto;
+   overflow-x:hidden;
+   overscroll-behavior-y:contain;
+   scrollbar-gutter:auto;
+ }
+}

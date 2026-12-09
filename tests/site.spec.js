@@ -187,3 +187,21 @@ test('Figma mobile sheet matches reference spacing, status badges and card order
  await sheet.getByRole('button',{name:/Ändra status för LO-1003/}).click();
  await expect(sheet.getByRole('button',{name:/Ändra status för LO-1003/})).toContainText('Bekräftad');
 });
+
+test('Short mobile admin sheet fits content without requiring scrolling',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/admin');
+  await page.getByRole('combobox',{name:'Filtrera kategorier'}).selectOption('Upplevelsepaket');
+  await page.locator('.lo-admin-item').filter({hasText:'Romantisk getaway'}).click();
+  const sheet=page.getByRole('dialog',{name:'Bokningsdetaljer'});
+  await expect(sheet).toBeVisible();
+  const geometry=await sheet.evaluate(el=>({
+    scrollHeight:el.scrollHeight,
+    clientHeight:el.clientHeight,
+    documentText:el.innerText,
+    bottom:Math.round(innerHeight-el.getBoundingClientRect().bottom)
+  }));
+  expect(geometry.scrollHeight).toBeLessThanOrEqual(geometry.clientHeight+1);
+  expect(geometry.bottom).toBe(0);
+  expect(geometry.documentText).not.toContain('Demodata från designen');
+});
