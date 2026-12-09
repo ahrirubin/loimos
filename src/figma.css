@@ -52,7 +52,7 @@
 .figma-offer>div{padding:24px 23px 18px 0;display:flex;flex-direction:column;min-width:0}
 .figma-offer h3{font-size:2.1rem;margin:0 0 13px}
 .figma-offer p{font-size:.97rem;margin:0 0 24px}
-.figma-events{background:#f2ccd0;padding:82px 0 88px}
+.figma-events{background:#d88171;padding:82px 0 88px}
 .figma-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .figma-event-card{overflow:hidden;background:white;border-radius:20px;min-width:0;display:flex;flex-direction:column}
 .figma-event-card>img{width:100%;aspect-ratio:392/245;object-fit:cover}
@@ -373,3 +373,7 @@
  .figma-home .figma-hero h1{margin-bottom:16px}
  .figma-home .figma-hero p{margin-bottom:18px}
 }
+
+/* Match the pink shirt of the cyclist in the original hero artwork (#D88171).
+   The heading uses deeper green for WCAG AA contrast on this coral shade. */
+.figma-home .figma-events > .figma-inner > h2{color:#15352d}

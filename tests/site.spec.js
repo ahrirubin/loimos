@@ -377,3 +377,11 @@ test('Short nav, natural hero artwork and more compact sauna and package cards',
     await expect(page.getByText('Fler paket kommer senare')).toBeVisible();
   }
 });
+
+test('Event section matches cyclist shirt coral and keeps accessible heading contrast',async({page})=>{
+  await page.goto('/');
+  const section=page.locator('.figma-events');
+  await expect(section).toHaveCSS('background-color','rgb(216, 129, 113)');
+  await expect(section.locator('h2')).toHaveCSS('color','rgb(21, 53, 45)');
+  await expect(section.locator('.figma-event-card').first()).toHaveCSS('background-color','rgb(255, 255, 255)');
+});
