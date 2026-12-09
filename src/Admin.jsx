@@ -77,7 +77,7 @@ export default function Admin({A}){
        <div className={'lo-admin-grid'+(!active||!detailsVisible?' no-details':'')}>
          <div className="lo-admin-list">
            {['Bastu','Camping','Upplevelsepaket'].map(group=>{const items=filtered.filter(b=>b.category===group);return items.length?<section key={group}><h2>{group}</h2>
-             {items.map(item=><button type="button" key={item.id} className={'lo-admin-item'+(selected===item.id&&detailsVisible?' active':'')} onClick={()=>toggle(item)} aria-expanded={selected===item.id&&detailsVisible} aria-label={(selected===item.id&&detailsVisible?'Dölj':'Visa')+' information om '+item.title}>
+             {items.map(item=><button type="button" key={item.id} className={'lo-admin-item'+(selected===item.id&&detailsVisible?' active':'')} onClick={()=>toggle(item)} aria-expanded={selected===item.id&&detailsVisible} title={(selected===item.id&&detailsVisible?'Dölj':'Visa')+' information om '+item.title}>
                <span><strong>{item.title}</strong><small>{item.shortDate}{item.time?' · '+item.time:''}</small><small>{item.parties} {item.parties===1?'sällskap':'sällskap'} · {item.people} personer</small></span><Info size={23} aria-hidden="true"/>
              </button>)}
            </section>:null})}

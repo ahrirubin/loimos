@@ -89,13 +89,13 @@ test('Admin info button closes details and list fills available width',async({pa
   await page.goto('/admin');
   const grid=page.locator('.lo-admin-grid');
   await expect(page.getByRole('region',{name:'Bokningsdetaljer'})).toBeVisible();
-  await page.getByRole('button',{name:'Dölj information om Gemensam bastu'}).click();
+  await page.locator('.lo-admin-item').filter({hasText:'Gemensam bastu'}).click();
   await expect(grid).toHaveClass(/no-details/);
   await expect(page.getByRole('region',{name:'Bokningsdetaljer'})).toHaveCount(0);
-  await page.getByRole('button',{name:'Visa information om Gemensam bastu'}).click();
+  await page.locator('.lo-admin-item').filter({hasText:'Gemensam bastu'}).click();
   await expect(page.getByRole('region',{name:'Bokningsdetaljer'})).toBeVisible();
   await page.getByRole('combobox',{name:'Filtrera kategorier'}).selectOption('Camping');
-  await expect(page.getByRole('button',{name:/information om Gemensam bastu/})).toHaveCount(0);
+  await expect(page.locator('.lo-admin-item').filter({hasText:'Gemensam bastu'})).toHaveCount(0);
 });
 test('Footer has the Figma wave and no extra Hitta hit column',async({page})=>{
   await page.goto('/');
