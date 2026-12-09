@@ -73,6 +73,7 @@ body{background:var(--cream)}
   padding-inline:0;
 }
 @media (max-width:780px){
+  .figma-home .figma-inner,
   .figma-header .bar,
   .lo-footer-inner{
     width:min(calc(100% - 38px),650px);
