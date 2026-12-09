@@ -158,3 +158,6 @@
    scrollbar-gutter:auto;
  }
 }
+
+/* Preserve the Figma amber status color while meeting WCAG AA text contrast. */
+.lo-admin-status.waiting{color:#17352b}
