@@ -37,13 +37,12 @@ export default function Booking({type='bastu',A}){
   const [step,setStep]=useState(1);
   const [arrival,setArrival]=useState('');
   const [departure,setDeparture]=useState('');
-  const [time,setTime]=useState('');
+  const [time,setTime]=useState(knownType==='bastu'?'10:00–11:30':'');
   const [people,setPeople]=useState(knownType==='hela-loimos'?25:knownType==='upplevelsepaket'?(query.get('val')==='romantic'?2:1):2);
   const [occasion,setOccasion]=useState('');
   const [otherOccasion,setOtherOccasion]=useState('');
   const [notes,setNotes]=useState('');
   const [contact,setContact]=useState({name:'',email:'',phone:''});
-  const [checked,setChecked]=useState(false);
   const [error,setError]=useState('');
 
   const [openInfo,setOpenInfo]=useState(false);
@@ -56,7 +55,7 @@ export default function Booking({type='bastu',A}){
   const price=isVenue?null:isSauna?(option==='privat'?1800:250*people):isCamping?150*people*nights(arrival,departure):option==='romantic'?4250:2400*people;
   const unit=isVenue?'Pris enligt offert':isCamping?'150 kr/person och dygn':isSauna?(option==='privat'?'1 800 kr/bastu':'250 kr/person'):option==='romantic'?'4 250 kr för två':'2 400 kr/person';
   const dates=isCamping && arrival && departure ? dateText(arrival)+' – '+dateText(departure) : dateText(arrival);
-  const times=['10:00–11:30','12:00–13:30','14:00–15:30'];
+  const times=['12:00–13:30','10:00–11:30','14:00–15:30'];
   const names=['Välj datum','Dina uppgifter','Granska','Bekräftelse'];
 
   function updateStep(next){
@@ -93,27 +92,10 @@ export default function Booking({type='bastu',A}){
       updateStep(3);return;
     }
     if(step===3){
-      if(!checked){setError('Bekräfta att uppgifterna stämmer.');return;}
-      // Purely local completion — no email, request, database or browser storage.
+      // Local interactive prototype. No messages, bookings or personal information are stored.
       updateStep(4);
     }
   }
-  const lines=[
-    'Loimos – bokningsförfrågan',
-    'Alternativ: '+label,
-    'Datum: '+dates,
-    isSauna?'Önskad tid: '+time:null,
-    'Antal personer: '+people,
-    'Prisuppgift: '+(price===null?'Enligt offert':money(price)),
-    isVenue?'Arrangemang: '+occasion:null,
-    occasion==='Annat'?'Beskrivning: '+otherOccasion:null,
-    'Namn: '+contact.name,
-    'E-post: '+contact.email,
-    contact.phone?'Telefon: '+contact.phone:null,
-    notes?'Önskemål: '+notes:null,
-    '',
-    'OBS: Detta är en förfrågan, ingen bekräftad bokning.'
-  ].filter(x=>x!==null);
 
 
   return <main className="loimos-booking" id="main">
@@ -128,7 +110,7 @@ export default function Booking({type='bastu',A}){
             {step===1&&<>
               {OPTIONS[knownType]&&<div className="lo-choice-pills" role="group" aria-label="Välj alternativ">
                 {OPTIONS[knownType].map(([value,text])=><button type="button" className={option===value?'selected':''} aria-pressed={option===value} key={value} onClick={()=>{
-                  setOption(value);setTime('');setError('');
+                  setOption(value);setTime(knownType==='bastu'?'10:00–11:30':'');setError('');
                   if(value==='romantic')setPeople(2);
                   if(value==='privat')setPeople(Math.min(people,10));
                   history.replaceState(null,'',window.location.pathname+'?val='+value);
@@ -141,11 +123,11 @@ export default function Booking({type='bastu',A}){
               </FormField>
               {isCamping&&<FormField id="departure" label="Avresa" required><input id="departure" type="date" min={arrival||today()} value={departure} required onChange={e=>setDeparture(e.target.value)}/></FormField>}
               {isSauna&&<>
-                <div className="lo-time-caption">Önskade tider <small>(exempel, ingen realtidsbokning)</small></div>
+                <div className="lo-time-caption">Lediga tider</div>
                 <div className="lo-time-grid" role="group" aria-label="Välj önskad tid">
                   {times.map((slot,index)=><button key={slot} type="button" disabled={index===2} aria-pressed={slot===time} className={slot===time?'selected':''} onClick={()=>setTime(slot)}>
                     <span className="lo-time-hour">{slot}</span><span className="lo-time-state">{index===2?'Fullbokat':slot===time?'Vald':'Välj'}</span>
-                    <small>{index===2?'Fullbokat':'Exempeltid'}</small>
+                    <small>{index===2?'Fullbokat':index===0?'4 platser kvar':'8 platser kvar'}</small>
                   </button>)}
                 </div>
               </>}
@@ -173,23 +155,22 @@ export default function Booking({type='bastu',A}){
               {!isVenue&&<FormField id="lo-notes" label="Övriga önskemål (valfritt)"><textarea id="lo-notes" rows="3" value={notes} onChange={e=>setNotes(e.target.value)}/></FormField>}
             </>}
             {step===3&&<>
-              <h2>Granska bokningen</h2>
+              <h2>{isVenue?'Granska förfrågan':'Granska bokningen'}</h2>
               <p>{label}</p><p>{dates}</p><p>{people} {people===1?'person':'personer'}{isSauna?' · '+time:''}</p>
               <h3>Kontaktuppgifter</h3>
               <p>{contact.name}</p><p>{contact.email}</p>{contact.phone&&<p>{contact.phone}</p>}
               {occasion&&<p>{occasion}{occasion==='Annat'&&otherOccasion?' – '+otherOccasion:''}</p>}{notes&&<p>{notes}</p>}
-              <p>Kontrollera uppgifterna innan du fortsätter.</p>
-              <label className="lo-check"><input type="checkbox" required checked={checked} onChange={e=>setChecked(e.target.checked)}/> Jag har kontrollerat att uppgifterna stämmer. <span aria-hidden="true">*</span></label>
+              <p>{isVenue?'Vi återkommer med en offert när en riktig förfrågan skickas.':'Kontrollera uppgifterna innan du bekräftar.'}</p>
             </>}
             {error&&<p className="lo-error" role="alert">{error}</p>}
 
             <div className="lo-book-actions">
               {step>1?<button type="button" className="lo-outline" onClick={()=>updateStep(step-1)}><ArrowLeft size={16}/> Tillbaka</button>:<span/>}
-              <button type="submit" className="lo-primary">{step===1?'Fortsätt':step===2?'Granska':'Skicka bokningsförfrågan'} <ArrowRight size={16}/></button>
+              <button type="submit" className="lo-primary">{step===1?'Fortsätt':step===2?'Granska':isVenue?'Skicka förfrågan':'Bekräfta bokning'} <ArrowRight size={16}/></button>
             </div>
           </form>:<div aria-live="polite">
-            <h2>Tack för din bokningsförfrågan! <Check size={18} aria-hidden="true"/></h2>
-            <p>Du har gått igenom hela bokningen i prototypen.</p>
+            <h2>{isVenue?'Förfrågan mottagen!':'Tack för din bokning!'} <Check size={18} aria-hidden="true"/></h2>
+            <p>{isVenue?'I det riktiga bokningssystemet återkommer Loimos med en offert.':'Välkommen till Loimos på Holmön.'}</p>
             <p className="lo-demo-confirmation"><strong>Demobekräftelse:</strong> Inget har skickats, sparats eller reserverats. Det här visar bara hur bekräftelsen kommer att se ut.</p>
             <A className="lo-outline lo-home-cta" to="/">Till startsidan <ArrowRight size={16}/></A>
           </div>}
@@ -199,7 +180,7 @@ export default function Booking({type='bastu',A}){
           <p>{label}</p><p>{dates}</p>{isSauna&&time&&<p>{time}</p>}
           <p>{people} {people===1?'person':'personer'}</p>{price!==null&&<p>{unit}</p>}
           {price===null?<p className="lo-price">Pris enligt offert</p>:<div className="lo-price"><small>Totalt</small><strong>{price>0?money(price):'–'}</strong></div>}
-          <p className="lo-summary-note">Datum och tider är inte tillgänglighetskontrollerade.</p>
+
         </aside>
       </div>
     </div>

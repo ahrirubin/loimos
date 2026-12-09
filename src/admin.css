@@ -161,3 +161,39 @@
 
 /* Preserve the Figma amber status color while meeting WCAG AA text contrast. */
 .lo-admin-status.waiting{color:#17352b}
+
+/* Slutversion audit: mobile admin header and collapsed filter control. */
+.lo-admin-filter-options{display:contents}
+.lo-admin-filter-toggle,.lo-admin-mobile-head{display:none}
+@media(max-width:740px){
+ .lo-admin-mobile-head{grid-column:1/-1;display:flex;align-items:center;gap:14px;min-height:70px;padding:0 20px;background:#25463e;color:#a8beb3}
+ .lo-admin-mobile-brand{font:700 23px/1.1 Fraunces,Georgia,serif;color:#fff;text-decoration:none}
+ .lo-admin-mobile-head>span{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.015em}
+ .lo-admin-mobile-nav-toggle{display:inline-grid;place-items:center;flex:0 0 42px;width:42px;height:42px;background:transparent;color:#fff;border:0;border-radius:8px}
+ .lo-admin-sidebar{top:0;z-index:110}
+ .lo-admin-mobile-toggle{display:none!important}
+ .lo-admin-content{padding-top:23px}
+ .lo-admin-breadcrumb{margin-bottom:24px}
+ .lo-admin-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:10px;align-items:center;margin-bottom:26px}
+ .lo-admin-toolbar .lo-admin-search{grid-column:1;grid-row:1}
+ .lo-admin-filter-toggle{grid-column:2;grid-row:1;display:grid;place-items:center;width:34px;height:44px;background:transparent;color:#205846;border:0;cursor:pointer}
+ .lo-admin-filter-options{grid-column:1/-1;grid-row:2;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .lo-admin-filter-options.is-open{display:grid}
+ .lo-admin-filter-options .lo-admin-select{min-width:0;width:100%}
+ .lo-admin-filter-options .lo-admin-select select{width:100%}
+ .lo-admin-item{min-height:90px}
+ .lo-admin-list section{margin-bottom:28px}
+}
+
+/* Desktop booking details in Figma keep status chips in each card's top-right.
+   On mobile they remain underneath the price as in the bottom-sheet design. */
+@media(min-width:741px){
+ .lo-admin-party-card{position:relative}
+ .lo-admin-party-card .lo-admin-party-row{display:block}
+ .lo-admin-party-card .lo-admin-party-row strong{display:block;padding-right:142px}
+ .lo-admin-party-card>.lo-admin-status{position:absolute;top:17px;right:15px;margin:0}
+}
+@media(max-width:740px){
+ .lo-admin-party-card{position:relative}
+ .lo-admin-party-card>.lo-admin-status{position:static;margin:0}
+}

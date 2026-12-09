@@ -75,3 +75,18 @@
 .lo-field input[aria-invalid="true"]{border:2px solid #ab302a}
 .lo-demo-confirmation{background:#e4efe9;padding:16px 18px;border-radius:10px;line-height:1.6!important}
 @media(max-width:540px){.lo-time-grid button{min-height:58px}.lo-time-grid button .lo-time-hour{margin-bottom:0}.lo-time-grid button small{margin-top:4px}.lo-time-grid button .lo-time-state{top:12px;right:12px}}
+
+/* Figma booking audit: vertical mobile option pills and full-width progression. */
+.lo-book-panel form:has(.lo-choice-pills) .lo-book-actions .lo-primary{margin-left:auto}
+.lo-book-panel form:has(.lo-choice-pills) .lo-choice-pills button{border-color:#205846}
+@media(max-width:540px){
+ .lo-choice-pills{grid-template-columns:1fr;gap:12px;margin-bottom:20px}
+ .lo-choice-pills button{width:100%;min-height:48px}
+ .lo-book-actions{width:100%}
+ .lo-book-actions .lo-primary:only-child{width:100%}
+ .lo-book-panel form:has(.lo-choice-pills) .lo-book-actions .lo-primary{width:100%}
+ .lo-book-panel form:has(.lo-choice-pills) .lo-book-actions>span{display:none}
+ .lo-time-grid button .lo-time-hour{padding-right:70px}
+}
+
+@media(max-width:540px){.lo-book-actions:has(>span)>span{display:none}.lo-book-actions:has(>span)>.lo-primary{width:100%}}

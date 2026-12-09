@@ -1,5 +1,5 @@
 import React,{useEffect,useMemo,useState,useRef} from 'react';
-import {ArrowLeft,Info,X,Menu,ChevronDown} from 'lucide-react';
+import {ArrowLeft,Info,X,Menu,ChevronDown,SlidersHorizontal} from 'lucide-react';
 import './admin.css';
 
 // Illustrative data from the Slutversion Figma admin screen. Never real customer data.
@@ -38,6 +38,7 @@ export default function Admin({A}){
  const [day,setDay]=useState('Alla datum');
  const [status,setStatus]=useState('Alla statusar');
  const [menuOpen,setMenuOpen]=useState(false);
+ const [mobileFiltersOpen,setMobileFiltersOpen]=useState(false);
  const [updatedStatuses,setUpdatedStatuses]=useState({});
  useEffect(()=>{
    document.title='Administration – Loimos';
@@ -84,6 +85,11 @@ export default function Admin({A}){
    else{setSelected(item.id);setDetailsVisible(true)}
  }
  return <main className="lo-admin" id="main">
+   <div className="lo-admin-mobile-head">
+     <A to="/" className="lo-admin-mobile-brand">LOIMOS</A>
+     <span>ADMINISTRATION</span>
+     <button type="button" className="lo-admin-mobile-nav-toggle" aria-label={menuOpen?'Stäng administratörsmenyn':'Öppna administratörsmenyn'} aria-expanded={menuOpen} aria-controls="lo-admin-menu" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={20}/>:<Menu size={20}/>}</button>
+   </div>
    <aside id="lo-admin-menu" className={'lo-admin-sidebar'+(menuOpen?' open':'')}>
      <A to="/" className="lo-admin-brand">LOIMOS</A>
      <p className="lo-admin-kicker">ADMINISTRATION</p>
@@ -93,22 +99,30 @@ export default function Admin({A}){
      <A to="/" className="lo-admin-back"><ArrowLeft size={16}/> Till startsidan</A>
    </aside>
    <div className="lo-admin-content">
-     <button className="lo-admin-mobile-toggle" aria-expanded={menuOpen} aria-controls="lo-admin-menu" type="button" onClick={()=>setMenuOpen(!menuOpen)} aria-label={menuOpen?'Stäng administratörsmenyn':'Öppna administratörsmenyn'}>{menuOpen?<X/>:<Menu/>} Meny</button>
+
      <div className="lo-admin-breadcrumb">Administration / {section}</div>
      <h1>{section}</h1>
      {section==='Bokningar'?<>
        <p>Hitta tillfällen och se samtliga bokade sällskap.</p>
        <div className="lo-admin-toolbar">
+         <button type="button" className="lo-admin-filter-toggle" aria-expanded={mobileFiltersOpen} aria-controls="lo-admin-filter-options" aria-label={mobileFiltersOpen?'Dölj filter':'Visa filter'} onClick={()=>setMobileFiltersOpen(!mobileFiltersOpen)}><SlidersHorizontal size={23} aria-hidden="true"/></button>
          <label className="lo-admin-search"><span className="visually-hidden">Sök namn, datum eller bokningsnummer</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Sök namn, datum eller bokningsnr" type="search"/></label>
+         <div id="lo-admin-filter-options" className={'lo-admin-filter-options'+(mobileFiltersOpen?' is-open':'')}>
          <label className="lo-admin-select"><span className="visually-hidden">Filtrera kategorier</span><select value={category} onChange={e=>setCategory(e.target.value)}>{['Alla kategorier','Bastu','Camping','Upplevelsepaket'].map(x=><option key={x}>{x}</option>)}</select><ChevronDown size={14} aria-hidden="true"/></label>
          <label className="lo-admin-select"><span className="visually-hidden">Filtrera datum</span><select value={day} onChange={e=>setDay(e.target.value)}>{['Alla datum','14 aug','15 aug','21–22 aug','28–29 aug'].map(x=><option key={x}>{x}</option>)}</select><ChevronDown size={14} aria-hidden="true"/></label>
          <label className="lo-admin-select"><span className="visually-hidden">Filtrera status</span><select value={status} onChange={e=>setStatus(e.target.value)}>{statusNames.map(x=><option key={x}>{x}</option>)}</select><ChevronDown size={14} aria-hidden="true"/></label>
+         </div>
        </div>
        <div className={'lo-admin-grid'+(!active||!detailsVisible?' no-details':'')}>
          <div className="lo-admin-list">
            {['Bastu','Camping','Upplevelsepaket'].map(group=>{const items=filtered.filter(b=>b.category===group);return items.length?<section key={group}><h2>{group}</h2>
              {items.map(item=><button type="button" key={item.id} className={'lo-admin-item'+(selected===item.id&&detailsVisible?' active':'')} onClick={()=>toggle(item)} aria-expanded={selected===item.id&&detailsVisible} title={(selected===item.id&&detailsVisible?'Dölj':'Visa')+' information om '+item.title}>
-               <span><strong>{item.title}</strong><small>{item.shortDate}{item.time?' · '+item.time:''}</small><small>{item.parties} {item.parties===1?'sällskap':'sällskap'} · {item.people} personer</small></span><Info size={23} aria-hidden="true"/>
+               <span><strong>{item.title}</strong>
+                 {item.category==='Bastu'&&<small>{item.shortDate}{item.time?' · '+item.time:''}</small>}
+                 {item.category==='Upplevelsepaket'
+                   ?<small>{item.shortDate} · {item.parties} sällskap</small>
+                   :<small>{item.parties} sällskap · {item.people} personer</small>}
+               </span><Info size={23} aria-hidden="true"/>
              </button>)}
            </section>:null})}
            {!filtered.length&&<p className="lo-admin-empty">Inga bokningar matchar filtren.</p>}
@@ -116,7 +130,7 @@ export default function Admin({A}){
          {active&&detailsVisible&&isMobile&&<div className="lo-admin-backdrop" aria-hidden="true" onClick={()=>setDetailsVisible(false)}/>}
          {active&&detailsVisible&&<section className="lo-admin-detail" role={isMobile?'dialog':'region'} aria-modal={isMobile?true:undefined} aria-label="Bokningsdetaljer">
            <div className="lo-admin-detail-head"><h2>{active.title}</h2><button ref={detailCloseRef} aria-label="Stäng bokningsdetaljer" type="button" onClick={()=>setDetailsVisible(false)}><X size={21}/></button></div>
-           <p>{active.date}{active.time?' · kl '+active.time:''}</p>
+           {active.category!=='Camping'&&<p>{active.date}{active.time?' · kl '+active.time:''}</p>}
            <p className="lo-admin-party-count">{active.parties} sällskap · {active.people} personer</p>
            <h3>Bokade sällskap</h3>
            {active.bookings.filter(b=>status==='Alla statusar'||b.status===status).map(booking=><article className="lo-admin-party-card" key={booking.ref}>

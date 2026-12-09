@@ -37,11 +37,8 @@ test('Required booking fields prevent progress and requests are not falsely conf
   await page.locator('#lo-email').fill('test@example.com');
   await page.getByRole('button',{name:'Granska',exact:false}).click();
   await expect(page.getByRole('heading',{name:'Granska bokningen'})).toBeVisible();
-  await page.getByRole('button',{name:'Skicka bokningsförfrågan'}).click();
-  await expect(page.getByRole('alert')).toContainText('Bekräfta');
-  await page.getByRole('checkbox').check();
-  await page.getByRole('button',{name:'Skicka bokningsförfrågan'}).click();
-  await expect(page.getByRole('heading',{name:/Tack för din bokningsförfrågan/})).toBeVisible();
+  await page.getByRole('button',{name:'Bekräfta bokning'}).click();
+  await expect(page.getByRole('heading',{name:'Tack för din bokning!'})).toBeVisible();
   await expect(page.getByText('Inget har skickats, sparats eller reserverats.',{exact:false})).toBeVisible();
 });
 test('Mobile menu and booking back navigation',async({page})=>{
@@ -191,6 +188,7 @@ test('Figma mobile sheet matches reference spacing, status badges and card order
 test('Short mobile admin sheet fits content without requiring scrolling',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/admin');
+  await page.getByRole('button',{name:'Visa filter'}).click();
   await page.getByRole('combobox',{name:'Filtrera kategorier'}).selectOption('Upplevelsepaket');
   await page.locator('.lo-admin-item').filter({hasText:'Romantisk getaway'}).click();
   const sheet=page.getByRole('dialog',{name:'Bokningsdetaljer'});
@@ -204,4 +202,41 @@ test('Short mobile admin sheet fits content without requiring scrolling',async({
   expect(geometry.scrollHeight).toBeLessThanOrEqual(geometry.clientHeight+1);
   expect(geometry.bottom).toBe(0);
   expect(geometry.documentText).not.toContain('Demodata från designen');
+});
+
+test('Camping categories do not repeat dates in list metadata or details', async ({page})=>{
+  await page.goto('/admin');
+  const camping=page.locator('.lo-admin-list section').filter({has:page.getByRole('heading',{name:'Camping'})});
+  const first=camping.locator('.lo-admin-item').first();
+  await expect(first).toContainText('14 augusti');
+  await expect(first.locator('small')).toHaveCount(1);
+  await expect(first.locator('small')).toContainText('3 sällskap · 6 personer');
+  await first.click();
+  const details=page.getByRole('region',{name:'Bokningsdetaljer'});
+  await expect(details.getByRole('heading',{name:'14 augusti'})).toBeVisible();
+  await expect(details.locator('p').first()).not.toContainText('14 augusti 2027');
+  const reset=page.locator('.lo-admin-list section').filter({has:page.getByRole('heading',{name:'Upplevelsepaket'})}).locator('.lo-admin-item').first();
+  await expect(reset.locator('small')).toHaveCount(1);
+  await expect(reset.locator('small')).toContainText('21–22 aug · 2 sällskap');
+});
+test('Figma mobile admin search and compact filters',async({page})=>{
+  await page.setViewportSize({width:390,height:844});await page.goto('/admin');
+  await expect(page.locator('.lo-admin-mobile-head')).toBeVisible();
+  await expect(page.getByRole('button',{name:'Visa filter'})).toBeVisible();
+  await expect(page.getByRole('combobox',{name:'Filtrera kategorier'})).toBeHidden();
+  await page.getByRole('button',{name:'Visa filter'}).click();
+  await expect(page.getByRole('combobox',{name:'Filtrera kategorier'})).toBeVisible();
+  await page.getByRole('button',{name:'Dölj filter'}).click();
+  await expect(page.getByRole('combobox',{name:'Filtrera kategorier'})).toBeHidden();
+});
+test('Mobile booking first-step matches Figma option and slot hierarchy',async({page})=>{
+  await page.setViewportSize({width:390,height:844});await page.goto('/boka/bastu');
+  const pills=page.locator('.lo-choice-pills');
+  const orientation=await pills.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+  expect(orientation).toBe(1);
+  const slots=page.locator('.lo-time-grid button');
+  await expect(slots.first()).toContainText('4 platser kvar');
+  await expect(slots.nth(1)).toContainText('8 platser kvar');
+  await expect(slots.last()).toContainText('Fullbokat');
+  await expect(page.getByRole('button',{name:/Fortsätt/})).toBeVisible();
 });
