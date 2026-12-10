@@ -19,6 +19,19 @@ const DESCRIPTIONS = {
   naturcamping:['Naturcamping med grillplats och utedass','Dusch, toalett och diskställ i servicehuset'],
   'hela-loimos':['Lokaler och möjligheter för stora och små arrangemang','Vi skräddarsyr upplägget efter era önskemål']
 };
+const INTRO = {
+  gemensam:'En varm paus vid havet. Dela den vedeldade bastun med andra, njut av lugnet och varva gärna värmen med ett uppfriskande kallbad.',
+  privat:'Samla dina favoriter för en egen bastustund vid havet. Med hela bastun för er själva finns utrymme för både samtal, återhämtning och kallbad.',
+  reset:'Ge dig själv ett dygn att verkligen landa. Naturen på Holmön, focusing somatics och vedeldad bastu hjälper dig att släppa vardagen – med övernattning och god mat som en del av upplevelsen.',
+  romantic:'Ge någon du tycker om ett dygn utan vardagens skärmar. Upptäck Holmön tillsammans med kamera, cyklar och picknick, och avsluta med privat bastu, mysigt boende och middag.',
+  naturcamping:'Somna nära havet och vakna bland tallarna. Vår enkla naturcamping är en lugn utgångspunkt för bad, promenader och dagar på Holmön.',
+  'hela-loimos':'Samla kollegor, vänner eller familj för något alldeles eget på Holmön. Från bröllop och firande till konferens och retreat – vi hjälper er att forma ett arrangemang vid havet.'
+};
+const nextDay = value => {
+  if(!value)return '';
+  const d=new Date(value+'T12:00:00'); d.setDate(d.getDate()+1);
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+};
 const money = value => new Intl.NumberFormat('sv-SE').format(value)+' kr';
 const dateText = value => value ? new Intl.DateTimeFormat('sv-SE',{day:'numeric',month:'long',year:'numeric'}).format(new Date(value+'T12:00:00')) : 'Datum ej valt';
 const today = () => new Date().toLocaleDateString('sv-SE',{year:'numeric',month:'2-digit',day:'2-digit'}).split('-').join('-');
@@ -48,13 +61,14 @@ export default function Booking({type='bastu',A}){
   const [openInfo,setOpenInfo]=useState(false);
   const headingRef=useRef(null);
   const formRef=useRef(null);
-  const isSauna=knownType==='bastu',isCamping=knownType==='naturcamping',isVenue=knownType==='hela-loimos';
+  const isSauna=knownType==='bastu',isCamping=knownType==='naturcamping',isVenue=knownType==='hela-loimos',isPackage=knownType==='upplevelsepaket';
   const label=OPTIONS[knownType]?.find(([id])=>id===option)?.[1]||({naturcamping:'Naturcamping','hela-loimos':'Hela Loimos'}[knownType]);
   const maxPeople=isSauna&&option==='privat'?10:isVenue?1000:option==='romantic'?2:20;
   const capacityError=people>maxPeople?('Det går att boka högst '+maxPeople+' personer för '+label.toLowerCase()+'.'):people<1?'Minst en person måste anges.':option==='romantic'&&people!==2?'Romantisk getaway bokas för exakt två personer.':'';
   const price=isVenue?null:isSauna?(option==='privat'?1800:250*people):isCamping?150*people*nights(arrival,departure):option==='romantic'?4250:2400*people;
   const unit=isVenue?'Pris enligt offert':isCamping?'150 kr/person och dygn':isSauna?(option==='privat'?'1 800 kr/bastu':'250 kr/person'):option==='romantic'?'4 250 kr för två':'2 400 kr/person';
-  const dates=isCamping && arrival && departure ? dateText(arrival)+' – '+dateText(departure) : dateText(arrival);
+  const exitDate=isPackage?nextDay(arrival):departure;
+  const dates=(isCamping||isVenue||isPackage) && arrival && exitDate ? dateText(arrival)+' – '+dateText(exitDate) : dateText(arrival);
   const times=['12:00–13:30','10:00–11:30','14:00–15:30'];
   const names=['Välj datum','Dina uppgifter','Granska','Bekräftelse'];
 
@@ -68,7 +82,7 @@ export default function Booking({type='bastu',A}){
     if(!arrival) return 'Välj ett datum för att fortsätta.';
     if(arrival<today())return 'Välj dagens datum eller ett framtida datum.';
     if(isCamping && !departure)return 'Ange avresedatum.';
-    if(isCamping && nights(arrival,departure)<1)return 'Avresan måste vara minst en dag efter ankomsten.';
+    if((isCamping||isVenue)&&departure&&nights(arrival,departure)<1)return 'Slutdatum måste vara efter ankomstdatum.';
     if(capacityError)return capacityError;
     if(!Number.isInteger(people))return 'Antalet personer måste vara ett heltal.';
     if(isSauna&&!time)return 'Välj en önskad tid.';
@@ -104,7 +118,7 @@ export default function Booking({type='bastu',A}){
       <A className="lo-book-return" to="/"><ArrowLeft size={17} aria-hidden="true"/> Till startsidan</A>
       <h1 tabIndex="-1" ref={headingRef}>{knownType==='bastu'&&step>1?'Boka '+label.toLowerCase():TYPE_NAMES[knownType]}</h1>
       <p className="lo-step-label">{step} av 4 · {names[step-1]}</p>
-      <div className="lo-book-columns">
+      <div className={'lo-book-columns'+(step===3?' lo-book-columns--single':'')}>
         <section className="lo-book-panel" aria-label="Bokningsuppgifter">
           {step<4?<form ref={formRef} onSubmit={goNext} noValidate={step!==2}>
             {step===1&&<>
@@ -116,12 +130,14 @@ export default function Booking({type='bastu',A}){
                   history.replaceState(null,'',window.location.pathname+'?val='+value);
                 }}>{text}</button>)}
               </div>}
-              <h2>Välj datum och antal</h2>
-              {knownType==='upplevelsepaket'&&<p className="lo-muted">{option==='romantic'?'Digital detox, privat bastu, boende och middag för två.':'Somatics, bastu, övernattning, måltider och cykel.'}</p>}
+              <h2>{isVenue?'Planera ert arrangemang':'Välj datum och antal'}</h2>
+              <p className="lo-book-intro">{INTRO[option]||INTRO[knownType]}</p>
               <FormField id="arrival" label={isCamping?'Ankomst':'Datum'} required>
                 <input id="arrival" type="date" min={today()} value={arrival} required onChange={e=>setArrival(e.target.value)}/>
               </FormField>
-              {isCamping&&<FormField id="departure" label="Avresa" required><input id="departure" type="date" min={arrival||today()} value={departure} required onChange={e=>setDeparture(e.target.value)}/></FormField>}
+              {isCamping&&<FormField id="departure" label="Avresa" required><input id="departure" type="date" min={nextDay(arrival)||today()} value={departure} required onChange={e=>setDeparture(e.target.value)}/></FormField>}
+              {isVenue&&<FormField id="departure" label="Önskat slutdatum (valfritt)"><input id="departure" type="date" min={nextDay(arrival)||today()} value={departure} onChange={e=>setDeparture(e.target.value)}/></FormField>}
+              {isPackage&&<FormField id="departure" label="Avresa (nästa dag)"><input id="departure" type="date" value={exitDate} readOnly aria-readonly="true" aria-describedby="lo-package-checkout-note"/><small className="lo-capacity-hint" id="lo-package-checkout-note">Paketet inkluderar en övernattning.</small></FormField>}
               {isSauna&&<>
                 <div className="lo-time-caption">Lediga tider</div>
                 <div className="lo-time-grid" role="group" aria-label="Välj önskad tid">
@@ -156,7 +172,13 @@ export default function Booking({type='bastu',A}){
             </>}
             {step===3&&<>
               <h2>{isVenue?'Granska förfrågan':'Granska bokningen'}</h2>
-              <p>{label}</p><p>{dates}</p><p>{people} {people===1?'person':'personer'}{isSauna?' · '+time:''}</p>
+              <dl className="lo-review-details">
+                <div><dt>Alternativ</dt><dd>{label}</dd></div>
+                <div><dt>{isCamping||isVenue||isPackage?'Vistelse':'Datum'}</dt><dd>{dates}</dd></div>
+                {isSauna&&<div><dt>Tid</dt><dd>{time}</dd></div>}
+                <div><dt>Antal personer</dt><dd>{people}</dd></div>
+                <div><dt>Pris</dt><dd>{price===null?'Enligt offert':money(price)}</dd></div>
+              </dl>
               <h3>Kontaktuppgifter</h3>
               <p>{contact.name}</p><p>{contact.email}</p>{contact.phone&&<p>{contact.phone}</p>}
               {occasion&&<p>{occasion}{occasion==='Annat'&&otherOccasion?' – '+otherOccasion:''}</p>}{notes&&<p>{notes}</p>}
@@ -175,7 +197,7 @@ export default function Booking({type='bastu',A}){
             <A className="lo-outline lo-home-cta" to="/">Till startsidan <ArrowRight size={16}/></A>
           </div>}
         </section>
-        <aside className="lo-book-summary" aria-label="Sammanfattning av din bokning">
+        {step!==3&&<aside className="lo-book-summary" aria-label="Sammanfattning av din bokning">
           <h2>Din bokning</h2>
           <dl className="lo-summary-details">
             <div className="lo-summary-row"><dt>Alternativ</dt><dd>{label}</dd></div>
@@ -186,7 +208,7 @@ export default function Booking({type='bastu',A}){
           </dl>
           {price===null?<div className="lo-price"><small>Totalt</small><strong>Pris enligt offert</strong></div>:<div className="lo-price"><small>Totalt</small><strong>{price>0?money(price):'–'}</strong></div>}}
 
-        </aside>
+        </aside>}
       </div>
     </div>
   </main>;
