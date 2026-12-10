@@ -93,3 +93,84 @@
 
 /* Maintain WCAG AA contrast on the pale-green selected time slot. */
 .lo-time-grid button small{color:#4c6155}
+
+
+/* Booking summary: labels are clearly distinguished from values. */
+.lo-summary-details{
+  margin:2px 0 0;
+  display:grid;
+  gap:15px;
+}
+.lo-summary-row{
+  display:grid;
+  grid-template-columns:minmax(0,132px) minmax(0,1fr);
+  gap:12px;
+  align-items:baseline;
+}
+.lo-summary-row dt{
+  color:#546a5f;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.45;
+}
+.lo-summary-row dd{
+  margin:0;
+  color:#25463e;
+  font-size:16px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.lo-book-summary .lo-price{
+  border-top:1px solid #e4e9e4;
+  padding-top:17px;
+  margin-top:23px;
+}
+
+/* Subtle and consistent booking button interactions, including the accordion. */
+.loimos-booking .lo-primary,
+.loimos-booking .lo-outline,
+.loimos-booking .lo-choice-pills button,
+.loimos-booking .lo-time-grid button:not(:disabled),
+.loimos-booking .lo-info>button,
+.loimos-booking .lo-book-return,
+.loimos-booking .lo-book-logo{
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.loimos-booking .lo-primary:not(:disabled):hover,
+.loimos-booking .lo-outline:hover,
+.loimos-booking .lo-choice-pills button:hover,
+.loimos-booking .lo-time-grid button:not(:disabled):hover,
+.loimos-booking .lo-info>button:hover,
+.loimos-booking .lo-book-return:hover,
+.loimos-booking .lo-book-logo:hover{
+  transform:translateY(-2px);
+}
+.loimos-booking .lo-time-grid button:not(:disabled):hover{
+  border-color:#205846;
+  background-color:#e4efe9;
+  box-shadow:0 3px 9px rgba(37,70,62,.10);
+}
+.loimos-booking .lo-time-grid button.selected:not(:disabled):hover{
+  background-color:#d6e8df;
+}
+.loimos-booking .lo-info>button:hover{background:#d6e8df}
+.loimos-booking .lo-book-return:hover{color:#3e735a}
+.loimos-booking .lo-primary:not(:disabled):active,
+.loimos-booking .lo-outline:active,
+.loimos-booking .lo-choice-pills button:active,
+.loimos-booking .lo-time-grid button:not(:disabled):active,
+.loimos-booking .lo-info>button:active{transform:translateY(0)}
+@media(max-width:540px){
+ .lo-summary-row{grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:10px}
+ .lo-summary-details{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .loimos-booking .lo-primary,
+ .loimos-booking .lo-outline,
+ .loimos-booking .lo-choice-pills button,
+ .loimos-booking .lo-time-grid button,
+ .loimos-booking .lo-info>button,
+ .loimos-booking .lo-book-return,
+ .loimos-booking .lo-book-logo{transition:none!important}
+ .loimos-booking :is(.lo-primary,.lo-outline,.lo-choice-pills button,.lo-time-grid button,.lo-info>button,.lo-book-return,.lo-book-logo):hover{transform:none!important}
+}
