@@ -503,23 +503,43 @@
   }
 }
 
-/* Unified interactive text links: the entire label and arrow are clickable,
-   with the same subtle lift as the site's filled buttons. */
+/* Hero CTA only: 16px label (kept unchanged). */
+.figma-home .figma-hero-copy > .button.figma-pill{font-size:16px}
+
+/* All existing underlines throughout the website sit below letter descenders.
+   This changes only the underline position, never link text color. */
+a,
+.figma-home .figma-placeholder-action,
+.figma-home .figma-event-note{
+  text-underline-offset:.44em!important;
+  text-decoration-skip-ink:auto;
+}
+
+/* Figma underlined CTA appearance: keep the original ink color in every state. */
 .figma-home .figma-meta a,
 .figma-home .figma-discover a.figma-quick-text{
+  --lo-cta-ink:#25463e;
+  color:var(--lo-cta-ink)!important;
+  text-decoration:underline!important;
+  text-decoration-thickness:1px;
   cursor:pointer;
-  transition:transform .2s ease,color .2s ease;
+}
+.figma-home .figma-sauna-options .figma-meta a{
+  --lo-cta-ink:#3e735a;
 }
 .figma-home .figma-meta a:hover,
 .figma-home .figma-meta a:focus-visible,
 .figma-home .figma-discover a.figma-quick-text:hover,
 .figma-home .figma-discover a.figma-quick-text:focus-visible{
-  transform:translateY(-2px);
-  color:#43896d;
+  color:var(--lo-cta-ink)!important;
+  text-decoration:underline!important;
+  transform:none;
 }
+.figma-home .figma-meta a{padding-bottom:6px}
 .figma-home .figma-meta a .figma-link-arrow{
   display:inline-block;
   margin-left:.3em;
+  text-decoration:none;
   transition:transform .2s ease;
 }
 .figma-home .figma-meta a:hover .figma-link-arrow,
@@ -527,13 +547,14 @@
   transform:translateX(4px);
 }
 .figma-home .figma-discover a.figma-quick-text{
-  width:100%;
   display:block;
+  width:100%;
+  max-width:100%;
   text-align:center;
 }
-.figma-home .figma-discover a.figma-quick-text:hover .figma-quick-label,
-.figma-home .figma-discover a.figma-quick-text:focus-visible .figma-quick-label{
-  text-decoration:none;
+.figma-home .figma-discover .figma-quick-label,
+.figma-home .figma-discover .figma-quick-last{
+  text-decoration:inherit;
 }
 .figma-home .figma-discover .figma-quick-last svg{
   transition:transform .2s ease;
@@ -542,78 +563,12 @@
 .figma-home .figma-discover a.figma-quick-text:focus-visible .figma-quick-last svg{
   transform:translate(3px,-2px);
 }
-@media(prefers-reduced-motion:reduce){
-  .figma-home .figma-meta a,
-  .figma-home .figma-discover a.figma-quick-text,
-  .figma-home .figma-meta a .figma-link-arrow,
-  .figma-home .figma-discover .figma-quick-last svg{
-    transition:none!important;
-  }
-}
-
-/* Consistent hover across all clickable homepage text links: color, never underline. */
-.figma-home .figma-meta a,
-.figma-home .figma-discover a.figma-quick-text,
-.figma-home .figma-meta a .figma-link-arrow,
-.figma-home .figma-discover .figma-quick-label,
-.figma-home .figma-discover .figma-quick-last,
-.figma-home .figma-discover .figma-quick-last svg{
-  text-decoration:none!important;
-  border-bottom:0!important;
-}
-.figma-home .figma-meta a:hover,
-.figma-home .figma-meta a:focus-visible,
-.figma-home .figma-discover a.figma-quick-text:hover,
-.figma-home .figma-discover a.figma-quick-text:focus-visible{
-  color:#43896d!important;
-  text-decoration:none!important;
-}
-
-/* Hero CTA only: increase label from 14px to 16px. */
-.figma-home .figma-hero-copy > .button.figma-pill{font-size:16px}
-
-/* Figma link treatment: links are underlined at rest, only color changes
-   on hover. The entire text and trailing arrow share one clickable link. */
-.figma-home .figma-meta a,
-.figma-home .figma-discover a.figma-quick-text{
-  text-decoration:underline!important;
-  text-underline-offset:3px;
-  text-decoration-thickness:1px;
-}
-.figma-home .figma-meta a:hover,
-.figma-home .figma-meta a:focus-visible,
-.figma-home .figma-discover a.figma-quick-text:hover,
-.figma-home .figma-discover a.figma-quick-text:focus-visible{
-  text-decoration:underline!important;
-  color:#43896d!important;
-  transform:none;
-}
-.figma-home .figma-meta a .figma-link-arrow{
-  text-decoration:inherit!important;
-  border-bottom:0!important;
-}
-.figma-home .figma-discover .figma-quick-label,
-.figma-home .figma-discover .figma-quick-last{
-  text-decoration:inherit!important;
-}
 .figma-home .figma-discover .figma-quick:hover img.figma-art,
 .figma-home .figma-discover .figma-quick img.figma-art:hover{
   transform:none!important;
   transition:none!important;
 }
-
-/* Keep default underlines clear of letter descenders in all inline CTA links. */
-.figma-home .figma-meta a,
-.figma-home .figma-discover a.figma-quick-text{
-  text-decoration-line:underline!important;
-  text-decoration-style:solid;
-  text-decoration-thickness:1px;
-  text-underline-offset:7px;
-  text-decoration-skip-ink:auto;
-}
-.figma-home .figma-meta a{
-  padding-bottom:5px;
-}
-.figma-home .figma-meta a .figma-link-arrow{
-  text-decoration:none!important;
+@media(prefers-reduced-motion:reduce){
+  .figma-home .figma-meta a .figma-link-arrow,
+  .figma-home .figma-discover .figma-quick-last svg{transition:none!important}
 }
