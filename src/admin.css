@@ -200,3 +200,6 @@
 
 /* Booked parties heading uses the same Inter typeface as the admin UI. */
 .lo-admin .lo-admin-booked-heading{font-family:Inter,Arial,sans-serif}
+
+/* Admin detail title (e.g. Gemensam bastu) uses Inter, not Fraunces. */
+.lo-admin .lo-admin-detail-head h2{font-family:Inter,Arial,sans-serif}
