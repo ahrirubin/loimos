@@ -571,3 +571,33 @@
 
 /* Hero CTA only: increase label from 14px to 16px. */
 .figma-home .figma-hero-copy > .button.figma-pill{font-size:16px}
+
+/* Figma link treatment: links are underlined at rest, only color changes
+   on hover. The entire text and trailing arrow share one clickable link. */
+.figma-home .figma-meta a,
+.figma-home .figma-discover a.figma-quick-text{
+  text-decoration:underline!important;
+  text-underline-offset:3px;
+  text-decoration-thickness:1px;
+}
+.figma-home .figma-meta a:hover,
+.figma-home .figma-meta a:focus-visible,
+.figma-home .figma-discover a.figma-quick-text:hover,
+.figma-home .figma-discover a.figma-quick-text:focus-visible{
+  text-decoration:underline!important;
+  color:#43896d!important;
+  transform:none;
+}
+.figma-home .figma-meta a .figma-link-arrow{
+  text-decoration:inherit!important;
+  border-bottom:0!important;
+}
+.figma-home .figma-discover .figma-quick-label,
+.figma-home .figma-discover .figma-quick-last{
+  text-decoration:inherit!important;
+}
+.figma-home .figma-discover .figma-quick:hover img.figma-art,
+.figma-home .figma-discover .figma-quick img.figma-art:hover{
+  transform:none!important;
+  transition:none!important;
+}
