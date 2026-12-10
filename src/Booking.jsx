@@ -184,8 +184,13 @@ export default function Booking({type='bastu',A}){
                 <div><dt>Pris</dt><dd>{price===null?'Enligt offert':money(price)}</dd></div>
               </dl>
               <h3>Kontaktuppgifter</h3>
-              <p>{contact.name}</p><p>{contact.email}</p>{contact.phone&&<p>{contact.phone}</p>}
-              {occasion&&<p>{occasion}{occasion==='Annat'&&otherOccasion?' – '+otherOccasion:''}</p>}{notes&&<p>{notes}</p>}
+              <dl className="lo-review-details">
+                <div><dt>Namn</dt><dd>{contact.name}</dd></div>
+                <div><dt>E-post</dt><dd>{contact.email}</dd></div>
+                {contact.phone&&<div><dt>Telefon</dt><dd>{contact.phone}</dd></div>}
+                {occasion&&<div><dt>Arrangemang</dt><dd>{occasion}{occasion==='Annat'&&otherOccasion?' – '+otherOccasion:''}</dd></div>}
+                {notes&&<div><dt>Önskemål</dt><dd>{notes}</dd></div>}
+              </dl>
               <p>{isVenue?'Vi återkommer med en offert.':'Kontrollera uppgifterna innan du bekräftar.'}</p>
             </>}
             {error&&<p className="lo-error" role="alert">{error}</p>}
