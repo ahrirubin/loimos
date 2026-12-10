@@ -133,3 +133,18 @@
   .lo-category-bottom { gap: 12px; }
   .lo-category-action { width: 100%; }
 }
+
+/* Booking overview: same gentle hover and press motion as other CTAs. */
+.lo-category-action{
+  transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.lo-category-action:hover{
+  background:#173e34;
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(37,70,62,.13);
+}
+.lo-category-action:active{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  .lo-category-action{transition:none!important}
+  .lo-category-action:hover{transform:none}
+}
