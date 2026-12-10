@@ -1,6 +1,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import './booking.css';
 
 const TYPE_NAMES = {
@@ -200,7 +200,7 @@ export default function Booking({type='bastu',A}){
               <button type="submit" className="lo-primary">{step===1?'Fortsätt':step===2?'Granska':isVenue?'Skicka förfrågan':'Bekräfta bokning'} <ArrowRight size={16}/></button>
             </div>
           </form>:<div aria-live="polite">
-            <h2>{isVenue?'Förfrågan mottagen!':'Tack för din bokning!'} <Check size={18} aria-hidden="true"/></h2>
+            <h2>{isVenue?'Förfrågan mottagen!':'Tack för din bokning!'}</h2>
             <p>{isVenue?'I det riktiga bokningssystemet återkommer Loimos med en offert.':'Välkommen till Loimos på Holmön.'}</p>
             <p className="lo-demo-confirmation">Prototypvisning – ingen bokning har skickats.</p>
             <A className="lo-outline lo-home-cta" to="/">Till startsidan <ArrowRight size={16}/></A>
