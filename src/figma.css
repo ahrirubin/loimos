@@ -456,3 +456,49 @@
 @media (max-width:780px){
   .figma-home .figma-discover .figma-quick img.figma-art{width:100%;max-width:190px}
 }
+
+/* Discovery refinements: keep arrows attached to the final word, not a separate flex item. */
+.figma-home .figma-discover .figma-quick-text{
+  display:block;
+  width:100%;
+  max-width:100%;
+  text-align:center;
+  line-height:1.35;
+}
+.figma-home .figma-discover .figma-quick-label{
+  display:inline;
+  max-width:none;
+}
+.figma-home .figma-discover .figma-quick-last{
+  display:inline-flex;
+  align-items:baseline;
+  gap:4px;
+  max-width:none;
+  white-space:nowrap;
+}
+.figma-home .figma-discover .figma-quick-last svg{
+  display:inline-block;
+  flex:none;
+  position:relative;
+  top:2px;
+  width:17px;
+  height:17px;
+}
+.figma-home .figma-discover .figma-quick:first-child img.figma-art{
+  clip-path:circle(47.8% at 50% 50%);
+}
+.figma-home img.figma-art{
+  -webkit-user-drag:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+@media(max-width:650px){
+  .figma-home .figma-discover h2{
+    font-size:clamp(1.7rem,7vw,2.45rem);
+    line-height:1.17;
+  }
+  .figma-home .figma-discover .figma-discover-line{
+    display:block;
+    white-space:nowrap;
+  }
+}
