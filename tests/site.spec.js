@@ -509,3 +509,14 @@ test('Homepage browser title is exactly Loimos', async ({page})=>{
  await page.goto('/');
  await expect(page).toHaveTitle('Loimos');
 });
+
+test('Discover section arrows use accessible SVG icons rather than emoji glyphs',async({page})=>{
+ await page.goto('/');
+ const labels=page.locator('.figma-discover .figma-quick-text');
+ await expect(labels).toHaveCount(3);
+ for(const label of await labels.all()){
+  await expect(label.locator('svg[aria-hidden="true"]')).toHaveCount(1);
+  expect((await label.textContent()).includes('↗')).toBe(false);
+ }
+ await expect(page.locator('.figma-discover .figma-quick-text[href]')).toHaveCount(2);
+});
