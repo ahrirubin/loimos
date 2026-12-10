@@ -515,60 +515,44 @@ a,
   text-decoration-skip-ink:auto;
 }
 
-/* Figma underlined CTA appearance: keep the original ink color in every state. */
+/* Single-line text decoration: arrow is text in the same anchor, so there is
+   no gap or separate underline. Preserve the Figma link colors on hover. */
 .figma-home .figma-meta a,
 .figma-home .figma-discover a.figma-quick-text{
-  --lo-cta-ink:#25463e;
-  color:var(--lo-cta-ink)!important;
-  text-decoration:underline!important;
+  text-decoration-line:underline;
+  text-decoration-style:solid;
   text-decoration-thickness:1px;
+  text-underline-offset:.36em;
+  text-decoration-skip-ink:auto;
   cursor:pointer;
+  transition:none;
 }
-.figma-home .figma-sauna-options .figma-meta a{
-  --lo-cta-ink:#3e735a;
-}
+.figma-home .figma-meta a{color:#25463e;}
+.figma-home .figma-sauna-options .figma-meta a{color:#3e735a;}
+.figma-home .figma-discover a.figma-quick-text{color:#25463e;}
 .figma-home .figma-meta a:hover,
 .figma-home .figma-meta a:focus-visible,
 .figma-home .figma-discover a.figma-quick-text:hover,
 .figma-home .figma-discover a.figma-quick-text:focus-visible{
-  color:var(--lo-cta-ink)!important;
-  text-decoration:underline!important;
+  color:inherit;
+  text-decoration-line:underline;
   transform:none;
 }
-.figma-home .figma-meta a{padding-bottom:6px}
-.figma-home .figma-meta a .figma-link-arrow{
-  display:inline-block;
-  margin-left:.3em;
-  text-decoration:none;
-  transition:transform .2s ease;
-}
-.figma-home .figma-meta a:hover .figma-link-arrow,
-.figma-home .figma-meta a:focus-visible .figma-link-arrow{
-  transform:translateX(4px);
-}
+.figma-home .figma-meta a:hover,
+.figma-home .figma-meta a:focus-visible{color:#25463e;}
+.figma-home .figma-sauna-options .figma-meta a:hover,
+.figma-home .figma-sauna-options .figma-meta a:focus-visible{color:#3e735a;}
+.figma-home .figma-discover a.figma-quick-text:hover,
+.figma-home .figma-discover a.figma-quick-text:focus-visible{color:#25463e;}
+.figma-home .figma-meta a{padding-bottom:6px;}
 .figma-home .figma-discover a.figma-quick-text{
   display:block;
   width:100%;
   max-width:100%;
   text-align:center;
 }
-.figma-home .figma-discover .figma-quick-label,
-.figma-home .figma-discover .figma-quick-last{
-  text-decoration:inherit;
-}
-.figma-home .figma-discover .figma-quick-last svg{
-  transition:transform .2s ease;
-}
-.figma-home .figma-discover a.figma-quick-text:hover .figma-quick-last svg,
-.figma-home .figma-discover a.figma-quick-text:focus-visible .figma-quick-last svg{
-  transform:translate(3px,-2px);
-}
 .figma-home .figma-discover .figma-quick:hover img.figma-art,
 .figma-home .figma-discover .figma-quick img.figma-art:hover{
   transform:none!important;
   transition:none!important;
-}
-@media(prefers-reduced-motion:reduce){
-  .figma-home .figma-meta a .figma-link-arrow,
-  .figma-home .figma-discover .figma-quick-last svg{transition:none!important}
 }
