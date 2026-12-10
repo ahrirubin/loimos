@@ -523,13 +523,13 @@ a,
   text-decoration-style:solid;
   text-decoration-thickness:1px;
   text-underline-offset:.36em;
-  text-decoration-skip-ink:auto;
+  text-decoration-skip-ink:none;
   cursor:pointer;
   transition:none;
 }
 .figma-home .figma-meta a{color:#25463e;}
 .figma-home .figma-sauna-options .figma-meta a{color:#3e735a;}
-.figma-home .figma-discover a.figma-quick-text{color:#25463e;}
+.figma-home .figma-discover a.figma-quick-text{color:#173e34;}
 .figma-home .figma-meta a:hover,
 .figma-home .figma-meta a:focus-visible,
 .figma-home .figma-discover a.figma-quick-text:hover,
@@ -543,7 +543,7 @@ a,
 .figma-home .figma-sauna-options .figma-meta a:hover,
 .figma-home .figma-sauna-options .figma-meta a:focus-visible{color:#3e735a;}
 .figma-home .figma-discover a.figma-quick-text:hover,
-.figma-home .figma-discover a.figma-quick-text:focus-visible{color:#25463e;}
+.figma-home .figma-discover a.figma-quick-text:focus-visible{color:#173e34;}
 .figma-home .figma-meta a{padding-bottom:6px;}
 .figma-home .figma-discover a.figma-quick-text{
   display:block;
