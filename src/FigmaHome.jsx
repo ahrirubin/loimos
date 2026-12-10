@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-const ART='/art/';
+const ART='https://raw.githubusercontent.com/ahrirubin/loimos/1376b7e99eaa8fd38d3b23f8b1d1ab33afd6c4fb/public/art/';
 function Art({name,alt='',className=''}){return <img loading="lazy" decoding="async" src={ART+name+'.svg'} className={'figma-art '+className} alt={alt}/> }
 export default function FigmaHome({Header,Footer,Top,A,packs,events}){return <><Header/><main className="figma-home" id="main" tabIndex="-1">
 <section className="figma-hero" id="start"><div className="figma-hero-copy"><h1>Nära naturen.<br/>Närmare varandra.</h1><p>Bastuträdgård, naturcamping och tid tillsammans på Holmön.<br/>Öppnar preliminärt i augusti.</p><A className="button figma-pill" to="/boka">Boka bastu</A></div><Art name="hero" className="figma-hero-art" alt="Illustrerad kustmiljö på Holmön med barn, cyklar, stugor, tallar och hav"/></section>
