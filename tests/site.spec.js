@@ -525,7 +525,7 @@ test('Hero illustration blends into the section and discovery images are round',
   for(const width of [1440,768,390]){
     await page.setViewportSize({width,height:900});
     await page.goto('/');
-    await expect(page.locator('.figma-hero')).toHaveCSS('background-color','rgb(228, 239, 233)');
+    await expect(page.locator('.figma-hero')).toHaveCSS('background-color','rgb(220, 236, 239)');
     const heroArt=page.locator('.figma-hero-art');
     await expect(heroArt).toHaveCSS('object-fit','contain');
     const icons=page.locator('.figma-discover .figma-quick img.figma-art');
