@@ -1,6 +1,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Plus, Minus } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronDown } from 'lucide-react';
 import './booking.css';
 
 const TYPE_NAMES = {
@@ -132,6 +132,13 @@ export default function Booking({type='bastu',A}){
               </div>}
               <h2>{isVenue?'Planera ert arrangemang':'Välj datum och antal'}</h2>
               <p className="lo-book-intro">{INTRO[option]||INTRO[knownType]}</p>
+              <div className="lo-info lo-info--inline">
+                <button type="button" aria-expanded={openInfo} aria-controls="lo-info-body" onClick={()=>setOpenInfo(!openInfo)}>
+                  <span>{isVenue?'Lokaler och möjligheter':isCamping?'Om naturcampingen':'Vad som ingår'}</span>
+                  <ChevronDown size={22} className={openInfo?'lo-info-chevron is-open':'lo-info-chevron'} aria-hidden="true"/>
+                </button>
+                {openInfo&&<div id="lo-info-body"><ul>{DESCRIPTIONS[option]?.map(item=><li key={item}>{item}</li>)}</ul></div>}
+              </div>
               <FormField id="arrival" label={isCamping?'Ankomst':'Datum'} required>
                 <input id="arrival" type="date" min={today()} value={arrival} required onChange={e=>setArrival(e.target.value)}/>
               </FormField>
@@ -157,10 +164,7 @@ export default function Booking({type='bastu',A}){
                 {occasion==='Annat'&&<FormField id="lo-other-occasion" label="Beskriv typ av arrangemang" required><input id="lo-other-occasion" type="text" maxLength="160" required placeholder="Till exempel: födelsedagsfest" value={otherOccasion} onChange={e=>setOtherOccasion(e.target.value)}/></FormField>}
                 <FormField id="venue-notes" label="Berätta om era önskemål" required><textarea id="venue-notes" rows="3" required placeholder="Beskriv arrangemanget" value={notes} onChange={e=>setNotes(e.target.value)}/></FormField>
               </>}
-              <div className="lo-info">
-                <button type="button" aria-expanded={openInfo} aria-controls="lo-info-body" onClick={()=>setOpenInfo(!openInfo)}>{isVenue?'Lokaler och möjligheter':isCamping?'Om naturcampingen':'Det här ingår'+(knownType==='upplevelsepaket'?' i '+label:'')}<span aria-hidden="true">{openInfo?<Minus size={18}/>:<Plus size={18}/>}</span></button>
-                {openInfo&&<div id="lo-info-body"><ul>{DESCRIPTIONS[option]?.map(item=><li key={item}>{item}</li>)}</ul></div>}
-              </div>
+              
             </>}
             {step===2&&<>
               <h2>Dina kontaktuppgifter</h2>
