@@ -502,3 +502,56 @@
     white-space:nowrap;
   }
 }
+
+/* Unified interactive text links: the entire label and arrow are clickable,
+   with the same subtle lift as the site's filled buttons. */
+.figma-home .figma-meta a,
+.figma-home .figma-discover a.figma-quick-text{
+  cursor:pointer;
+  transition:transform .2s ease,color .2s ease;
+}
+.figma-home .figma-meta a:hover,
+.figma-home .figma-meta a:focus-visible,
+.figma-home .figma-discover a.figma-quick-text:hover,
+.figma-home .figma-discover a.figma-quick-text:focus-visible{
+  transform:translateY(-2px);
+  color:#205846;
+}
+.figma-home .figma-meta a .figma-link-arrow{
+  display:inline-block;
+  margin-left:.3em;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  transition:transform .2s ease;
+}
+.figma-home .figma-meta a:hover .figma-link-arrow,
+.figma-home .figma-meta a:focus-visible .figma-link-arrow{
+  transform:translateX(4px);
+}
+.figma-home .figma-discover a.figma-quick-text{
+  width:100%;
+  display:block;
+  text-align:center;
+}
+.figma-home .figma-discover a.figma-quick-text:hover .figma-quick-label,
+.figma-home .figma-discover a.figma-quick-text:focus-visible .figma-quick-label{
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+}
+.figma-home .figma-discover .figma-quick-last svg{
+  transition:transform .2s ease;
+}
+.figma-home .figma-discover a.figma-quick-text:hover .figma-quick-last svg,
+.figma-home .figma-discover a.figma-quick-text:focus-visible .figma-quick-last svg{
+  transform:translate(3px,-2px);
+  border-bottom:1px solid currentColor;
+}
+@media(prefers-reduced-motion:reduce){
+  .figma-home .figma-meta a,
+  .figma-home .figma-discover a.figma-quick-text,
+  .figma-home .figma-meta a .figma-link-arrow,
+  .figma-home .figma-discover .figma-quick-last svg{
+    transition:none!important;
+  }
+}
