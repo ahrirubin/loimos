@@ -520,3 +520,20 @@ test('Discover section arrows use accessible SVG icons rather than emoji glyphs'
  }
  await expect(page.locator('.figma-discover .figma-quick-text[href]')).toHaveCount(2);
 });
+
+test('Hero illustration blends into the section and discovery images are round',async({page})=>{
+  for(const width of [1440,768,390]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/');
+    await expect(page.locator('.figma-hero')).toHaveCSS('background-color','rgb(228, 239, 233)');
+    const heroArt=page.locator('.figma-hero-art');
+    await expect(heroArt).toHaveCSS('object-fit','contain');
+    const icons=page.locator('.figma-discover .figma-quick img.figma-art');
+    await expect(icons).toHaveCount(3);
+    for(const icon of await icons.all()){
+      await expect(icon).toHaveCSS('border-radius','50%');
+      const geometry=await icon.evaluate(img=>({width:img.getBoundingClientRect().width,height:img.getBoundingClientRect().height}));
+      expect(Math.abs(geometry.width-geometry.height)).toBeLessThan(1);
+    }
+  }
+});

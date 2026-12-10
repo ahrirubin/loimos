@@ -436,3 +436,23 @@
 /* Use icon-font-independent SVG arrows for the discovery links (iOS-safe). */
 .figma-home .figma-quick-text{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;text-align:center}
 .figma-home .figma-quick-text svg{display:block;flex:none;width:17px;height:17px;stroke:currentColor}
+
+/* Match the corrected hero artwork sky to the hero section, removing
+   the horizontal color seam while preserving the original SVG proportions. */
+.figma-home .figma-hero{background-color:#e4efe9}
+.figma-home .figma-hero-art{background-color:transparent}
+
+/* The three discovery illustrations are circular, as in the original design.
+   A border-radius on the actual image also clips its colored SVG background. */
+.figma-home .figma-discover .figma-quick img.figma-art{
+  display:block;
+  width:min(190px,80%);
+  height:auto;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:50%;
+  overflow:hidden;
+}
+@media (max-width:780px){
+  .figma-home .figma-discover .figma-quick img.figma-art{width:100%;max-width:190px}
+}
