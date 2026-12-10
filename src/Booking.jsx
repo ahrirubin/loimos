@@ -177,9 +177,14 @@ export default function Booking({type='bastu',A}){
         </section>
         <aside className="lo-book-summary" aria-label="Sammanfattning av din bokning">
           <h2>Din bokning</h2>
-          <p>{label}</p><p>{dates}</p>{isSauna&&time&&<p>{time}</p>}
-          <p>{people} {people===1?'person':'personer'}</p>{price!==null&&<p>{unit}</p>}
-          {price===null?<p className="lo-price">Pris enligt offert</p>:<div className="lo-price"><small>Totalt</small><strong>{price>0?money(price):'–'}</strong></div>}
+          <dl className="lo-summary-details">
+            <div className="lo-summary-row"><dt>Alternativ</dt><dd>{label}</dd></div>
+            <div className="lo-summary-row"><dt>{isCamping?'Datum':'Datum'}</dt><dd>{dates}</dd></div>
+            {isSauna&&time&&<div className="lo-summary-row"><dt>Tid</dt><dd>{time}</dd></div>}
+            <div className="lo-summary-row"><dt>Antal personer</dt><dd>{people}</dd></div>
+            {price!==null&&<div className="lo-summary-row"><dt>Pris</dt><dd>{unit}</dd></div>}
+          </dl>
+          {price===null?<div className="lo-price"><small>Totalt</small><strong>Pris enligt offert</strong></div>:<div className="lo-price"><small>Totalt</small><strong>{price>0?money(price):'–'}</strong></div>}}
 
         </aside>
       </div>
