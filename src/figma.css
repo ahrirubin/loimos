@@ -601,3 +601,19 @@
   transform:none!important;
   transition:none!important;
 }
+
+/* Keep default underlines clear of letter descenders in all inline CTA links. */
+.figma-home .figma-meta a,
+.figma-home .figma-discover a.figma-quick-text{
+  text-decoration-line:underline!important;
+  text-decoration-style:solid;
+  text-decoration-thickness:1px;
+  text-underline-offset:7px;
+  text-decoration-skip-ink:auto;
+}
+.figma-home .figma-meta a{
+  padding-bottom:5px;
+}
+.figma-home .figma-meta a .figma-link-arrow{
+  text-decoration:none!important;
+}
