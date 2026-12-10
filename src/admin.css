@@ -203,3 +203,35 @@
 
 /* Admin detail title (e.g. Gemensam bastu) uses Inter, not Fraunces. */
 .lo-admin .lo-admin-detail-head h2{font-family:Inter,Arial,sans-serif}
+
+/* Search takes the flexible space; filters retain their original compact width. */
+@media(min-width:1101px){
+  .lo-admin .lo-admin-toolbar{
+    grid-template-columns:minmax(0,1fr) repeat(3,150px);
+    width:100%;
+  }
+}
+@media(min-width:851px) and (max-width:1100px){
+  .lo-admin .lo-admin-toolbar{
+    grid-template-columns:minmax(0,1fr) repeat(3,130px);
+    width:100%;
+  }
+}
+.lo-admin .lo-admin-toolbar .lo-admin-select{
+  height:47px;
+}
+.lo-admin .lo-admin-toolbar .lo-admin-select select{
+  height:47px;
+  min-height:47px;
+  line-height:normal;
+  font-size:15px;
+}
+.lo-admin .lo-admin-toolbar .lo-admin-select svg{
+  top:50%;
+  transform:translateY(-50%);
+}
+@media(max-width:740px){
+  .lo-admin .lo-admin-toolbar .lo-admin-select select{
+    font-size:14px;
+  }
+}
