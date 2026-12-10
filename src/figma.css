@@ -568,3 +568,6 @@
   color:#43896d!important;
   text-decoration:none!important;
 }
+
+/* Hero CTA only: increase label from 14px to 16px. */
+.figma-home .figma-hero-copy > .button.figma-pill{font-size:16px}
