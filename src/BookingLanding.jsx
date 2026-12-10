@@ -10,7 +10,7 @@ const categories = [
     description: 'Vedeldad bastu och kallbad. Dela värmen med andra eller boka hela bastun för ditt sällskap.',
     price: 'Från 250 kr/person',
     action: 'Boka bastu',
-    image: '/art/sauna.svg',
+    image: 'https://raw.githubusercontent.com/ahrirubin/loimos/c69ef0c49b71dac7871bbaf8e556865b8090cd23/public/art/sauna.svg',
     alt: 'Illustration av en vedeldad bastu vid havet',
     destination: '/boka/bastu'
   },
@@ -20,7 +20,7 @@ const categories = [
     description: 'Övernatta bland tallarna och vakna nära havet på Holmön.',
     price: '150 kr/person och dygn',
     action: 'Boka naturcamping',
-    image: '/art/camping.svg',
+    image: 'https://raw.githubusercontent.com/ahrirubin/loimos/c69ef0c49b71dac7871bbaf8e556865b8090cd23/public/art/camping.svg',
     alt: 'Illustration av naturcamping på Holmön',
     destination: '/boka/naturcamping'
   },
@@ -30,7 +30,7 @@ const categories = [
     description: 'Kombinera bastu, övernattning och måltider till en upplevelse.',
     price: 'Från 2 400 kr',
     action: 'Välj paket',
-    image: '/art/reset.svg',
+    image: 'https://raw.githubusercontent.com/ahrirubin/loimos/c69ef0c49b71dac7871bbaf8e556865b8090cd23/public/art/reset.svg',
     alt: 'Illustration av ett av Loimos upplevelsepaket',
     destination: '/boka/upplevelsepaket'
   },
@@ -40,7 +40,7 @@ const categories = [
     description: 'Samla vänner, familj eller kollegor för ett eget arrangemang.',
     price: 'Pris enligt offert',
     action: 'Skicka förfrågan',
-    image: '/art/venue.svg',
+    image: 'https://raw.githubusercontent.com/ahrirubin/loimos/c69ef0c49b71dac7871bbaf8e556865b8090cd23/public/art/venue.svg',
     alt: 'Illustration av en samlingsplats vid havet',
     destination: '/boka/hela-loimos'
   }
@@ -50,7 +50,7 @@ function CategoryCard({ category, A }) {
   return (
     <article className={'lo-category-card lo-category-card--' + category.id}>
       <div className="lo-category-image">
-        <img src={category.image} alt={category.alt} loading="lazy" decoding="async" />
+        <img src={category.image} alt={category.alt} loading="lazy" decoding="async" draggable={false} onContextMenu={e=>e.preventDefault()} />
       </div>
       <div className="lo-category-content">
         <h2>{category.title}</h2>
