@@ -174,3 +174,52 @@
  .loimos-booking .lo-book-logo{transition:none!important}
  .loimos-booking :is(.lo-primary,.lo-outline,.lo-choice-pills button,.lo-time-grid button,.lo-info>button,.lo-book-return,.lo-book-logo):hover{transform:none!important}
 }
+
+
+/* More informative, persuasive introduction to every bookable option. */
+.lo-book-panel .lo-book-intro{
+  margin:2px 0 25px;
+  padding:18px 20px;
+  color:#25463e;
+  background:#e4efe9;
+  border-radius:12px;
+  font:400 15px/1.65 Inter,Arial,sans-serif;
+}
+.lo-field input[readonly]{
+  background:#f3f6f3;
+  color:#546a5f;
+  cursor:default;
+}
+
+/* Review step: show one complete booking review, not two copies. */
+.lo-book-columns.lo-book-columns--single{
+  grid-template-columns:minmax(0,760px);
+  justify-content:start;
+}
+.lo-review-details{
+  margin:4px 0 25px;
+  display:grid;
+  gap:14px;
+}
+.lo-review-details>div{
+  display:grid;
+  grid-template-columns:minmax(0,145px) minmax(0,1fr);
+  gap:18px;
+  padding-bottom:12px;
+  border-bottom:1px solid #e4e9e4;
+}
+.lo-review-details dt{
+  color:#546a5f;
+  font-size:14px;
+  font-weight:600;
+}
+.lo-review-details dd{
+  margin:0;
+  color:#25463e;
+  font-size:16px;
+  overflow-wrap:anywhere;
+}
+@media(max-width:540px){
+  .lo-book-panel .lo-book-intro{padding:15px 16px;font-size:14px;margin-bottom:20px}
+  .lo-review-details>div{grid-template-columns:minmax(0,108px) minmax(0,1fr);gap:10px}
+}
