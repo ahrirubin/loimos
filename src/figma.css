@@ -439,7 +439,7 @@
 
 /* Match the corrected hero artwork sky to the hero section, removing
    the horizontal color seam while preserving the original SVG proportions. */
-.figma-home .figma-hero{background-color:#dcecef}
+.figma-home .figma-hero{background-color:#e5efe7}
 .figma-home .figma-hero-art{background-color:transparent}
 
 /* The three discovery illustrations are circular, as in the original design.
