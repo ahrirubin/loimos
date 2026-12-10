@@ -206,7 +206,7 @@ export default function Booking({type='bastu',A}){
             <div className="lo-summary-row"><dt>Antal personer</dt><dd>{people}</dd></div>
             {price!==null&&<div className="lo-summary-row"><dt>Pris</dt><dd>{unit}</dd></div>}
           </dl>
-          {price===null?<div className="lo-price"><small>Totalt</small><strong>Pris enligt offert</strong></div>:<div className="lo-price"><small>Totalt</small><strong>{price>0?money(price):'–'}</strong></div>}}
+          {price===null?<div className="lo-price"><small>Totalt</small><strong>Pris enligt offert</strong></div>:<div className="lo-price"><small>Totalt</small><strong>{price>0?money(price):'–'}</strong></div>}
 
         </aside>}
       </div>
