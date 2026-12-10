@@ -193,8 +193,8 @@
 
 /* Review step: show one complete booking review, not two copies. */
 .lo-book-columns.lo-book-columns--single{
-  grid-template-columns:minmax(0,760px);
-  justify-content:start;
+  grid-template-columns:minmax(0,1fr);
+  justify-content:stretch;
 }
 .lo-review-details{
   margin:4px 0 25px;
