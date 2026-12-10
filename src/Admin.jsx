@@ -40,6 +40,7 @@ export default function Admin({A}){
  const [menuOpen,setMenuOpen]=useState(false);
  const [mobileFiltersOpen,setMobileFiltersOpen]=useState(false);
  const [updatedStatuses,setUpdatedStatuses]=useState({});
+ const [expandedParties,setExpandedParties]=useState({});
  useEffect(()=>{
    document.title='Administration – Loimos';
    const robots=document.createElement('meta');
@@ -133,16 +134,33 @@ export default function Admin({A}){
            {active.category!=='Camping'&&<p>{active.date}{active.time?' · kl '+active.time:''}</p>}
            <p className="lo-admin-party-count">{active.parties} sällskap · {active.people} personer</p>
            <h3>Bokade sällskap</h3>
-           {active.bookings.filter(b=>status==='Alla statusar'||b.status===status).map(booking=><article className="lo-admin-party-card" key={booking.ref}>
-             <div className="lo-admin-party-row"><strong>{booking.name}</strong></div>
-             <p>{booking.ref} · {booking.people} personer</p><p>{booking.price}</p>
-             <button type="button" className={'lo-admin-status '+statusClass[booking.status]}
-               aria-label={'Ändra status för '+booking.ref+'. Nuvarande status: '+booking.status}
-               title="Tryck för att växla status i prototypen"
-               onClick={()=>setUpdatedStatuses(prev=>({...prev,[booking.ref]:statusNames[(statusNames.indexOf(booking.status)%3)+1]}))}>
-               {booking.status}
-             </button>
-           </article>)}
+           {active.bookings.filter(b=>status==='Alla statusar'||b.status===status).map(booking=>{
+             const isExpanded=Boolean(expandedParties[booking.ref]);
+             const detailId='lo-admin-party-'+booking.ref;
+             return <article className={'lo-admin-party-card'+(isExpanded?' is-expanded':'')} key={booking.ref}>
+               <button type="button" className="lo-admin-party-toggle" aria-expanded={isExpanded} aria-controls={detailId}
+                 onClick={()=>setExpandedParties(prev=>({...prev,[booking.ref]:!prev[booking.ref]}))}>
+                 <span className="lo-admin-party-title">{booking.name}</span>
+                 <span className="lo-admin-party-meta">{booking.ref} · {booking.people} personer</span>
+                 <span className="lo-admin-party-meta">{booking.price}</span>
+                 <span className={'lo-admin-status '+statusClass[booking.status]}>{booking.status}</span>
+                 <ChevronDown className={'lo-admin-party-chevron'+(isExpanded?' is-open':'')} size={20} aria-hidden="true"/>
+               </button>
+               {isExpanded&&<div className="lo-admin-party-expanded" id={detailId}>
+                 <dl className="lo-admin-party-facts">
+                   <div><dt>Bokningsnummer</dt><dd>{booking.ref}</dd></div>
+                   <div><dt>Antal personer</dt><dd>{booking.people}</dd></div>
+                   <div><dt>Pris</dt><dd>{booking.price}</dd></div>
+                   <div><dt>Status</dt><dd>{booking.status}</dd></div>
+                 </dl>
+                 <label className="lo-admin-status-control">Ändra status (demoläge)
+                   <select value={booking.status} onChange={event=>setUpdatedStatuses(prev=>({...prev,[booking.ref]:event.target.value}))}>
+                     {statusNames.slice(1).map(value=><option key={value} value={value}>{value}</option>)}
+                   </select>
+                 </label>
+               </div>}
+             </article>
+           })}
            
          </section>}
        </div>
