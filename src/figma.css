@@ -485,7 +485,7 @@
   height:17px;
 }
 .figma-home .figma-discover .figma-quick:first-child img.figma-art{
-  clip-path:circle(47.8% at 50% 50%);
+  clip-path:circle(46.3% at 50% 50%);
 }
 .figma-home img.figma-art{
   -webkit-user-drag:none;
@@ -676,3 +676,6 @@ a,
   .figma-home .figma-sauna-options .figma-meta a.figma-booking-cta:hover,
   .figma-home .figma-meta a.figma-secondary-cta:hover{transform:none}
 }
+
+/* Crop the narrow light edge baked into the main sauna illustration. */
+.figma-home .figma-sauna-feature > img.figma-art{clip-path:inset(2px round 16px)}
