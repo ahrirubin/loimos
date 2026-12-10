@@ -197,3 +197,118 @@
  .lo-admin-party-card{position:relative}
  .lo-admin-party-card>.lo-admin-status{position:static;margin:0}
 }
+
+
+/* Expandable booked parties: keep the original compact overview,
+   reveal booking details and editable demo status only on request. */
+.lo-admin .lo-admin-party-card{
+  position:relative;
+  padding:0;
+  overflow:hidden;
+}
+.lo-admin .lo-admin-party-toggle{
+  display:block;
+  position:relative;
+  width:100%;
+  min-height:110px;
+  padding:18px 45px 18px 18px;
+  border:0;
+  background:transparent;
+  color:#25463e;
+  text-align:left;
+  cursor:pointer;
+  transition:background-color .2s ease;
+}
+.lo-admin .lo-admin-party-toggle:hover{background:#f2f7f3}
+.lo-admin .lo-admin-party-toggle:focus-visible{
+  outline:3px solid #af7145;
+  outline-offset:-4px;
+  border-radius:8px;
+}
+.lo-admin .lo-admin-party-title{
+  display:block;
+  padding-right:125px;
+  margin-bottom:12px;
+  font:700 15px/1.45 Inter,Arial,sans-serif;
+}
+.lo-admin .lo-admin-party-meta{
+  display:block;
+  margin:8px 0;
+  color:#376b54;
+  font-size:14px;
+}
+.lo-admin .lo-admin-party-toggle .lo-admin-status{
+  position:absolute;
+  right:43px;
+  top:17px;
+  pointer-events:none;
+}
+.lo-admin .lo-admin-party-chevron{
+  position:absolute;
+  right:13px;
+  top:24px;
+  color:#25463e;
+  transition:transform .2s ease;
+}
+.lo-admin .lo-admin-party-chevron.is-open{transform:rotate(180deg)}
+.lo-admin .lo-admin-party-expanded{
+  border-top:1px solid #d5ded7;
+  padding:17px 18px 20px;
+}
+.lo-admin .lo-admin-party-facts{margin:0 0 20px}
+.lo-admin .lo-admin-party-facts>div{
+  display:grid;
+  grid-template-columns:minmax(0,125px) minmax(0,1fr);
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px solid #e8eee9;
+}
+.lo-admin .lo-admin-party-facts dt{
+  color:#546a5f;
+  font-size:13px;
+  font-weight:600;
+}
+.lo-admin .lo-admin-party-facts dd{
+  margin:0;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.lo-admin .lo-admin-status-control{
+  display:grid;
+  gap:8px;
+  max-width:280px;
+  font-size:13px;
+  font-weight:600;
+}
+.lo-admin .lo-admin-status-control select{
+  width:100%;
+  min-height:40px;
+  border:1px solid #9faea7;
+  border-radius:7px;
+  padding:8px 12px;
+  background:#e4efe9;
+  color:#25463e;
+  cursor:pointer;
+}
+@media(max-width:740px){
+  .lo-admin .lo-admin-party-toggle{
+    min-height:0;
+    padding:20px;
+  }
+  .lo-admin .lo-admin-party-title{
+    padding-right:0;
+    margin-bottom:12px;
+    font-size:16px;
+  }
+  .lo-admin .lo-admin-party-toggle .lo-admin-status{
+    position:static;
+    margin:10px 24px 0 0;
+  }
+  .lo-admin .lo-admin-party-chevron{top:auto;bottom:25px;right:18px}
+  .lo-admin .lo-admin-party-expanded{padding:18px 20px}
+  .lo-admin .lo-admin-party-facts>div{grid-template-columns:110px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  .lo-admin .lo-admin-party-toggle,
+  .lo-admin .lo-admin-party-chevron{transition:none!important}
+}
