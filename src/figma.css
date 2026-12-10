@@ -591,3 +591,88 @@ a,
   .figma-home .figma-events-all:hover,
   .figma-home .lo-placeholder-link:hover{transform:none}
 }
+
+
+/* Feedback: treat Hitta hit as one unified visual section. */
+.figma-home .figma-find-panel .figma-find-title{
+  grid-column:1 / -1;
+  width:100%;
+  margin:0 0 4px;
+  padding-top:8px;
+  text-align:center;
+}
+.figma-home .figma-find-panel{
+  row-gap:12px;
+}
+
+/* Feedback: prominent action buttons for actually booking the sauna. */
+.figma-home .figma-sauna-options .figma-meta a.figma-booking-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:max-content;
+  max-width:100%;
+  min-height:46px;
+  padding:12px 22px;
+  margin-top:3px;
+  background:#205846;
+  color:#fff!important;
+  border:1px solid #205846;
+  border-radius:999px;
+  text-decoration:none!important;
+  font:600 16px/1.3 Inter,Arial,sans-serif;
+  white-space:normal;
+  text-align:center;
+  transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.figma-home .figma-sauna-options .figma-meta a.figma-booking-cta:hover,
+.figma-home .figma-sauna-options .figma-meta a.figma-booking-cta:focus-visible{
+  background:#173e34;
+  color:#fff!important;
+  text-decoration:none!important;
+  transform:translateY(-2px);
+  box-shadow:0 5px 13px rgba(37,70,62,.14);
+}
+.figma-home .figma-sauna-options .figma-meta a.figma-booking-cta:active{
+  transform:translateY(0);
+}
+
+/* Secondary CTA: booking actions distinct from explanatory text links. */
+.figma-home .figma-meta a.figma-secondary-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:max-content;
+  max-width:100%;
+  min-height:46px;
+  padding:11px 20px;
+  border:1px solid #205846;
+  border-radius:999px;
+  background:#fff;
+  color:#205846!important;
+  text-decoration:none!important;
+  text-align:center;
+  white-space:normal;
+  font:600 16px/1.3 Inter,Arial,sans-serif;
+  transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.figma-home .figma-meta a.figma-secondary-cta:hover,
+.figma-home .figma-meta a.figma-secondary-cta:focus-visible{
+  color:#205846!important;
+  background:#e4efe9;
+  text-decoration:none!important;
+  transform:translateY(-2px);
+  box-shadow:0 4px 11px rgba(37,70,62,.1);
+}
+.figma-home .figma-meta a.figma-secondary-cta:active{transform:translateY(0)}
+@media(max-width:560px){
+  .figma-home .figma-find-panel .figma-find-title{padding-top:2px}
+  .figma-home .figma-sauna-options .figma-meta a.figma-booking-cta,
+  .figma-home .figma-meta a.figma-secondary-cta{font-size:15px;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .figma-home .figma-sauna-options .figma-meta a.figma-booking-cta,
+  .figma-home .figma-meta a.figma-secondary-cta{transition:none!important}
+  .figma-home .figma-sauna-options .figma-meta a.figma-booking-cta:hover,
+  .figma-home .figma-meta a.figma-secondary-cta:hover{transform:none}
+}
