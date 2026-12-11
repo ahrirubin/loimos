@@ -89,3 +89,12 @@ body{background:var(--cream)}
  .figma-header .nav{top:64px}
  .figma-home section{scroll-margin-top:74px}
 }
+
+
+/* Final mobile Figma uses 24px rails for navigation, same as homepage sections. */
+@media(max-width:560px){
+  .figma-header .bar{
+    width:calc(100% - 48px);
+    max-width:650px;
+  }
+}
