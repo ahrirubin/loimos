@@ -679,3 +679,132 @@ a,
 
 /* Crop the narrow light edge baked into the main sauna illustration. */
 .figma-home .figma-sauna-feature > img.figma-art{clip-path:inset(2px round 16px)}
+
+
+/* Final Slutversion Figma sync: desktop and mobile homepage geometry.
+   Both sauna booking CTAs intentionally retain radius 100, regardless
+   of the single modified instance in the source Figma file. */
+.figma-home .figma-sauna-desktop-title{display:inline}
+.figma-home .figma-sauna-mobile-title{display:none}
+.figma-home .figma-sauna-options .figma-meta a.figma-booking-cta{
+  border-radius:100px;
+  min-height:47px;
+  margin:0;
+  padding:12px 22px;
+}
+@media(min-width:781px){
+  .figma-home h2{font-size:48px}
+  .figma-home .figma-quick-grid{
+    width:min(964px,100%);
+    gap:32px;
+  }
+  .figma-home .figma-package-grid{
+    width:min(1266px,calc(100% + 26px));
+    max-width:none;
+    margin-inline:auto;
+  }
+  .figma-home .figma-sauna-options article{
+    min-height:199px;
+    padding:17px 28px 16px;
+  }
+  .figma-home .figma-sauna-options h3{font-size:28px}
+}
+.figma-home .figma-find-panel{border-radius:40px}
+
+@media(max-width:560px){
+  /* The 440px Figma mobile frame has 24px page gutters. */
+  .figma-home .figma-inner{width:calc(100% - 48px);max-width:650px}
+  .figma-home h2{font-size:28px;line-height:1.18}
+  .figma-home .figma-sauna-desktop-title{display:none}
+  .figma-home .figma-sauna-mobile-title{display:inline}
+  .figma-home .figma-sauna{padding:48px 0}
+  .figma-home .figma-sauna h2{margin-bottom:24px}
+  .figma-home .figma-sauna-feature{gap:16px}
+  .figma-home .figma-sauna-feature>.figma-art{
+    aspect-ratio:392/320;
+    max-height:none;
+    border-radius:20px;
+  }
+  .figma-home .figma-sauna-options{
+    gap:16px;
+    margin-top:24px;
+  }
+  .figma-home .figma-sauna-options article{
+    min-height:214px;
+    padding:24px 28px;
+  }
+  .figma-home .figma-sauna-options h3{font-size:24px}
+  .figma-home .figma-sauna-options .figma-meta a.figma-booking-cta{
+    font-size:16px;
+    min-height:47px;
+    border-radius:100px;
+  }
+
+  /* Figma mobile: three vertically stacked experiences at 152px,
+     18px between illustration and link, 20px between experiences. */
+  .figma-home .figma-discover{padding:48px 0}
+  .figma-home .figma-discover h2{
+    font-size:28px;
+    line-height:1.18;
+    margin-bottom:24px;
+  }
+  .figma-home .figma-discover .figma-discover-line{
+    display:inline;
+    white-space:normal;
+  }
+  .figma-home .figma-quick-grid{
+    display:grid;
+    grid-template-columns:minmax(0,300px);
+    justify-content:center;
+    width:100%;
+    gap:20px;
+  }
+  .figma-home .figma-quick{
+    gap:18px;
+    font-size:16px;
+  }
+  .figma-home .figma-discover .figma-quick img.figma-art{
+    width:152px;
+    height:152px;
+    max-width:152px;
+  }
+  .figma-home .figma-discover .figma-quick-text{
+    font-size:16px;
+    line-height:24px;
+    min-height:24px;
+  }
+
+  .figma-home .figma-find{padding:48px 0}
+  .figma-home .figma-find-panel{
+    padding:24px 20px;
+    border-radius:40px;
+    gap:8px;
+  }
+  .figma-home .figma-find-panel .figma-find-title{
+    padding:0;
+    margin:0;
+  }
+  .figma-home .figma-find-panel img{
+    width:100%;
+    height:auto;
+    max-height:none;
+    aspect-ratio:352/248;
+  }
+  .figma-home .figma-find-panel h3{font-size:28px;line-height:1.2}
+  .figma-home .figma-find-panel .lo-placeholder-link{
+    width:100%;
+    min-height:47px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .figma-home .figma-package-grid{
+    width:100%;
+    margin-inline:0;
+  }
+  .figma-home .figma-events-cta .figma-events-all{
+    width:100%;
+    min-height:47px;
+  }
+  .figma-home .figma-venue-panel{border-radius:28px}
+}
