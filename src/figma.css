@@ -882,3 +882,47 @@ a,
     padding-top:12px;
   }
 }
+
+
+/* Repeat sync against the current Slutversion Figma frames.
+   Desktop package cards are 505px each centered in the 1240px rail;
+   not two stretched cards across the 1266px outer Figma frame. */
+@media(min-width:781px){
+  .figma-home .figma-package-grid{
+    width:min(1034px,100%);
+    max-width:100%;
+    margin-inline:auto;
+    transform:none;
+    gap:24px;
+  }
+  .figma-home .figma-package-card{
+    padding:16px;
+  }
+  .figma-home .figma-package-card>img{
+    aspect-ratio:472.74/295.05;
+  }
+}
+
+/* Latest Figma mobile variants: tighter 16px top image inset, shorter
+   packages and event cards, preserving current booking button styling. */
+@media(max-width:560px){
+  .figma-home .figma-package-card{
+    padding:16px 20px;
+    min-height:0;
+  }
+  .figma-home .figma-package-card>img{
+    width:100%;
+    aspect-ratio:352/219.7;
+  }
+  .figma-home .figma-package-grid{gap:20px}
+  .figma-home .figma-event-card{
+    min-height:0;
+  }
+  .figma-home .figma-event-grid{gap:32px}
+  .figma-home .figma-venue-panel{padding:24px 20px}
+}
+
+/* Explicit user preference supersedes the one altered Figma instance. */
+.figma-home .figma-sauna-options .figma-meta a.figma-booking-cta{
+  border-radius:100px;
+}
