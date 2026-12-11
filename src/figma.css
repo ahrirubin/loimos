@@ -844,3 +844,41 @@ a,
     border-radius:13px;
   }
 }
+
+
+/* Latest changes in Slutversion / Startsida: tighter package cards
+   on both breakpoints, matching actual card frames in Figma. */
+@media(min-width:781px){
+  .figma-home .figma-package-grid{
+    width:min(1034px,100%);
+    gap:24px;
+    margin-inline:auto;
+    transform:none;
+  }
+  .figma-home .figma-package-card{
+    padding:16px;
+    border-radius:24px;
+  }
+  .figma-home .figma-package-card>img{
+    aspect-ratio:472.737/295.047;
+    border-radius:20px;
+  }
+  .figma-home .figma-card-info{padding:12px 0 0}
+}
+@media(max-width:560px){
+  .figma-home .figma-package-card{
+    padding:16px 20px;
+    border-radius:28px;
+  }
+  .figma-home .figma-package-card>img{
+    aspect-ratio:352/219.692;
+    border-radius:15px;
+  }
+  .figma-home .figma-card-info{
+    padding:12px 0 0;
+  }
+  .figma-home .figma-package-card .figma-meta{
+    margin-top:auto;
+    padding-top:12px;
+  }
+}
