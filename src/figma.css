@@ -808,3 +808,39 @@ a,
   }
   .figma-home .figma-venue-panel{border-radius:28px}
 }
+
+
+/* Follow actual Figma card insets and vertical rhythm on narrow screens. */
+@media(min-width:781px){
+  .figma-home .figma-package-grid{transform:translateX(-13px)}
+  .figma-home h2{font-size:clamp(34px,3.35vw,48px)}
+}
+@media(max-width:560px){
+  .figma-home .figma-packages,
+  .figma-home .figma-lodging,
+  .figma-home .figma-events,
+  .figma-home .figma-venue{padding:48px 0}
+  .figma-home .figma-packages h2,
+  .figma-home .figma-lodging h2,
+  .figma-home .figma-events h2,
+  .figma-home .figma-venue h2{margin-bottom:24px}
+  .figma-home .figma-package-grid{gap:20px}
+  .figma-home .figma-package-card{
+    padding:24px 20px 20px;
+    border-radius:28px;
+  }
+  .figma-home .figma-card-info{padding:12px 0 0}
+  .figma-home .figma-event-grid{gap:32px}
+  .figma-home .figma-event-card{min-height:485px}
+  .figma-home .figma-events-cta{margin-top:24px}
+  .figma-home .figma-venue-panel{
+    padding:24px 20px;
+    gap:16px;
+  }
+  .figma-home .figma-venue-panel>div{padding:0}
+  .figma-home .figma-venue-panel>img{
+    width:100%;
+    aspect-ratio:352/220;
+    border-radius:13px;
+  }
+}
