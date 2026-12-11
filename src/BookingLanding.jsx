@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import './booking.css';
 import './booking-landing.css';
 
@@ -59,7 +59,7 @@ function CategoryCard({ category, A }) {
           <span className="lo-category-detail">{category.price}</span>
           <A className="lo-category-action" to={category.destination}
              aria-label={category.action + ' – ' + category.title}>
-            {category.action} <ArrowRight size={17} aria-hidden="true"/>
+            {category.action}
           </A>
         </div>
       </div>
