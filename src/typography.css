@@ -22,7 +22,7 @@ body{font-size:var(--type-body)}
 .figma-home p,.figma-home .figma-sauna-feature p,.figma-home .figma-sauna-options p,.figma-home .figma-card-info p,.figma-home .figma-offer p,.figma-home .figma-event-info p,.figma-home .figma-venue-panel p,.figma-home .figma-find-panel p{font-size:var(--type-body);line-height:1.6}
 .figma-home .figma-hero p{font-size:var(--type-lead);line-height:1.5}
 .figma-home .figma-meta,.figma-home .figma-event-info .figma-meta,.figma-home .figma-event-info .figma-event-note,.figma-home .figma-meta a.figma-secondary-cta,.figma-home .figma-quick,.figma-home .figma-quick-text,.figma-home .figma-pill,.figma-home .figma-hero-copy > .button.figma-pill,.figma-home .figma-sauna-options .figma-meta a,.figma-home .figma-events-all{font-size:var(--type-body)}
-.figma-home .figma-kicker,.figma-home .figma-packages-more,.figma-home .lo-unavailable-status{font-size:var(--type-caption)}
+.figma-home .figma-kicker,.figma-home .figma-packages-more{font-size:var(--type-caption)}
 .figma-header .logo,.lo-book-logo{font-size:var(--type-subtitle)}
 .figma-header .nav,.figma-header .nav .button,.lo-footer-nav a,.lo-footer-brand p{font-size:var(--type-body)}
 .lo-footer-logo{font-size:4rem}

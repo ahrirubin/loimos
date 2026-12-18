@@ -575,12 +575,27 @@ test('Unavailable home links are labelled, focusable and do not navigate',async(
   for(const link of await unavailable.all()){
     await expect(link).toHaveAttribute('aria-disabled','true');
     await expect(link).toHaveAttribute('tabindex','0');
-    await expect(link).toHaveAccessibleName(/inget innehåll ännu/);
+    await expect(link).toHaveAccessibleName(/Kommer snart – inget innehåll ännu/);
+    await expect(link).not.toContainText('Kommer snart');
+    await expect(link).not.toContainText('inget innehåll ännu');
     await link.focus();
     await expect(link).toBeFocused();
     const before=page.url();
     await link.press('Enter');
     expect(page.url()).toBe(before);
+  }
+  const plan=page.getByRole('link',{name:/Planera din resa/});
+  const events=page.getByRole('link',{name:/Visa alla event/});
+  for(const button of [plan,events]){
+    await expect(button).toHaveCSS('background-color','rgb(32, 88, 70)');
+    await expect(button).toHaveCSS('color','rgb(255, 255, 255)');
+    expect(await button.evaluate(el=>el.getBoundingClientRect().height)).toBeCloseTo(47,0);
+  }
+  await expect(plan).toHaveText('Planera din resa');
+  await expect(events).toHaveText('Visa alla event');
+  for(const link of await page.locator('.lo-unavailable.figma-placeholder-action').all()){
+    await expect(link).toHaveCSS('text-decoration-line','underline');
+    await expect(link).toContainText('→');
   }
 });
 

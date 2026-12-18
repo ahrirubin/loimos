@@ -154,28 +154,9 @@ body{background:var(--cream)}
   .loimos-booking .lo-category-content{padding:16px 0 0}
 }
 
-/* Unavailable links are deliberately focusable, have no click target, and
-   expose their disabled state and explanatory accessible name. */
-.figma-home .lo-unavailable,
-.figma-home .lo-unavailable:hover{
-  cursor:default;
-  pointer-events:auto;
-  transform:none;
-  transition:none;
-  color:#37594d!important;
-  text-decoration:none!important;
-  opacity:1;
-  white-space:normal;
-}
-.figma-home .lo-unavailable{display:inline-flex;flex-wrap:wrap;column-gap:8px;row-gap:2px;align-items:center;min-height:44px}
-.figma-home .lo-unavailable.button,
-.figma-home .lo-unavailable.button:hover{
-  min-height:var(--primary-min-height);
-  background:#f6faf7;
-  border:1px solid #718a7b;
-  color:#37594d!important;
-}
-.lo-unavailable-status{font:500 13px/1.35 Inter,Arial,sans-serif}
+/* Keep preview-only actions visually identical to their original design.
+   Their disabled state and additional description are exposed to AT in JSX. */
+.figma-home .lo-unavailable{cursor:default}
 .figma-home .lo-unavailable:focus-visible,
 .figma-header :is(a,button):focus-visible,
 .loimos-booking :is(a,button,input,textarea,select):focus-visible{
