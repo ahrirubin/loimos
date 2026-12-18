@@ -1,0 +1,75 @@
+/* One shared rem-based type scale. Roles, not pages or individual cards,
+   determine size; fixed breakpoint steps avoid fractional/odd sizes.
+   16px standard browser root; rem honors user font preferences. */
+:root{
+  --type-caption:.875rem; /* 14 */
+  --type-body:1rem;      /* 16 */
+  --type-lead:1.125rem;  /* 18 */
+  --type-label:1.25rem;  /* 20 */
+  --type-small-title:1.5rem; /* 24 */
+  --type-card:1.75rem;   /* 28 */
+  --type-subtitle:2rem;  /* 32 */
+  --type-section:2.5rem; /* 40 */
+  --type-page:3rem;      /* 48 */
+  --type-display:5rem;   /* 80 */
+}
+body{font-size:var(--type-body)}
+/* Heading hierarchy: hero, section headings, editorial subheadings, cards. */
+.figma-home .figma-hero h1{font-size:var(--type-display)}
+.figma-home h2,.figma-home .figma-discover h2{font-size:var(--type-page)}
+.figma-home :is(.figma-sauna-feature,.figma-find-panel,.figma-venue-panel) h3{font-size:var(--type-section)}
+.figma-home :is(.figma-sauna-options,.figma-card-info,.figma-package-card,.figma-offer,.figma-event-info) h3{font-size:var(--type-card);line-height:1.3}
+.figma-home p,.figma-home .figma-sauna-feature p,.figma-home .figma-sauna-options p,.figma-home .figma-card-info p,.figma-home .figma-offer p,.figma-home .figma-event-info p,.figma-home .figma-venue-panel p,.figma-home .figma-find-panel p{font-size:var(--type-body);line-height:1.6}
+.figma-home .figma-hero p{font-size:var(--type-lead);line-height:1.5}
+.figma-home .figma-meta,.figma-home .figma-event-info .figma-meta,.figma-home .figma-event-info .figma-event-note,.figma-home .figma-meta a.figma-secondary-cta,.figma-home .figma-quick,.figma-home .figma-quick-text,.figma-home .figma-pill,.figma-home .figma-hero-copy > .button.figma-pill,.figma-home .figma-sauna-options .figma-meta a,.figma-home .figma-events-all{font-size:var(--type-body)}
+.figma-home .figma-kicker,.figma-home .figma-packages-more,.figma-home .lo-unavailable-status{font-size:var(--type-caption)}
+.figma-header .logo,.lo-book-logo{font-size:var(--type-subtitle)}
+.figma-header .nav,.figma-header .nav .button,.lo-footer-nav a,.lo-footer-brand p{font-size:var(--type-body)}
+.lo-footer-logo{font-size:4rem}
+/* Booking: readable input, body, labels and actions; quieter 14px summary. */
+.loimos-booking h1{font-size:var(--type-page)}
+.loimos-booking .lo-book-panel h2{font-size:var(--type-subtitle)}
+.loimos-booking .lo-book-panel h3,.loimos-booking .lo-category-content h2{font-size:var(--type-small-title)}
+.loimos-booking .lo-book-panel p,.loimos-booking .lo-book-panel .lo-book-intro,.loimos-booking .lo-field label,.loimos-booking .lo-time-caption,.loimos-booking .lo-field :is(input,textarea,select,button),.loimos-booking .lo-occasion-options,.loimos-booking .lo-time-grid button .lo-time-hour,.loimos-booking .lo-choice-pills button,.loimos-booking .lo-book-actions :is(.lo-primary,.lo-outline),.loimos-booking .lo-category-content p,.loimos-booking .lo-category-action,.loimos-booking .lo-category-detail,.loimos-booking .lo-review-details :is(dt,dd),.loimos-booking .lo-book-return,.loimos-booking .lo-booking-landing-intro{font-size:var(--type-body)}
+.loimos-booking .lo-info.lo-info--inline > button{font-size:var(--type-label)}
+.loimos-booking .lo-info.lo-info--inline li{font-size:var(--type-body)}
+.loimos-booking :is(.lo-step-label,.lo-capacity-hint,.lo-capacity-error,.lo-time-grid button small,.lo-time-grid button .lo-time-state){font-size:var(--type-caption)}
+.loimos-booking .lo-time-grid button .lo-time-hour{padding-right:86px}
+.loimos-booking .lo-time-grid button .lo-time-state{padding:2px 6px}
+.loimos-booking .lo-book-summary h2,.loimos-booking .lo-book-summary .lo-price strong{font-size:var(--type-small-title)}
+.loimos-booking .lo-book-summary :is(p,dt,dd,small){font-size:var(--type-caption)}
+.lo-book-panel{container-type:inline-size}
+@container (max-width:620px){.loimos-booking .lo-time-grid{grid-template-columns:1fr}}
+/* Admin: match form standards without making metadata overpower titles. */
+.lo-admin .lo-admin-brand,.lo-admin .lo-admin-mobile-brand{font-size:var(--type-small-title)}
+.lo-admin :is(.lo-admin-kicker,.lo-admin-breadcrumb,.lo-admin-back,.lo-admin-demo-note,.lo-admin-mobile-head>span,.lo-admin-status){font-size:var(--type-caption)}
+.lo-admin .lo-admin-sidebar nav button,.lo-admin .lo-admin-search input,.lo-admin .lo-admin-detail>p,.lo-admin .lo-admin-detail h3,.lo-admin .lo-admin-party-row strong,.lo-admin .lo-admin-item small,.lo-admin .lo-admin-detail[role="dialog"]>p,.lo-admin .lo-admin-detail[role="dialog"] h3{font-size:var(--type-body)}
+.lo-admin .lo-admin-toolbar .lo-admin-select select,.lo-admin .lo-admin-party-card p{font-size:var(--type-caption)}
+.lo-admin h1{font-size:var(--type-subtitle)}
+.lo-admin .lo-admin-list h2,.lo-admin .lo-admin-item strong,.lo-admin .lo-admin-detail .lo-admin-party-count,.lo-admin .lo-admin-detail[role="dialog"] .lo-admin-party-count{font-size:var(--type-label)}
+.lo-admin .lo-admin-detail-head h2{font-size:var(--type-small-title)}
+.lo-admin .lo-admin-disclaimer{font-size:var(--type-caption)!important}
+@media(max-width:1200px){
+  .figma-home .figma-hero h1{font-size:4rem}
+  .figma-home h2,.figma-home .figma-discover h2{font-size:var(--type-section)}
+  .lo-footer-logo{font-size:3.5rem}
+  .figma-header .nav{font-size:var(--type-caption);gap:16px}
+}
+@media(max-width:780px){
+  .figma-home .figma-hero h1{font-size:var(--type-page)}
+  .figma-home h2,.figma-home .figma-discover h2{font-size:var(--type-subtitle)}
+  .figma-home :is(.figma-sauna-feature,.figma-find-panel,.figma-venue-panel) h3{font-size:var(--type-card)}
+  .figma-home :is(.figma-sauna-options,.figma-card-info,.figma-package-card,.figma-offer,.figma-event-info) h3{font-size:var(--type-small-title)}
+  .figma-header .logo,.lo-book-logo{font-size:var(--type-card)}
+  .figma-header .nav{font-size:var(--type-body)}
+  .loimos-booking h1{font-size:var(--type-section)}
+  .loimos-booking .lo-book-panel h2{font-size:var(--type-card)}
+}
+@media(max-width:560px){
+  .figma-home .figma-hero h1,.loimos-booking h1{font-size:var(--type-subtitle)}
+  .figma-home h2,.figma-home .figma-discover h2{font-size:var(--type-card)}
+  .figma-home .figma-hero p{font-size:var(--type-body)}
+  .lo-footer-logo{font-size:var(--type-page)}
+  .loimos-booking .lo-book-panel h2{font-size:var(--type-card)}
+  .loimos-booking .lo-info.lo-info--inline > button{font-size:var(--type-label)}
+}

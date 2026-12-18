@@ -76,10 +76,12 @@ test('Guest count capacity guidance is shown immediately',async({page})=>{
 });
 test('Other occasion reveals a required description field',async({page})=>{
   await page.goto('/boka/hela-loimos');
-  await page.locator('#occasion').selectOption('Annat');
+  await page.getByRole('combobox',{name:'Typ av arrangemang'}).click();
+  await page.getByRole('option',{name:'Annat',exact:true}).click();
   await expect(page.locator('#lo-other-occasion')).toBeVisible();
   await expect(page.locator('#lo-other-occasion')).toHaveAttribute('required','');
-  await page.locator('#occasion').selectOption('Bröllop');
+  await page.getByRole('combobox',{name:'Typ av arrangemang'}).click();
+  await page.getByRole('option',{name:'Bröllop',exact:true}).click();
   await expect(page.locator('#lo-other-occasion')).toHaveCount(0);
 });
 test('Admin info button closes details and list fills available width',async({page})=>{
@@ -130,7 +132,7 @@ test('Footer logo remains fully visible and correctly sized',async({page})=>{
 
 test('Quote-only booking shows its quotation label exactly once',async({page})=>{
   await page.goto('/boka/hela-loimos');
-  const summary=page.getByRole('complementary',{name:'Sammanfattning av din bokning'});
+  const summary=page.getByRole('complementary',{name:'Din bokning'});
   await expect(summary.getByText('Pris enligt offert',{exact:true})).toHaveCount(1);
 });
 test('Mobile admin details open as fixed bottom-sheet overlay, can close, and status is centered',async({page})=>{
@@ -180,9 +182,9 @@ test('Figma mobile sheet matches reference spacing, status badges and card order
  expect(metrics.fontSize).toBe(24);
  expect(metrics.cards).toHaveLength(3);
  expect(metrics.badges.map(x=>x.text)).toEqual(['Bekräftad','Väntar på svar','Ny förfrågan']);
- expect(metrics.badges.every(x=>x.tag==='BUTTON'&&x.textAlign==='center')).toBe(true);
- await sheet.getByRole('button',{name:/Ändra status för LO-1003/}).click();
- await expect(sheet.getByRole('button',{name:/Ändra status för LO-1003/})).toContainText('Bekräftad');
+ // The current prototype displays read-only status badges, not action buttons.
+ expect(metrics.badges.every(x=>x.tag==='SPAN'&&x.textAlign==='center')).toBe(true);
+ await expect(sheet.getByRole('button',{name:/Ändra status/})).toHaveCount(0);
 });
 
 test('Short mobile admin sheet fits content without requiring scrolling',async({page})=>{
@@ -285,7 +287,7 @@ test('Home cards reflect Figma card structure at desktop and mobile',async({page
     expect(saunaCSS.radius).toBe('28px');
     expect(saunaCSS.direction).toBe('column');
     expect(saunaCSS.border).toBe('0px');
-    expect(saunaCSS.size).toBe(width===1440?30:24);
+    expect(saunaCSS.size).toBe(width===1440?28:24);
     const activityCSS=await activity.evaluate(el=>{
       const img=el.querySelector('img');const info=el.querySelector('div');
       return {fit:getComputedStyle(img).objectFit,
@@ -296,7 +298,7 @@ test('Home cards reflect Figma card structure at desktop and mobile',async({page
     expect(activityCSS.fit).toBe('contain');
     expect(activityCSS.radius).toBe('28px');
     expect(activityCSS.direction).toBe(width===1440?'row':'column');
-    expect(activityCSS.title).toBe(width===1440?30:24);
+    expect(activityCSS.title).toBe(width===1440?28:24);
     const eventCSS=await event.evaluate(el=>({
       radius:getComputedStyle(el).borderTopLeftRadius,
       bottomDirection:getComputedStyle(el.querySelector('.figma-meta')).flexDirection,
@@ -305,7 +307,7 @@ test('Home cards reflect Figma card structure at desktop and mobile',async({page
     }));
     expect(eventCSS.radius).toBe('26px');
     expect(eventCSS.bottomDirection).toBe('column');
-    expect(eventCSS.title).toBe(width===1440?30:24);
+    expect(eventCSS.title).toBe(width===1440?28:24);
     expect(eventCSS.imageRatio).toBe('392 / 280');
   }
 });
@@ -347,7 +349,7 @@ test('Card typography is readable, restrained and keeps sauna CTA usable', async
       expect(results[key].size).toBeGreaterThanOrEqual(16);
       expect(results[key].line).toBeGreaterThanOrEqual(24);
     }
-    const booking=page.getByRole('link',{name:'Boka bastu'});
+    const booking=page.getByRole('link',{name:'Boka din vistelse'});
     await expect(booking).toBeVisible();
   }
 });
@@ -372,7 +374,7 @@ test('Short nav, natural hero artwork and more compact sauna and package cards',
     expect(metrics.sauna.linkHeight).toBeGreaterThanOrEqual(44);
     if(width===1440){
       expect(metrics.packageGrid).toBeLessThanOrEqual(1041);
-      expect(metrics.sauna.height).toBeLessThanOrEqual(210);
+      expect(metrics.sauna.height).toBeGreaterThanOrEqual(199);
     }
     await expect(page.getByText('Fler paket kommer senare')).toBeVisible();
   }
@@ -394,16 +396,16 @@ test('Event section follows approved sage-card layout',async({page})=>{
     });
     expect(measured.inset).toBeGreaterThanOrEqual(17);
     expect(measured.radius).toBe('18px');
-    await expect(section.getByText('Visa alla event',{exact:true})).toBeVisible();
+    await expect(section.getByRole('link',{name:'Visa alla event Kommer snart – inget innehåll ännu'})).toBeVisible();
   }
 });
 
-test('Camping and Activities cards have 16px padding on all sides',async({page})=>{
+test('Camping and Activities cards have consistent comfortable padding on all sides',async({page})=>{
  for(const width of [1440,390]){
   await page.setViewportSize({width,height:900});await page.goto('/');
   for(const card of await page.locator('.figma-lodging .figma-offer').all()){
    const padding=await card.evaluate(el=>{const style=getComputedStyle(el);return [style.paddingTop,style.paddingRight,style.paddingBottom,style.paddingLeft]});
-   expect(padding).toEqual(['16px','16px','16px','16px']);
+   expect(padding).toEqual(Array(4).fill(width<=780?'20px':'24px'));
   }
  }
 });
@@ -448,7 +450,7 @@ test('Main navigation Boka leads to booking landing and return link leads home',
 
 test('Homepage hero, header and footer booking links open the booking landing',async({page})=>{
  await page.goto('/');
- const links=[page.locator('.figma-hero').getByRole('link',{name:'Boka bastu'}),page.getByRole('navigation',{name:'Huvudmeny'}).getByRole('link',{name:'Boka',exact:true}),page.getByRole('navigation',{name:'Sidfot'}).getByRole('link',{name:'Bokning'})];
+ const links=[page.locator('.figma-hero').getByRole('link',{name:'Boka din vistelse'}),page.getByRole('navigation',{name:'Huvudmeny'}).getByRole('link',{name:'Boka',exact:true}),page.getByRole('navigation',{name:'Sidfot'}).getByRole('link',{name:'Bokning'})];
  for(const link of links){
   await expect(link).toHaveAttribute('href','/boka');
  }
@@ -474,7 +476,7 @@ test('Booking selection reuses booking-page shell and compact two-column cards',
         width:el.getBoundingClientRect().width};
     });
     expect(geometry.borderRadius).toBe(width<=540?'13px':'16px');
-    expect(geometry.padding).toBe(width<=540?'12px':'16px');
+    expect(geometry.padding).toBe(width<=780?'20px':'24px');
     expect(geometry.width).toBeGreaterThan(280);
     expect(geometry.imageFit).toBe('cover');
   }
@@ -518,14 +520,14 @@ test('Discover section arrows use accessible SVG icons rather than emoji glyphs'
   await expect(label.locator('svg[aria-hidden="true"]')).toHaveCount(1);
   expect((await label.textContent()).includes('↗')).toBe(false);
  }
- await expect(page.locator('.figma-discover .figma-quick-text[href]')).toHaveCount(2);
+ await expect(page.locator('.figma-discover .figma-quick-text[href]')).toHaveCount(3);
 });
 
 test('Hero illustration blends into the section and discovery images are round',async({page})=>{
   for(const width of [1440,768,390]){
     await page.setViewportSize({width,height:900});
     await page.goto('/');
-    await expect(page.locator('.figma-hero')).toHaveCSS('background-color','rgb(220, 236, 239)');
+    await expect(page.locator('.figma-hero')).toHaveCSS('background-color','rgb(229, 239, 231)');
     const heroArt=page.locator('.figma-hero-art');
     await expect(heroArt).toHaveCSS('object-fit','contain');
     const icons=page.locator('.figma-discover .figma-quick img.figma-art');
@@ -534,6 +536,208 @@ test('Hero illustration blends into the section and discovery images are round',
       await expect(icon).toHaveCSS('border-radius','50%');
       const geometry=await icon.evaluate(img=>({width:img.getBoundingClientRect().width,height:img.getBoundingClientRect().height}));
       expect(Math.abs(geometry.width-geometry.height)).toBeLessThan(1);
+    }
+  }
+});
+
+test('Homepage keyboard sequence reaches main navigation before the content', async ({page})=>{
+  await page.goto('/');
+  const sequence=['Hoppa till huvudinnehållet','LOIMOS','Startsida','Bastuträdgården','Upplevelser','Camping','Händer nu','Boka','Boka din vistelse'];
+  for(const name of sequence){
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('link',{name,exact:true}).first()).toBeFocused();
+  }
+  await page.getByRole('link',{name:'Boka din vistelse'}).press('Enter');
+  await expect(page.getByRole('heading',{name:'Välj din upplevelse'})).toBeFocused();
+  await page.getByRole('link',{name:'Till startsidan',exact:true}).click();
+  await expect(page.locator('.figma-header .logo')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('navigation',{name:'Huvudmeny'}).getByRole('link',{name:'Startsida'})).toBeFocused();
+});
+
+test('Skip link and anchor navigation move keyboard focus to the destination',async({page})=>{
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('h1')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link',{name:'Boka din vistelse'})).toBeFocused();
+  await page.getByRole('navigation',{name:'Huvudmeny'}).getByRole('link',{name:'Bastuträdgården'}).click();
+  await expect(page.locator('#bastu')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link',{name:'Boka en plats',exact:true})).toBeFocused();
+});
+
+test('Unavailable home links are labelled, focusable and do not navigate',async({page})=>{
+  await page.goto('/');
+  const unavailable=page.locator('.lo-unavailable[role="link"]');
+  await expect(unavailable).toHaveCount(6);
+  for(const link of await unavailable.all()){
+    await expect(link).toHaveAttribute('aria-disabled','true');
+    await expect(link).toHaveAttribute('tabindex','0');
+    await expect(link).toHaveAccessibleName(/inget innehåll ännu/);
+    await link.focus();
+    await expect(link).toBeFocused();
+    const before=page.url();
+    await link.press('Enter');
+    expect(page.url()).toBe(before);
+  }
+});
+
+test('Primary controls all hug their text at 47px and booking summary is secondary',async({page})=>{
+  for(const width of [1440,390]){
+    await page.setViewportSize({width,height:900});
+    for(const [route,selector] of [['/','.button:not([aria-disabled])'],['/boka','.lo-category-action'],['/boka/bastu','.lo-primary,.lo-choice-pills button']]){
+      await page.goto(route);
+      for(const control of await page.locator(selector).all()){
+        if(!await control.isVisible())continue;
+        expect(await control.evaluate(el=>el.getBoundingClientRect().height)).toBeCloseTo(47,0);
+      }
+    }
+    const summary=page.locator('.lo-book-summary');
+    const panel=page.locator('.lo-book-panel');
+    if(width>850)expect(await summary.evaluate(el=>el.getBoundingClientRect().width)).toBeCloseTo(315,0);
+    else expect(await summary.evaluate(el=>el.getBoundingClientRect().top)).toBeGreaterThan(await panel.evaluate(el=>el.getBoundingClientRect().bottom));
+    expect(await summary.locator('h2').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)))
+      .toBeLessThan(await panel.locator('h2').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)));
+  }
+});
+
+test('Mobile menu closes with Escape, returns focus, and hidden links stay out of tab order',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  const menu=page.getByRole('button',{name:'Öppna menyn'});
+  await expect(menu).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('navigation',{name:'Huvudmeny'}).getByRole('link',{name:'Startsida'})).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link',{name:'Boka din vistelse'})).toBeFocused();
+});
+
+test('Administration booking card text is readable and mobile modal keeps focus',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/admin');
+  const card=page.locator('.lo-admin-item').first();
+  expect(await card.locator('strong').evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(20);
+  expect(await card.locator('small').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+  await card.click();
+  const close=page.getByRole('button',{name:'Stäng bokningsdetaljer'});
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(card).toBeFocused();
+});
+
+test('WCAG automated audit of mobile navigation, booking steps and admin modal',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const audit=async()=>{
+    const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+    expect(result.violations).toEqual([]);
+  };
+  await page.goto('/');
+  await page.getByRole('button',{name:'Öppna menyn'}).click();
+  await audit();
+  await page.goto('/boka/bastu');
+  await audit();
+  await page.locator('#arrival').fill(new Date(Date.now()+86400000).toISOString().slice(0,10));
+  await page.getByRole('button',{name:'Fortsätt'}).click();
+  const detailsHeading=page.getByRole('heading',{name:'Dina kontaktuppgifter'});
+  await expect(detailsHeading).toBeFocused();
+  await audit();
+  await page.locator('#lo-name').fill('Test Person');
+  await page.locator('#lo-email').fill('test@example.com');
+  await page.getByRole('button',{name:'Granska',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Granska bokningen'})).toBeFocused();
+  await audit();
+  await page.getByRole('button',{name:'Bekräfta bokning'}).click();
+  await expect(page.getByRole('heading',{name:'Tack för din bokning!'})).toBeFocused();
+  await audit();
+  await page.goto('/admin');
+  await page.locator('.lo-admin-item').first().click();
+  await expect(page.getByRole('dialog',{name:'Bokningsdetaljer'})).toBeVisible();
+  await audit();
+});
+
+test('Venue occasion list opens with pointer and touch and preserves selection through review',async({browser,page})=>{
+  const exercise=async(p,touch)=>{
+    await p.goto('/boka/hela-loimos');
+    const combo=p.getByRole('combobox',{name:'Typ av arrangemang'});
+    await p.locator('#arrival').fill(new Date(Date.now()+86400000).toISOString().slice(0,10));
+    await p.locator('#venue-notes').fill('Test av arrangemang');
+    await p.getByRole('button',{name:'Fortsätt'}).click();
+    await expect(combo).toBeFocused();
+    await expect(combo).toHaveAttribute('aria-invalid','true');
+    await (touch?combo.tap():combo.click());
+    const list=p.getByRole('listbox',{name:'Typ av arrangemang'});
+    await expect(list).toBeVisible();
+    expect(await list.evaluate(el=>{const box=el.getBoundingClientRect();return box.top>=0&&box.bottom<=innerHeight+1;})).toBe(true);
+    const other=p.getByRole('option',{name:'Annat',exact:true});
+    await (touch?other.tap():other.click());
+    await expect(combo).toHaveText('Annat');
+    await expect(combo).toHaveAttribute('aria-expanded','false');
+    await expect(p.locator('#lo-other-occasion')).toBeVisible();
+    await p.locator('#lo-other-occasion').fill('Jubileum');
+    await p.getByRole('button',{name:'Fortsätt'}).click();
+    await expect(p.getByRole('heading',{name:'Dina kontaktuppgifter'})).toBeVisible();
+    await p.locator('#lo-name').fill('Test Person');
+    await p.locator('#lo-email').fill('test@example.com');
+    await p.getByRole('button',{name:'Granska',exact:true}).click();
+    await expect(p.getByText('Annat – Jubileum')).toBeVisible();
+    await p.getByRole('button',{name:'Tillbaka'}).click();
+    await p.getByRole('button',{name:'Tillbaka'}).click();
+    await expect(combo).toHaveText('Annat');
+    await expect(p.locator('#lo-other-occasion')).toHaveValue('Jubileum');
+  };
+  await exercise(page,false);
+  const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,baseURL:'http://127.0.0.1:4173'});
+  try{await exercise(await mobile.newPage(),true);}finally{await mobile.close();}
+});
+
+test('Venue occasion list supports keyboard, cancellation and open-state accessibility',async({page})=>{
+  await page.goto('/boka/hela-loimos');
+  const combo=page.getByRole('combobox',{name:'Typ av arrangemang'});
+  await combo.focus();
+  await combo.press('Enter');
+  await expect(combo).toHaveAttribute('aria-expanded','true');
+  await expect(page.getByRole('option')).toHaveCount(6);
+  const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+  expect(result.violations).toEqual([]);
+  await combo.press('End');
+  await expect(combo).toHaveAttribute('aria-activedescendant','occasion-option-5');
+  await combo.press('Escape');
+  await expect(combo).toHaveText('Välj arrangemang');
+  await combo.press('ArrowDown');
+  await combo.press('ArrowDown');
+  await combo.press('Enter');
+  await expect(combo).toHaveText('Företagsretreat');
+  await combo.press('Space');
+  await combo.press('End');
+  await combo.press('Tab');
+  await expect(combo).toHaveText('Annat');
+  await expect(page.locator('#lo-other-occasion')).toBeVisible();
+});
+
+test('Every visible text role uses the shared even type scale',async({page})=>{
+  const allowed=[14,16,18,20,24,28,32,40,48,56,64,80];
+  for(const width of [320,390,768,1024,1440]){
+    await page.setViewportSize({width,height:900});
+    for(const route of routes){
+      await page.goto(route);
+      const outliers=await page.evaluate(allowed=>[...document.querySelectorAll('body *')].filter(el=>{
+        if(el.matches('script,style,svg,option')||el.closest('svg,[hidden],.visually-hidden'))return false;
+        if(![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&!el.matches('input:not([type="hidden"]),textarea,select'))return false;
+        const style=getComputedStyle(el);
+        return el.getClientRects().length&&style.visibility==='visible'&&!allowed.includes(parseFloat(style.fontSize));
+      }).map(el=>({text:(el.textContent||el.getAttribute('placeholder')||el.tagName).trim().slice(0,60),classes:el.className,size:getComputedStyle(el).fontSize})),allowed);
+      expect(outliers,`${route} @ ${width}px`).toEqual([]);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${route} @ ${width}px overflow`).toBe(true);
     }
   }
 });

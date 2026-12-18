@@ -98,3 +98,115 @@ body{background:var(--cream)}
     max-width:650px;
   }
 }
+
+/* Shared interaction and readability tokens. Hug the label, but allow a
+   wrapped label / enlarged text to make the control taller rather than clip. */
+:root{--primary-min-height:47px;--focus-ring:#205846;--card-padding:24px}
+.button,
+.figma-header .nav .button,
+.figma-home .button.figma-pill,
+.figma-home .figma-sauna-options .figma-meta a.figma-booking-cta,
+.loimos-booking .lo-primary,
+.loimos-booking .lo-outline,
+.loimos-booking .lo-choice-pills button,
+.loimos-booking .lo-category-action{
+  min-height:var(--primary-min-height);
+  height:auto;
+  padding-block:8px;
+  line-height:1.3;
+}
+.figma-home .figma-hero-copy > .button.figma-pill{
+  width:max-content;
+  max-width:100%;
+  padding-inline:24px;
+}
+.figma-home .figma-meta a.figma-secondary-cta{
+  min-height:44px;
+}
+.figma-home .figma-discover a.figma-quick-text{
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+}
+.top{width:47px;height:47px;min-width:47px;min-height:47px}
+
+/* Consistent spacing without fixed card heights: text can reflow. */
+.figma-home .figma-sauna-options article,
+.figma-home .figma-lodging .figma-offer,
+.figma-home .figma-package-card,
+.figma-home .figma-event-card{
+  padding:var(--card-padding);
+  min-height:0;
+}
+.figma-home .figma-card-info{padding:16px 0 0}
+.figma-home .figma-event-info{padding:20px 0 0}
+.figma-home .figma-lodging .figma-offer{gap:24px}
+.figma-home .figma-venue-panel{padding:var(--card-padding);gap:24px}
+.figma-home .figma-venue-panel>div{padding:0}
+.loimos-booking .lo-category-card{padding:var(--card-padding)}
+@media(max-width:780px){
+  :root{--card-padding:20px}
+}
+@media(max-width:560px){
+  .figma-home .figma-venue-panel>img{grid-row:auto}
+  .loimos-booking .lo-category-content{padding:16px 0 0}
+}
+
+/* Unavailable links are deliberately focusable, have no click target, and
+   expose their disabled state and explanatory accessible name. */
+.figma-home .lo-unavailable,
+.figma-home .lo-unavailable:hover{
+  cursor:default;
+  pointer-events:auto;
+  transform:none;
+  transition:none;
+  color:#37594d!important;
+  text-decoration:none!important;
+  opacity:1;
+  white-space:normal;
+}
+.figma-home .lo-unavailable{display:inline-flex;flex-wrap:wrap;column-gap:8px;row-gap:2px;align-items:center;min-height:44px}
+.figma-home .lo-unavailable.button,
+.figma-home .lo-unavailable.button:hover{
+  min-height:var(--primary-min-height);
+  background:#f6faf7;
+  border:1px solid #718a7b;
+  color:#37594d!important;
+}
+.lo-unavailable-status{font:500 13px/1.35 Inter,Arial,sans-serif}
+.figma-home .lo-unavailable:focus-visible,
+.figma-header :is(a,button):focus-visible,
+.loimos-booking :is(a,button,input,textarea,select):focus-visible{
+  outline:3px solid var(--focus-ring);
+  outline-offset:3px;
+  box-shadow:0 0 0 2px #fff;
+}
+.figma-home :is(section,h1):focus,
+.loimos-booking :is(main,h1,h2):focus,
+.lo-admin h1:focus{outline:none}
+
+/* The sticky header must not cover an anchor or a keyboard-focused control. */
+html{scroll-padding-top:105px}
+.figma-home section{scroll-margin-top:0}
+.figma-home :is(a,button,[tabindex="0"]){scroll-margin-block:12px}
+.figma-header .nav>a:not(.button){white-space:nowrap}
+@media(max-width:780px){
+  html{scroll-padding-top:76px}
+  .figma-header .bar{min-height:64px}
+  .figma-header .logo{font-size:27px}
+  .figma-header .menu-toggle{display:grid;place-items:center}
+  .figma-header .nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--cream);padding:12px 20px 20px;align-items:stretch;flex-direction:column;gap:8px;max-height:calc(100dvh - 64px);overflow-y:auto}
+  .figma-header .nav.open{display:flex}
+}
+@media(max-width:560px){
+  .figma-home .figma-inner,
+  .figma-header .bar,
+  .lo-footer-inner{width:calc(100% - 48px)}
+}
+.figma-home :is(a,button,[role="link"]):focus-visible{
+  outline:3px solid var(--focus-ring);
+  outline-offset:3px;
+  box-shadow:0 0 0 2px #fff;
+}

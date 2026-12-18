@@ -235,3 +235,17 @@
     font-size:14px;
   }
 }
+
+/* Larger admin booking-card metadata and stronger text hierarchy. */
+.lo-admin .lo-admin-item strong{font-size:20px;line-height:1.35;margin-bottom:8px}
+.lo-admin .lo-admin-item small{font-size:16px;line-height:1.5;margin:5px 0}
+.lo-admin .lo-admin-item{padding:20px 24px;min-height:0}
+.lo-admin .lo-admin-item>span{min-width:0;overflow-wrap:anywhere}
+.lo-admin .lo-admin-status{cursor:default}
+@media(max-width:740px){
+  .lo-admin .lo-admin-item{padding:18px 20px}
+  .lo-admin .lo-admin-item strong{font-size:20px}
+  .lo-admin-sidebar:not(.open){visibility:hidden}
+}
+.lo-admin :is(button,input,select,a):focus-visible{outline:3px solid #205846;outline-offset:3px;box-shadow:0 0 0 2px #fff}
+.lo-admin :is(.lo-admin-sidebar,.lo-admin-mobile-head) :is(a,button):focus-visible{outline-color:#fff;box-shadow:none}

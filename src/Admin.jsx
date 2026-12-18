@@ -32,6 +32,9 @@ export default function Admin({A}){
  const [isMobile,setIsMobile]=useState(()=>window.matchMedia('(max-width:740px)').matches);
  const [detailsVisible,setDetailsVisible]=useState(()=>!window.matchMedia('(max-width:740px)').matches);
  const detailCloseRef=useRef(null);
+ const dialogRef=useRef(null);
+ const menuToggleRef=useRef(null);
+ const headingRef=useRef(null);
  const previousFocusRef=useRef(null);
  const [search,setSearch]=useState('');
  const [category,setCategory]=useState('Alla kategorier');
@@ -62,7 +65,17 @@ export default function Admin({A}){
    const previous=document.body.style.overflow;
    document.body.style.overflow='hidden';
    requestAnimationFrame(()=>detailCloseRef.current?.focus());
-   const onKey=event=>{if(event.key==='Escape')setDetailsVisible(false)};
+   const onKey=event=>{
+     if(event.key==='Escape'){setDetailsVisible(false);return;}
+     if(event.key!=='Tab')return;
+     const controls=Array.from(dialogRef.current?.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]')||[]);
+     const first=controls[0],last=controls.at(-1);
+     if(!first)return;
+     if(!dialogRef.current.contains(document.activeElement)||(event.shiftKey&&document.activeElement===first)||(!event.shiftKey&&document.activeElement===last)){
+       event.preventDefault();
+       (event.shiftKey?last:first).focus();
+     }
+   };
    document.addEventListener('keydown',onKey);
    return()=>{
      document.body.style.overflow=previous;
@@ -71,7 +84,18 @@ export default function Admin({A}){
      if(restore?.isConnected)requestAnimationFrame(()=>restore.focus({preventScroll:true}));
    };
  },[isMobile,detailsVisible,section]);
-  const bookings=useMemo(()=>examples.map(item=>({...item,bookings:item.bookings.map(b=>({...b,status:updatedStatuses[b.ref]||b.status}))})),[updatedStatuses]);
+  useEffect(()=>{
+   if(!menuOpen||!isMobile)return;
+   const onKey=event=>{
+     if(event.key==='Escape'){
+       setMenuOpen(false);
+       menuToggleRef.current?.focus();
+     }
+   };
+   document.addEventListener('keydown',onKey);
+   return()=>document.removeEventListener('keydown',onKey);
+ },[menuOpen,isMobile]);
+ const bookings=useMemo(()=>examples.map(item=>({...item,bookings:item.bookings.map(b=>({...b,status:updatedStatuses[b.ref]||b.status}))})),[updatedStatuses]);
  const filtered=useMemo(()=>bookings.filter(item=>{
    const term=search.trim().toLocaleLowerCase('sv-SE');
    return(category==='Alla kategorier'||category===item.category)
@@ -85,29 +109,30 @@ export default function Admin({A}){
    if(selected===item.id&&detailsVisible)setDetailsVisible(false);
    else{setSelected(item.id);setDetailsVisible(true)}
  }
- return <main className="lo-admin" id="main">
-   <div className="lo-admin-mobile-head">
+ const modalOpen=isMobile&&detailsVisible&&Boolean(active)&&section==='Bokningar';
+ return <main className="lo-admin" id="main" tabIndex={-1}>
+   <div className="lo-admin-mobile-head" inert={modalOpen}>
      <A to="/" className="lo-admin-mobile-brand">LOIMOS</A>
      <span>ADMINISTRATION</span>
-     <button type="button" className="lo-admin-mobile-nav-toggle" aria-label={menuOpen?'Stäng administratörsmenyn':'Öppna administratörsmenyn'} aria-expanded={menuOpen} aria-controls="lo-admin-menu" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={20}/>:<Menu size={20}/>}</button>
+     <button ref={menuToggleRef} type="button" className="lo-admin-mobile-nav-toggle" aria-label={menuOpen?'Stäng administratörsmenyn':'Öppna administratörsmenyn'} aria-expanded={menuOpen} aria-controls="lo-admin-menu" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={20} aria-hidden="true"/>:<Menu size={20} aria-hidden="true"/>}</button>
    </div>
-   <aside id="lo-admin-menu" className={'lo-admin-sidebar'+(menuOpen?' open':'')}>
+   <aside inert={modalOpen||(isMobile&&!menuOpen)} id="lo-admin-menu" className={'lo-admin-sidebar'+(menuOpen?' open':'')}>
      <A to="/" className="lo-admin-brand">LOIMOS</A>
      <p className="lo-admin-kicker">ADMINISTRATION</p>
      <nav aria-label="Admin">
-       {sections.map(item=><button type="button" className={section===item?'selected':''} key={item} aria-current={section===item?'page':undefined} onClick={()=>{setSection(item);setMenuOpen(false)}}>{item}</button>)}
+       {sections.map(item=><button type="button" className={section===item?'selected':''} key={item} aria-current={section===item?'page':undefined} onClick={()=>{setSection(item);setMenuOpen(false);requestAnimationFrame(()=>headingRef.current?.focus())}}>{item}</button>)}
      </nav>
-     <A to="/" className="lo-admin-back"><ArrowLeft size={16}/> Till startsidan</A>
+     <A to="/" className="lo-admin-back"><ArrowLeft size={16} aria-hidden="true"/> Till startsidan</A>
    </aside>
    <div className="lo-admin-content">
 
      <div className="lo-admin-breadcrumb">Administration / {section}</div>
-     <h1>{section}</h1>
+     <h1 ref={headingRef} tabIndex={-1}>{section}</h1>
      {section==='Bokningar'?<>
        <p>Hitta tillfällen och se samtliga bokade sällskap.</p>
-       <div className="lo-admin-toolbar">
-         <button type="button" className="lo-admin-filter-toggle" aria-expanded={mobileFiltersOpen} aria-controls="lo-admin-filter-options" aria-label={mobileFiltersOpen?'Dölj filter':'Visa filter'} onClick={()=>setMobileFiltersOpen(!mobileFiltersOpen)}><SlidersHorizontal size={23} aria-hidden="true"/></button>
+       <div className="lo-admin-toolbar" inert={modalOpen}>
          <label className="lo-admin-search"><span className="visually-hidden">Sök namn, datum eller bokningsnummer</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Sök namn, datum eller bokningsnr" type="search"/></label>
+         <button type="button" className="lo-admin-filter-toggle" aria-expanded={mobileFiltersOpen} aria-controls="lo-admin-filter-options" aria-label={mobileFiltersOpen?'Dölj filter':'Visa filter'} onClick={()=>setMobileFiltersOpen(!mobileFiltersOpen)}><SlidersHorizontal size={23} aria-hidden="true"/></button>
          <div id="lo-admin-filter-options" className={'lo-admin-filter-options'+(mobileFiltersOpen?' is-open':'')}>
          <label className="lo-admin-select"><span className="visually-hidden">Filtrera kategorier</span><select value={category} onChange={e=>setCategory(e.target.value)}>{['Alla kategorier','Bastu','Camping','Upplevelsepaket'].map(x=><option key={x} value={x}>{isMobile&&x==='Alla kategorier'?'Kategori':x}</option>)}</select><ChevronDown size={14} aria-hidden="true"/></label>
          <label className="lo-admin-select"><span className="visually-hidden">Filtrera datum</span><select value={day} onChange={e=>setDay(e.target.value)}>{['Alla datum','14 aug','15 aug','21–22 aug','28–29 aug'].map(x=><option key={x} value={x}>{isMobile&&x==='Alla datum'?'Datum':x}</option>)}</select><ChevronDown size={14} aria-hidden="true"/></label>
@@ -115,7 +140,7 @@ export default function Admin({A}){
          </div>
        </div>
        <div className={'lo-admin-grid'+(!active||!detailsVisible?' no-details':'')}>
-         <div className="lo-admin-list">
+         <div className="lo-admin-list" inert={modalOpen}>
            {['Bastu','Camping','Upplevelsepaket'].map(group=>{const items=filtered.filter(b=>b.category===group);return items.length?<section key={group}><h2>{group}</h2>
              {items.map(item=><button type="button" key={item.id} className={'lo-admin-item'+(selected===item.id&&detailsVisible?' active':'')} onClick={()=>toggle(item)} aria-expanded={selected===item.id&&detailsVisible} title={(selected===item.id&&detailsVisible?'Dölj':'Visa')+' information om '+item.title}>
                <span><strong>{item.title}</strong>
@@ -129,8 +154,8 @@ export default function Admin({A}){
            {!filtered.length&&<p className="lo-admin-empty">Inga bokningar matchar filtren.</p>}
          </div>
          {active&&detailsVisible&&isMobile&&<div className="lo-admin-backdrop" aria-hidden="true" onClick={()=>setDetailsVisible(false)}/>}
-         {active&&detailsVisible&&<section className="lo-admin-detail" role={isMobile?'dialog':'region'} aria-modal={isMobile?true:undefined} aria-label="Bokningsdetaljer">
-           <div className="lo-admin-detail-head"><h2>{active.title}</h2><button ref={detailCloseRef} aria-label="Stäng bokningsdetaljer" type="button" onClick={()=>setDetailsVisible(false)}><X size={21}/></button></div>
+         {active&&detailsVisible&&<section ref={dialogRef} className="lo-admin-detail" role={isMobile?'dialog':'region'} aria-modal={isMobile?true:undefined} aria-label="Bokningsdetaljer">
+           <div className="lo-admin-detail-head"><h2>{active.title}</h2><button ref={detailCloseRef} aria-label="Stäng bokningsdetaljer" type="button" onClick={()=>setDetailsVisible(false)}><X size={21} aria-hidden="true"/></button></div>
            {active.category!=='Camping'&&<p>{active.date}{active.time?' · kl '+active.time:''}</p>}
            <p className="lo-admin-party-count">{active.parties} sällskap · {active.people} personer</p>
            <h3 className="lo-admin-booked-heading">Bokade sällskap</h3>

@@ -1,6 +1,6 @@
 
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ChevronDown } from 'lucide-react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowLeft, Check, ChevronDown } from 'lucide-react';
 import './booking.css';
 
 const TYPE_NAMES = {
@@ -39,7 +39,75 @@ const nights = (from,to) => from && to ? Math.round((new Date(to+'T12:00:00')-ne
 // Interactive prototype only: no network requests and no storage of personal data.
 
 function FormField({id,label,required=false,children}){
-  return <div className="lo-field"><label htmlFor={id}>{label}{required&&<span className="lo-required"> *</span>}</label>{children}</div>;
+  return <div className="lo-field"><label htmlFor={id} id={id+'-label'}>{label}{required&&<span className="lo-required" aria-hidden="true"> *</span>}</label>{children}</div>;
+}
+
+const OCCASIONS=['Bröllop','Företagsretreat','Företagsevent','Familjefirande','Träningsläger','Annat'];
+
+// A select-only combobox with a visible, in-page listbox, so mouse, touch and
+// keyboard users don't depend on a browser-specific native popup.
+function OccasionPicker({value,onChange,invalid=false}){
+  const [open,setOpen]=useState(false);
+  const [active,setActive]=useState(-1);
+  const controlRef=useRef(null),rootRef=useRef(null),typeahead=useRef({text:'',time:0});
+  const selected=OCCASIONS.indexOf(value);
+  function show(index=selected>=0?selected:0){setActive(index);setOpen(true);}
+  function close(){setOpen(false);setActive(-1);}
+  function choose(index){if(index>=0){onChange(OCCASIONS[index]);}close();}
+  useLayoutEffect(()=>{
+    if(open)rootRef.current?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  },[open]);
+  useLayoutEffect(()=>{
+    if(!open||active<0)return;
+    const option=document.getElementById('occasion-option-'+active);
+    const rect=option?.getBoundingClientRect();
+    if(rect&&(rect.top<0||rect.bottom>window.innerHeight))option.scrollIntoView({block:'nearest',behavior:'instant'});
+  },[open,active]);
+  useEffect(()=>{
+    if(!open)return;
+    function outside(e){if(!rootRef.current?.contains(e.target))close();}
+    document.addEventListener('pointerdown',outside);
+    return()=>document.removeEventListener('pointerdown',outside);
+  },[open]);
+  function onKeyDown(e){
+    const {key}=e;
+    if(key==='Escape'&&open){e.preventDefault();close();return;}
+    if(key==='Tab'){if(open)choose(active);return;}
+    if(key==='Enter'||key===' '){e.preventDefault();if(open)choose(active);else show();return;}
+    if(key==='ArrowDown'||key==='ArrowUp'||key==='Home'||key==='End'){
+      e.preventDefault();
+      if(e.altKey&&key==='ArrowUp'&&open){choose(active);return;}
+      if(key==='Home')show(0);
+      else if(key==='End')show(OCCASIONS.length-1);
+      else if(!open)show(selected>=0?selected:key==='ArrowUp'?OCCASIONS.length-1:0);
+      else setActive(i=>Math.max(0,Math.min(OCCASIONS.length-1,i+(key==='ArrowDown'?1:-1))));
+      return;
+    }
+    if(key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      e.preventDefault();
+      const now=Date.now(); const prior=typeahead.current;
+      const query=(now-prior.time<700?prior.text:'')+key.toLocaleLowerCase('sv-SE');
+      typeahead.current={text:query,time:now};
+      const index=OCCASIONS.findIndex(x=>x.toLocaleLowerCase('sv-SE').startsWith(query));
+      if(index>=0)show(index);
+    }
+  }
+  return <div className="lo-occasion-picker" ref={rootRef}>
+    <button id="occasion" type="button" className="lo-occasion-trigger" ref={controlRef}
+      role="combobox" aria-labelledby="occasion-label" aria-required="true" aria-invalid={invalid||undefined}
+      aria-describedby={invalid?'lo-book-error':undefined} aria-expanded={open} aria-haspopup="listbox" aria-controls="occasion-options"
+      aria-activedescendant={open&&active>=0?'occasion-option-'+active:undefined}
+      onKeyDown={onKeyDown} onClick={()=>open?close():show()} onBlur={e=>{if(e.relatedTarget&&!rootRef.current?.contains(e.relatedTarget))close();}}>
+      <span>{value||'Välj arrangemang'}</span><ChevronDown size={20} aria-hidden="true" className={open?'is-open':''}/>
+    </button>
+    <ul className="lo-occasion-options" id="occasion-options" role="listbox" aria-labelledby="occasion-label" hidden={!open}>
+      {OCCASIONS.map((item,index)=><li key={item} id={'occasion-option-'+index} role="option" aria-selected={value===item}
+        className={active===index?'is-active':''} onPointerDown={e=>e.preventDefault()}
+        onClick={()=>{choose(index);controlRef.current?.focus();}}>
+        <span>{item}</span>{value===item&&<Check size={18} aria-hidden="true"/>}
+      </li>)}
+    </ul>
+  </div>;
 }
 
 export default function Booking({type='bastu',A}){
@@ -60,6 +128,7 @@ export default function Booking({type='bastu',A}){
 
   const [openInfo,setOpenInfo]=useState(false);
   const headingRef=useRef(null);
+  const errorRef=useRef(null);
   const formRef=useRef(null);
   const isSauna=knownType==='bastu',isCamping=knownType==='naturcamping',isVenue=knownType==='hela-loimos',isPackage=knownType==='upplevelsepaket';
   const label=OPTIONS[knownType]?.find(([id])=>id===option)?.[1]||({naturcamping:'Naturcamping','hela-loimos':'Hela Loimos'}[knownType]);
@@ -97,12 +166,19 @@ export default function Booking({type='bastu',A}){
     e?.preventDefault();
     if(step===1){
       const message=validateFirst();
-      if(message){setError(message);formRef.current?.querySelector(':invalid')?.focus();return;}
+      if(message){
+        setError(message);
+        requestAnimationFrame(()=>{
+          const invalid=formRef.current?.querySelector('[aria-invalid="true"], :invalid');
+          (invalid||errorRef.current)?.focus();
+        });
+        return;
+      }
       updateStep(2);return;
     }
     if(step===2){
       if(!formRef.current?.reportValidity())return;
-      if(!contact.name.trim()||!contact.email.trim()){setError('Namn och e-post måste fyllas i.');return;}
+      if(!contact.name.trim()||!contact.email.trim()){setError('Namn och e-post måste fyllas i.');requestAnimationFrame(()=>errorRef.current?.focus());return;}
       updateStep(3);return;
     }
     if(step===3){
@@ -112,12 +188,12 @@ export default function Booking({type='bastu',A}){
   }
 
 
-  return <main className="loimos-booking" id="main">
+  return <main className="loimos-booking" id="main" tabIndex={-1}>
     <div className="lo-book-wrap">
       <A className="lo-book-logo" to="/" aria-label="Loimos – tillbaka till startsidan">LOIMOS</A>
       <A className="lo-book-return" to="/"><ArrowLeft size={17} aria-hidden="true"/> Till startsidan</A>
-      <h1 tabIndex="-1" ref={headingRef}>{knownType==='bastu'&&step>1?'Boka '+label.toLowerCase():TYPE_NAMES[knownType]}</h1>
-      <p className="lo-step-label">{step} av 4 · {names[step-1]}</p>
+      <h1 tabIndex={-1}>{knownType==='bastu'&&step>1?'Boka '+label.toLowerCase():TYPE_NAMES[knownType]}</h1>
+      <p className="lo-step-label" id="lo-current-step">{step} av 4 · {names[step-1]}</p>
       <div className={'lo-book-columns'+(step===3?' lo-book-columns--single':'')}>
         <section className="lo-book-panel" aria-label="Bokningsuppgifter">
           {step<4?<form ref={formRef} onSubmit={goNext} noValidate={step!==2}>
@@ -130,14 +206,14 @@ export default function Booking({type='bastu',A}){
                   history.replaceState(null,'',window.location.pathname+'?val='+value);
                 }}>{text}</button>)}
               </div>}
-              <h2>{isVenue?'Planera ert arrangemang':'Välj datum och antal'}</h2>
+              <h2 ref={headingRef} tabIndex={-1} aria-describedby="lo-current-step">{isVenue?'Planera ert arrangemang':'Välj datum och antal'}</h2>
               <p className="lo-book-intro">{INTRO[option]||INTRO[knownType]}</p>
               <div className="lo-info lo-info--inline">
                 <button type="button" aria-expanded={openInfo} aria-controls="lo-info-body" onClick={()=>setOpenInfo(!openInfo)}>
                   <span>{isVenue?'Lokaler och möjligheter':isCamping?'Om naturcampingen':'Vad som ingår'}</span>
                   <ChevronDown size={22} className={openInfo?'lo-info-chevron is-open':'lo-info-chevron'} aria-hidden="true"/>
                 </button>
-                {openInfo&&<div id="lo-info-body"><ul>{DESCRIPTIONS[option]?.map(item=><li key={item}>{item}</li>)}</ul></div>}
+                <div id="lo-info-body" hidden={!openInfo}><ul>{DESCRIPTIONS[option]?.map(item=><li key={item}>{item}</li>)}</ul></div>
               </div>
               <FormField id="arrival" label={isCamping?'Ankomst':'Datum'} required>
                 <input id="arrival" type="date" min={today()} value={arrival} required onChange={e=>setArrival(e.target.value)}/>
@@ -158,16 +234,14 @@ export default function Booking({type='bastu',A}){
                 <small className={capacityError?'lo-capacity-error':'lo-capacity-hint'} id="people-guidance" role={capacityError?'alert':undefined}>{capacityError||('Max '+maxPeople+' personer'+(option==='romantic'?' – paketet gäller två personer':' per bokning')+'.')}</small>
               </FormField>
               {isVenue&&<>
-                <FormField id="occasion" label="Typ av arrangemang" required><select required id="occasion" value={occasion} onChange={e=>setOccasion(e.target.value)}>
-                  <option value="">Välj arrangemang</option>{['Bröllop','Företagsretreat','Företagsevent','Familjefirande','Träningsläger','Annat'].map(x=><option key={x}>{x}</option>)}
-                </select></FormField>
+                <FormField id="occasion" label="Typ av arrangemang" required><OccasionPicker value={occasion} invalid={error==='Välj typ av arrangemang.'} onChange={value=>{setOccasion(value);setError('');}}/></FormField>
                 {occasion==='Annat'&&<FormField id="lo-other-occasion" label="Beskriv typ av arrangemang" required><input id="lo-other-occasion" type="text" maxLength="160" required placeholder="Till exempel: födelsedagsfest" value={otherOccasion} onChange={e=>setOtherOccasion(e.target.value)}/></FormField>}
                 <FormField id="venue-notes" label="Berätta om era önskemål" required><textarea id="venue-notes" rows="3" required placeholder="Beskriv arrangemanget" value={notes} onChange={e=>setNotes(e.target.value)}/></FormField>
               </>}
               
             </>}
             {step===2&&<>
-              <h2>Dina kontaktuppgifter</h2>
+              <h2 ref={headingRef} tabIndex={-1} aria-describedby="lo-current-step">Dina kontaktuppgifter</h2>
               <p className="lo-hint">Fält markerade med * måste fyllas i.</p>
               <FormField id="lo-name" label="Namn" required><input id="lo-name" type="text" required minLength="2" autoComplete="name" value={contact.name} onChange={e=>setContact({...contact,name:e.target.value})}/></FormField>
               <FormField id="lo-email" label="E-post" required><input id="lo-email" type="email" required autoComplete="email" value={contact.email} onChange={e=>setContact({...contact,email:e.target.value})}/></FormField>
@@ -175,7 +249,7 @@ export default function Booking({type='bastu',A}){
               {!isVenue&&<FormField id="lo-notes" label="Övriga önskemål (valfritt)"><textarea id="lo-notes" rows="3" value={notes} onChange={e=>setNotes(e.target.value)}/></FormField>}
             </>}
             {step===3&&<>
-              <h2>{isVenue?'Granska förfrågan':'Granska bokningen'}</h2>
+              <h2 ref={headingRef} tabIndex={-1} aria-describedby="lo-current-step">{isVenue?'Granska förfrågan':'Granska bokningen'}</h2>
               <dl className="lo-review-details">
                 <div><dt>Alternativ</dt><dd>{label}</dd></div>
                 <div><dt>{isCamping||isVenue||isPackage?'Vistelse':'Datum'}</dt><dd>{dates}</dd></div>
@@ -193,21 +267,21 @@ export default function Booking({type='bastu',A}){
               </dl>
               <p>{isVenue?'Vi återkommer med en offert.':'Kontrollera uppgifterna innan du bekräftar.'}</p>
             </>}
-            {error&&<p className="lo-error" role="alert">{error}</p>}
+            {error&&<p className="lo-error" id="lo-book-error" role="alert" ref={errorRef} tabIndex={-1}>{error}</p>}
 
             <div className="lo-book-actions">
               {step>1?<button type="button" className="lo-outline" onClick={()=>updateStep(step-1)}>Tillbaka</button>:<A className="lo-outline" to="/boka">Tillbaka</A>}
               <button type="submit" className="lo-primary">{step===1?'Fortsätt':step===2?'Granska':isVenue?'Skicka förfrågan':'Bekräfta bokning'}</button>
             </div>
           </form>:<div aria-live="polite">
-            <h2>{isVenue?'Förfrågan mottagen!':'Tack för din bokning!'}</h2>
+            <h2 ref={headingRef} tabIndex={-1} aria-describedby="lo-current-step">{isVenue?'Förfrågan mottagen!':'Tack för din bokning!'}</h2>
             <p>{isVenue?'I det riktiga bokningssystemet återkommer Loimos med en offert.':'Välkommen till Loimos på Holmön.'}</p>
             <p className="lo-demo-confirmation">Prototypvisning – ingen bokning har skickats.</p>
             <A className="lo-outline lo-home-cta" to="/">Till startsidan</A>
           </div>}
         </section>
-        {step!==3&&<aside className="lo-book-summary" aria-label="Sammanfattning av din bokning">
-          <h2>Din bokning</h2>
+        {step!==3&&<aside className="lo-book-summary" aria-labelledby="lo-summary-title">
+          <h2 id="lo-summary-title">Din bokning</h2>
           <dl className="lo-summary-details">
             <div className="lo-summary-row"><dt>Alternativ</dt><dd>{label}</dd></div>
             <div className="lo-summary-row"><dt>{isCamping?'Datum':'Datum'}</dt><dd>{dates}</dd></div>
@@ -215,7 +289,7 @@ export default function Booking({type='bastu',A}){
             <div className="lo-summary-row"><dt>Antal personer</dt><dd>{people}</dd></div>
             {price!==null&&<div className="lo-summary-row"><dt>Pris</dt><dd>{unit}</dd></div>}
           </dl>
-          {price===null?<div className="lo-price"><small>Totalt</small><strong>Pris enligt offert</strong></div>:<div className="lo-price"><small>Totalt</small><strong>{price>0?money(price):'–'}</strong></div>}
+          {price===null?<div className="lo-price" role="status" aria-atomic="true"><small>Totalt</small><strong>Pris enligt offert</strong></div>:<div className="lo-price" role="status" aria-atomic="true"><small>Totalt</small><strong>{price>0?money(price):'–'}</strong></div>}
 
         </aside>}
       </div>

@@ -69,13 +69,13 @@ function CategoryCard({ category, A }) {
 
 export default function BookingLanding({ A }) {
   return (
-    <main className="loimos-booking lo-booking-landing" id="main">
+    <main className="loimos-booking lo-booking-landing" id="main" tabIndex={-1}>
       <div className="lo-book-wrap">
         <A className="lo-book-logo" to="/" aria-label="Loimos – tillbaka till startsidan">LOIMOS</A>
         <A className="lo-book-return" to="/">
           <ArrowLeft size={17} aria-hidden="true"/> Till startsidan
         </A>
-        <h1>Välj din upplevelse</h1>
+        <h1 tabIndex={-1}>Välj din upplevelse</h1>
         <p className="lo-booking-landing-intro">
           Vad vill du boka? Välj ett alternativ för att fortsätta.
         </p>

@@ -307,3 +307,48 @@
   .loimos-booking .lo-time-grid button small{margin-top:3px}
   .loimos-booking .lo-time-grid button .lo-time-state{top:9px;right:10px}
 }
+
+/* Prioritize the form and keep the optional summary compact and readable.
+   Both columns follow DOM order on all breakpoints. */
+.lo-book-columns{grid-template-columns:minmax(0,1fr) 315px;gap:24px}
+.lo-book-summary{
+  padding:20px;
+  background:#fafcf9;
+  align-self:start;
+}
+.lo-book-summary h2{font-size:24px;font-weight:400;margin:0 0 16px}
+.lo-book-summary p{font-size:14px}
+.lo-summary-details{gap:11px}
+.lo-summary-row{grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:10px}
+.lo-summary-row dt{font-size:14px;font-weight:500;line-height:1.5}
+.lo-summary-row dd{font-size:14px;line-height:1.5}
+.lo-book-summary .lo-price{padding-top:14px;margin-top:16px}
+.lo-book-summary .lo-price small{font-size:14px}
+.lo-book-summary .lo-price strong{font:500 24px/1.3 Fraunces,Georgia,serif}
+.lo-book-panel .lo-field :is(input,textarea,select){border-color:#718579}
+.lo-book-panel :is(.lo-time-grid button,.lo-info){border-color:#718579}
+.lo-book-panel .lo-info [hidden]{display:none}
+.lo-book-actions{flex-wrap:wrap}
+@media(max-width:850px){
+  .lo-book-columns{grid-template-columns:minmax(0,1fr)}
+  .lo-book-summary{order:0;position:static;width:100%;max-width:100%}
+}
+
+/* The occasion list is rendered in the document (not a platform popup).
+   This prevents clipping by the viewport and keeps all choices touch-sized. */
+.lo-occasion-picker{position:relative}
+.lo-field .lo-occasion-trigger{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  min-height:50px;padding:14px 15px;border:1px solid #718579;border-radius:9px;
+  background:#fff;color:#25463e;text-align:left;cursor:pointer;
+  font:400 1rem/1.4 Inter,Arial,sans-serif;
+}
+.lo-occasion-trigger svg{flex-shrink:0;pointer-events:none;transition:transform .15s ease}
+.lo-occasion-trigger svg.is-open{transform:rotate(180deg)}
+.lo-occasion-trigger[aria-invalid="true"]{border:2px solid #ab302a}
+.lo-occasion-options{display:grid;gap:0;list-style:none;padding:4px;margin:6px 0 0;border:1px solid #718579;border-radius:9px;background:#fff;box-shadow:0 6px 18px #25463e1a}
+.lo-occasion-options[hidden]{display:none}
+.lo-occasion-options [role="option"]{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:10px 12px;border-radius:5px;color:#25463e;cursor:pointer;line-height:1.4}
+.lo-occasion-options [role="option"]:hover,.lo-occasion-options [role="option"].is-active{background:#e4efe9;outline:2px solid #205846;outline-offset:-2px}
+.lo-occasion-options [aria-selected="true"]{font-weight:600;background:#eff6f1}
+@media(prefers-reduced-motion:reduce){.lo-occasion-trigger svg{transition:none}}
